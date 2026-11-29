@@ -1198,6 +1198,25 @@ iframe{max-width:100%}
   .spot-body{padding:26px 24px}
 }
 
+#kokura-news {
+  padding:clamp(24px,4vw,64px) 0 0;
+  scroll-margin-top:80px;
+  background:var(--cream);
+}
+#kokura-news .spot-card { grid-template-columns:minmax(220px,0.65fr) 1fr }
+.kokura-news-art {
+  display:grid;
+  place-items:center;
+  padding:14px;
+  background:#f6ead2;
+}
+.kokura-news-art img { display:block; width:auto; height:auto; max-height:300px; max-width:100% }
+.kokura-news-place { margin:0; font-weight:700; color:var(--char) }
+@media (max-width:640px) {
+  #kokura-news .spot-card { grid-template-columns:1fr }
+  .kokura-news-art img { max-height:220px }
+}
+
 /* ---------- Clips (vertical video) ---------- */
 #clips{background:var(--cream)}
 .clips-grid{
