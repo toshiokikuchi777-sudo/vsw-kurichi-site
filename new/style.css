@@ -1518,3 +1518,20 @@ h1,h2,h3 {
   height:auto;
   box-shadow:4px 6px 0 rgba(56,36,26,.15);
 }
+
+/* Footer site guide */
+.site-guide {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:24px;
+  padding-bottom:32px;
+  font-family:var(--font-body);
+}
+.site-guide h2 { margin:0 0 10px; font-size:15px; font-weight:800; color:var(--yellow); }
+.site-guide ul { list-style:none; margin:0; padding:0; }
+.site-guide a { display:inline-block; padding:6px 0; font-size:14px; line-height:1.6; }
+.site-guide a:hover, .site-guide a:focus-visible { color:var(--yellow); text-decoration:underline; }
+@media(max-width:760px) {
+  .site-guide { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 18px; }
+  .site-guide a { display:flex; align-items:center; min-height:44px; }
+}
