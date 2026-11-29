@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>法人向けアーカイブ｜売り場づくり・販売設備・導入店舗｜VSW</title>
-<meta name="description" content="スイーツバーガー「#クリチ」の売り場づくり、販売設備、導入店舗の事例を写真でご覧いただけます。">
+<title>法人向けアーカイブ｜導入条件・売り場づくり・販売設備・導入店舗｜VSW</title>
+<meta name="description" content="スイーツバーガー「#クリチ」の導入条件と、売り場づくり・販売設備・導入店舗の事例をご覧いただけます。">
 <link rel="canonical" href="https://vsw.co.jp/business/archive.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="法人向けアーカイブ｜VSW">
-<meta property="og:description" content="スイーツバーガー「#クリチ」の売り場づくり、販売設備、導入店舗の事例。">
+<meta property="og:description" content="スイーツバーガー「#クリチ」の導入条件、売り場づくり、販売設備、導入店舗の事例。">
 <meta property="og:url" content="https://vsw.co.jp/business/archive.html">
 <meta property="og:image" content="https://vsw.co.jp/assets/business/image-5-1.jpg">
 <link rel="icon" type="image/svg+xml" href="../new/assets/vsw-logo.svg">
@@ -19,6 +19,8 @@
 <link rel="stylesheet" href="business.css?v=f4a4a1106f">
 <link rel="stylesheet" href="../business2/woopee.css?v=38d9852eaa">
 <link rel="stylesheet" href="../business2/sections.css?v=ccf80429c0">
+<link rel="stylesheet" href="partner-materials.css?v=34b356bb5c3a">
+<script type="module" src="partner-materials.js?v=8a39aeff458a"></script>
 <style>
 .archive-bar { border-bottom:1px solid var(--diner-ink); }
 .archive-bar .container { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:74px; }
@@ -44,11 +46,42 @@
   <div class="container archive-heading">
     <h1>アーカイブ</h1>
     <nav class="archive-contents" aria-label="アーカイブの目次">
+      <a href="#pricing">導入条件 <span aria-hidden="true">↓</span></a>
       <a href="#install">売り場づくり <span aria-hidden="true">↓</span></a>
       <a href="#equipment">販売設備 <span aria-hidden="true">↓</span></a>
       <a href="#stores">導入店舗 <span aria-hidden="true">↓</span></a>
     </nav>
   </div>
+
+<section class="biz-section" id="pricing" aria-labelledby="partner-title">
+  <div class="container" data-partner-materials="partner-materials.bin?v=f0869c846fec">
+    <div class="biz-head">
+      <h2 id="partner-title">スイーツバーガーの導入条件</h2>
+      <p class="biz-sub">パスワードを入力すると、バンズ商品の「価格・サポート体制」と「運用シミュレーション」をこのページでご覧いただけます。</p>
+    </div>
+    <form class="partner-form" hidden>
+      <label for="partner-password">パートナー用パスワード</label>
+      <div class="partner-fields">
+        <input type="password" id="partner-password" autocomplete="current-password" aria-describedby="partner-help partner-status" required>
+        <button type="submit">資料を開く</button>
+      </div>
+      <p id="partner-help">パスワードはVSWの担当者にお問い合わせください。</p>
+    </form>
+    <p class="partner-status" id="partner-status" role="status" aria-live="polite"></p>
+    <noscript><p>資料を開くには、ブラウザのJavaScriptを有効にしてください。</p></noscript>
+    <div data-partner-view hidden>
+      <nav class="partner-tools" aria-label="資料の目次">
+        <a href="#partner-prices">価格・サポート体制</a>
+        <a href="#simulation">運用シミュレーション</a>
+        <button type="button" data-relock>資料をロックする</button>
+      </nav>
+      <h2 class="partner-heading" id="partner-prices" tabindex="-1">価格・サポート体制</h2>
+      <div data-prices></div>
+      <h2 class="partner-heading" id="simulation" tabindex="-1">運用シミュレーション</h2>
+      <div data-simulation></div>
+    </div>
+  </div>
+</section>
 
 <!-- INSTALL PATTERN -->
 <section class="biz-section alt" id="install">

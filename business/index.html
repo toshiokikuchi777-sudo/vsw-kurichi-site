@@ -32,9 +32,7 @@
 <link rel="stylesheet" href="business.css?v=f4a4a1106f">
 <link rel="stylesheet" href="../business2/woopee.css?v=38d9852eaa">
 <link rel="stylesheet" href="../business2/sections.css?v=ccf80429c0">
-<link rel="stylesheet" href="partner-materials.css?v=34b356bb5c3a">
 <link rel="stylesheet" href="company-profile.css?v=163d3289c8">
-<script type="module" src="partner-materials.js?v=8a39aeff458a"></script>
 </head>
 <body>
 
@@ -242,7 +240,7 @@
       </section>
     </div>
     <div class="lineup-links">
-      <a class="woo-text-link" href="#pricing">バンズ商品の導入条件を見る <span aria-hidden="true">↓</span></a>
+      <a class="woo-text-link" href="archive.html#pricing">バンズ商品の導入条件を見る <span aria-hidden="true">→</span></a>
       <a class="woo-text-link" href="../#products">公式TOPの商品紹介を見る <span aria-hidden="true">↗</span></a>
     </div>
   </div>
@@ -307,7 +305,7 @@
       <div class="merit-card">
         <div class="merit-ico">💰</div>
         <h3>卸価格の目安</h3>
-        <p>バンズ商品の納品価格は<a href="#pricing">パートナー向け導入資料</a>でご確認いただけます。店頭での販売価格は各店舗で設定できます。</p>
+        <p>バンズ商品の納品価格は<a href="archive.html#pricing">パートナー向け導入資料</a>でご確認いただけます。店頭での販売価格は各店舗で設定できます。</p>
       </div>
       <div class="merit-card">
         <div class="merit-ico">🎨</div>
@@ -319,36 +317,6 @@
         <h3>送料</h3>
         <p>バンズ商品は100個以上のご発注で送料無料です。</p>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="biz-section" id="pricing" aria-labelledby="partner-title">
-  <div class="container" data-partner-materials="partner-materials.bin?v=f0869c846fec">
-    <div class="biz-head">
-      <h2 id="partner-title">スイーツバーガーの導入条件</h2>
-      <p class="biz-sub">パスワードを入力すると、バンズ商品の「価格・サポート体制」と「運用シミュレーション」をこのページでご覧いただけます。</p>
-    </div>
-    <form class="partner-form" hidden>
-      <label for="partner-password">パートナー用パスワード</label>
-      <div class="partner-fields">
-        <input type="password" id="partner-password" autocomplete="current-password" aria-describedby="partner-help partner-status" required>
-        <button type="submit">資料を開く</button>
-      </div>
-      <p id="partner-help">パスワードはVSWの担当者にお問い合わせください。</p>
-    </form>
-    <p class="partner-status" id="partner-status" role="status" aria-live="polite"></p>
-    <noscript><p>資料を開くには、ブラウザのJavaScriptを有効にしてください。</p></noscript>
-    <div data-partner-view hidden>
-      <nav class="partner-tools" aria-label="資料の目次">
-        <a href="#partner-prices">価格・サポート体制</a>
-        <a href="#simulation">運用シミュレーション</a>
-        <button type="button" data-relock>資料をロックする</button>
-      </nav>
-      <h2 class="partner-heading" id="partner-prices" tabindex="-1">価格・サポート体制</h2>
-      <div data-prices></div>
-      <h2 class="partner-heading" id="simulation" tabindex="-1">運用シミュレーション</h2>
-      <div data-simulation></div>
     </div>
   </div>
 </section>
@@ -475,7 +443,7 @@
 
 <script>
 function openArchivedSection() {
-  if (['#install', '#equipment', '#stores'].includes(location.hash)) {
+  if (['#install', '#equipment', '#stores', '#pricing', '#partner-prices', '#simulation'].includes(location.hash)) {
     location.replace('archive.html' + location.hash);
   }
 }
