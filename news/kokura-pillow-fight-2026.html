@@ -11,8 +11,10 @@
 <meta property="og:title" content="ウーピー#クリチ、九州初上陸！ 12月6日、小倉駅JAM広場のピローファイト大会に出店">
 <meta property="og:description" content="2026年12月6日（日）、北九州・小倉駅JAM広場のピローファイト大会で「ウーピー#クリチ」全6種を販売します。大会は観戦無料です。">
 <meta property="og:url" content="https://vsw.co.jp/news/kokura-pillow-fight-2026.html">
-<meta property="og:image" content="https://vsw.co.jp/news/assets/kokura-2026/woopee.webp">
-<meta property="og:image:alt" content="いちご、チョコ、ラムレーズンのウーピー#クリチ">
+<meta property="og:image" content="https://vsw.co.jp/news/assets/kokura-2026/diamond-match-poster.jpg">
+<meta property="og:image:width" content="1170">
+<meta property="og:image:height" content="1400">
+<meta property="og:image:alt" content="小倉駅JAM広場のピローファイト大会「DIAMOND MATCH」の公式ポスター。選手のイラストと12月6日の開催日。">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/gif" href="../assets/favicon.gif">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,7 +23,17 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../press/press.css">
 <style>
-  .press-article-hero { aspect-ratio:1080/576 }
+  .event-header { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,440px); gap:clamp(32px,5vw,80px); align-items:center; max-width:1120px }
+  .event-header h1 span { display:inline-block }
+  .official-poster { margin:0; width:100% }
+  .official-poster img, .flavor-photo { display:block; width:100%; height:auto }
+  .official-poster figcaption { margin-top:8px; font-size:13px; text-align:center }
+  .official-poster figcaption a { text-decoration:underline }
+  .flavor-photo { margin:18px 0 }
+  @media(max-width:760px) {
+    .event-header { grid-template-columns:1fr; gap:24px }
+    .official-poster { max-width:440px; justify-self:center }
+  }
   .press-article-header .event-lead { margin:16px 0 0; line-height:1.7; font-weight:700 }
   .event-info { margin:0 0 20px }
   .event-info div { display:grid; grid-template-columns:5em 1fr; gap:1em; border-bottom:1px solid var(--line); padding:10px 0 }
@@ -59,14 +71,19 @@
 <main>
   <article class="press-article">
     <header class="press-article-header">
-      <div class="container">
-        <a href="index.html" class="press-back">← NEWS一覧へ</a>
-        <div class="press-meta-row"><time class="date" datetime="2026-11-29">2026.11.29</time><span class="cat">EVENT</span></div>
-        <h1>ウーピー#クリチ、九州初上陸！</h1>
-        <p class="event-lead">12月6日（日）、小倉駅JAM広場のピローファイト大会に出店します。</p>
-      </div>
-      <div class="press-article-hero">
-        <img src="assets/kokura-2026/woopee.webp" width="1080" height="576" alt="ダイナーのカウンターに並んだ、いちご・チョコ・ラムレーズンのウーピー#クリチ" fetchpriority="high">
+      <div class="container event-header">
+        <div>
+          <a href="index.html" class="press-back">← NEWS一覧へ</a>
+          <div class="press-meta-row"><time class="date" datetime="2026-11-29">2026.11.29</time><span class="cat">EVENT</span></div>
+          <h1><span>ウーピー#クリチ、</span><span>九州初上陸！</span></h1>
+          <p class="event-lead">12月6日（日）、小倉駅JAM広場のピローファイト大会に出店します。</p>
+        </div>
+        <figure class="official-poster">
+          <a href="assets/kokura-2026/diamond-match-poster.jpg">
+            <img src="assets/kokura-2026/diamond-match-poster.jpg" width="1170" height="1400" alt="小倉駅JAM広場のピローファイト大会「DIAMOND MATCH」の公式ポスター。選手のイラストと12月6日の開催日。" fetchpriority="high">
+          </a>
+          <figcaption>画像出典　<a href="https://papicode.com/events/2026-kokura-diamond-match">大会公式ページ（Papicode）</a></figcaption>
+        </figure>
       </div>
     </header>
     <div class="press-body">
@@ -81,6 +98,7 @@
           </dl>
           <p><a href="https://papicode.com/events/2026-kokura-diamond-match">大会公式サイトで対戦カード・観戦案内を見る</a></p>
           <h2>会場で楽しめるウーピー#クリチ全6種</h2>
+          <img class="flavor-photo" src="assets/kokura-2026/woopee.webp" width="1080" height="576" alt="いちご、チョコ、ラムレーズンのウーピー#クリチ" loading="lazy">
           <p>しっとり焼いたクッキーで、ひんやり冷たいクリームチーズをサンドしました。いちご、チョコ、ラムレーズン、マロン、プレーン、クランベリーナッツの6つの味を、小倉の会場で販売します。</p>
           <p>チョコにはチョコチップを、マロンには栗の粒とパイクラムを、クランベリーナッツにはくるみを合わせています。観戦の合間に、ぜひお好きな味を見つけてください。</p>
           <figure class="event-poster">
