@@ -32,6 +32,8 @@
 <link rel="stylesheet" href="../business/business.css?v=f4a4a1106f">
 <link rel="stylesheet" href="woopee.css?v=38d9852eaa">
 <link rel="stylesheet" href="sections.css?v=ccf80429c0">
+<link rel="stylesheet" href="../business/partner-materials.css?v=34b356bb5c3a">
+<script type="module" src="../business/partner-materials.js?v=8a39aeff458a"></script>
 </head>
 <body>
 
@@ -310,7 +312,7 @@
       <div class="merit-card">
         <div class="merit-ico">💰</div>
         <h3>卸価格の目安</h3>
-        <p>バンズ商品は店頭販売価格の約65%で納品。店舗での販売価格はご設定いただけます。</p>
+        <p>バンズ商品の納品価格は<a href="#pricing">パートナー向け導入資料</a>でご確認いただけます。店頭での販売価格は各店舗で設定できます。</p>
       </div>
       <div class="merit-card">
         <div class="merit-ico">🎨</div>
@@ -433,15 +435,32 @@
   </div>
 </section>
 
-<section class="biz-section" id="pricing">
-  <div class="container">
+<section class="biz-section" id="pricing" aria-labelledby="partner-title">
+  <div class="container" data-partner-materials="../business/partner-materials.bin?v=ce6e144b2a59">
     <div class="biz-head">
-      <h2>スイーツバーガーの導入条件</h2>
-      <p class="biz-sub">納品価格・販促サポートと運用シミュレーションは、パートナー様向けの資料でご覧いただけます。</p>
+      <h2 id="partner-title">スイーツバーガーの導入条件</h2>
+      <p class="biz-sub">パスワードを入力すると、バンズ商品の「価格・サポート体制」と「運用シミュレーション」をこのページでご覧いただけます。</p>
     </div>
-    <div class="biz-hero-ctas">
-      <a href="../business/index.html#pricing" class="btn-primary">価格・サポート体制を見る →</a>
-      <a href="../business/index.html#simulation" class="btn-ghost">運用シミュレーションを見る →</a>
+    <form class="partner-form" hidden>
+      <label for="partner-password">パートナー用パスワード</label>
+      <div class="partner-fields">
+        <input type="password" id="partner-password" autocomplete="current-password" aria-describedby="partner-help partner-status" required>
+        <button type="submit">資料を開く</button>
+      </div>
+      <p id="partner-help">パスワードはVSWの担当者にお問い合わせください。</p>
+    </form>
+    <p class="partner-status" id="partner-status" role="status" aria-live="polite"></p>
+    <noscript><p>資料を開くには、ブラウザのJavaScriptを有効にしてください。</p></noscript>
+    <div data-partner-view hidden>
+      <nav class="partner-tools" aria-label="資料の目次">
+        <a href="#partner-prices">価格・サポート体制</a>
+        <a href="#simulation">運用シミュレーション</a>
+        <button type="button" data-relock>資料をロックする</button>
+      </nav>
+      <h2 class="partner-heading" id="partner-prices" tabindex="-1">価格・サポート体制</h2>
+      <div data-prices></div>
+      <h2 class="partner-heading" id="simulation" tabindex="-1">運用シミュレーション</h2>
+      <div data-simulation></div>
     </div>
   </div>
 </section>
