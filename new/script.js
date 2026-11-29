@@ -73,3 +73,22 @@ flavorTabs.forEach((tab, index) => {
     selectFlavor(flavorTabs[nextIndex], true);
   });
 });
+
+// Product details use the browser's modal focus and Escape handling.
+document.querySelectorAll('.lineup-detail[data-lineup-dialog]').forEach((button) => {
+  const dialog = document.getElementById(button.dataset.lineupDialog);
+  if (!(dialog instanceof HTMLDialogElement)) return;
+  button.addEventListener('click', () => {
+    if (!dialog.open) dialog.showModal();
+  });
+  dialog.addEventListener('close', () => button.focus());
+});
+
+document.querySelectorAll('.lineup-dialog').forEach((dialog) => {
+  dialog.querySelector('.p-modal-close')?.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (event) => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  });
+});
