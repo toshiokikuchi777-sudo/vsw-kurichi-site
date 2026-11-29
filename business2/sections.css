@@ -70,7 +70,21 @@
 .lineup-whoopie figcaption { display: none; }
 .lineup-whoopie .woo-text-link { display: inline-block; color: #fff8eb; }
 .lineup-links { display: flex; flex-wrap: wrap; gap: 16px 28px; }
+.umekita-menu { padding-block: clamp(40px,5vw,72px); background: #f2e7d3; }
+.umekita-menu h2 { margin: 0; font-size: clamp(24px,3vw,39px); line-height: 1.35; }
+.umekita-menu p { margin: 8px 0 20px; font-size: 15px; line-height: 1.75; }
+.umekita-menu ul {
+  display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(12px,2vw,24px);
+  padding: 0; margin: 0; list-style: none;
+}
+.umekita-menu li { border-top: 2px solid var(--diner-ink); }
+.umekita-menu a { display: block; color: var(--diner-ink); }
+.umekita-menu img { display: block; width: 100%; height: clamp(130px,13vw,180px); padding: 8px; object-fit: contain; }
+.umekita-menu strong { display: block; font-size: clamp(16px,1.5vw,21px); line-height: 1.4; }
+.umekita-menu a:hover strong,.umekita-menu a:focus-visible strong { color: #8a2025; text-decoration: underline; }
+.umekita-menu small { display: block; margin-top: 6px; font-size: 13px; line-height: 1.65; }
 @media (max-width: 800px) {
+  .umekita-menu ul { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .lineup-groups { grid-template-columns: minmax(0,1fr); }
   .lineup-series { grid-column: auto; }
   .lineup-soichi .lineup-items { max-width: 180px; }

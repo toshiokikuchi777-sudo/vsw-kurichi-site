@@ -59,7 +59,7 @@ body { color: var(--diner-ink); background: var(--diner-paper); font-family: var
 .woo-text-link { color:var(--diner-ink); font:800 13px/1.5 var(--diner-body); border-bottom:1px solid; padding-bottom:3px }
 .woo-stage-art { position:relative; align-self:center; overflow:hidden; border:1px solid #8b6653; background:#fff8eb; box-shadow:5px 5px 0 #d9c9b2 }
 .woo-stage-art > img { width:100%; height:auto; display:block }
-.woo-signatures { position:absolute; inset:0; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); list-style:none }
+.woo-signatures { position:absolute; inset:0; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); list-style:none }
 .woo-signatures a { display:block; height:100% }
 .woo-signatures a:focus-visible { outline:3px solid var(--diner-ink); outline-offset:-5px }
 .woo-signatures a:hover { background:rgba(255,255,255,.09) }
@@ -73,15 +73,20 @@ body { color: var(--diner-ink); background: var(--diner-paper); font-family: var
 .woo-range h2 { margin: 0; font-size: clamp(18px, 2vw, 27px); font-weight: 900; line-height: 1.3; }
 .woo-section-name { display: block; font: 400 clamp(45px, 5.3vw, 80px)/1 var(--diner-display); letter-spacing: -.025em; }
 .woo-section-name span { color: var(--diner-red); }
-.woo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; margin: 0; padding: 0; list-style: none; }
+.woo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px,2.5vw,32px); margin: 0; padding: 0; list-style: none; }
 .woo-grid li { scroll-margin-top: 20px; }
-.woo-flavor-photo { display: grid; place-items: center; aspect-ratio: 1.85; border: 1px solid var(--diner-ink); background: var(--diner-paper); }
-.woo-flavor-photo img { width: 78%; height: 80%; min-height: 0; object-fit: contain; filter: drop-shadow(0 5px 4px #39200c24); }
-.woo-chocolate { background: #d9b79d; } .woo-raisin { background: #d5c6d1; } .woo-strawberry { background: #f8dcda; }
-.woo-grid h3 { margin: 12px 0 4px; font-size: clamp(18px, 1.6vw, 25px); line-height: 1.35; }
+.woo-grid img { display: block; width: 100%; height: auto; border: 1px solid #b5b2ab; }
+.woo-grid h4 { margin: 12px 0 4px; font-size: clamp(18px, 1.6vw, 25px); line-height: 1.35; }
 .woo-grid p { margin: 0; font-size: 14px; line-height: 1.75; }
-.woo-other-title { border-top: 1px solid var(--diner-ink); margin: 32px 0 15px; padding-top: 20px; font-size: 18px; }
-.woo-other-flavors .woo-flavor-photo { aspect-ratio: 2.8; }
+.woo-range .woo-group-title { margin: 26px 0 14px; font-size: clamp(20px,2vw,27px); }
+.woo-festival-flavors { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.woo-festival-flavors img { object-fit: contain; aspect-ratio: 2.15; padding: 8px; background: #f3e5d4; }
+.woo-menu-note { margin: 18px 0 0; font-size: 14px; line-height: 1.8; }
+.woo-menu-note a { color: #922228; text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 860px) {
+  .woo-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .woo-festival-flavors { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
 @media (max-width: 960px) {
   .nav-toggle { position: relative; z-index: 1000; }
   .nav-links:not(.is-open) { visibility: hidden; }
@@ -99,17 +104,12 @@ body { color: var(--diner-ink); background: var(--diner-paper); font-family: var
   .woo-stage-art { width:100%; margin:12px 0 10px }
   .woo-facts { margin-bottom:18px }
   .woo-hero::after { height: 16px; background-size: 16px 16px; }
-  .woo-main-flavors { grid-template-columns: 1fr; gap: 18px; }
-  .woo-main-flavors li { display: grid; grid-template-columns: 38% 1fr; column-gap: 16px; }
-  .woo-main-flavors .woo-flavor-photo { grid-row: span 2; aspect-ratio: 1.45; }
-  .woo-main-flavors h3 { margin-top: 0; align-self: end; }
-  .woo-grid p { font-size: 12px; }
-  .woo-other-flavors { grid-template-columns:1fr; gap:16px }
-  .woo-other-flavors li { display:grid; grid-template-columns:38% 1fr; column-gap:16px }
-  .woo-other-flavors .woo-flavor-photo { grid-row:span 2 }
-  .woo-other-flavors h3 { margin-top:0; align-self:end }
-  .woo-other-flavors h3 { font-size:clamp(16px,4.2vw,19px); }
-  .woo-other-flavors .woo-flavor-photo { aspect-ratio: 1.6; }
+  .woo-grid h4 { margin-top: 8px; font-size: clamp(15px,4.2vw,19px); }
+  .woo-grid p { font-size: 13px; }
+  .woo-festival-flavors { grid-template-columns: 1fr; }
+  .woo-festival-flavors li { display: grid; grid-template-columns: 36% 1fr; column-gap: 14px; }
+  .woo-festival-flavors img { grid-row: span 2; aspect-ratio: 1.4; }
+  .woo-festival-flavors h4 { align-self: end; margin-top: 0; }
 }
 
 
