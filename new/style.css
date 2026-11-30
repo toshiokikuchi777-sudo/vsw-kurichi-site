@@ -51,6 +51,19 @@ h1,h2,h3 {
   outline:3px solid var(--red);
   outline-offset:4px
 }
+.site-icon-defs {
+  position:absolute;
+  overflow:hidden;
+  pointer-events:none;
+}
+.site-icon {
+  display:inline-block;
+  width:1em;
+  height:1em;
+  flex:none;
+  vertical-align:-.125em;
+  pointer-events:none;
+}
 .skip-link {
   position:absolute;
   z-index:100;
