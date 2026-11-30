@@ -15,8 +15,10 @@
 <style>
   .ord-page{padding:110px 0 120px;background:var(--cream)}
   .ord-wrap{max-width:1040px;margin:0 auto;padding:0 18px}
-  .ord-back{display:inline-flex;align-items:center;gap:8px;color:var(--tomato);font-weight:700;font-size:13px;margin-bottom:18px;letter-spacing:.05em;text-decoration:none}
-  .ord-back:hover{text-decoration:underline}
+  .ord-nav{display:flex;align-items:center;flex-wrap:wrap;gap:0 20px;margin-bottom:18px}
+  .ord-nav a{display:inline-flex;align-items:center;min-height:44px;color:#354e47;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .ord-nav .ord-back{margin-right:auto;color:#94342d}
+  .ord-nav a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 
   /* Hero */
   .ord-hero{text-align:center;margin-bottom:26px}
@@ -162,7 +164,11 @@
 
 <main class="ord-page">
   <div class="ord-wrap">
-    <a href="../" class="ord-back">← 卸値表にもどる</a>
+    <nav class="ord-nav" aria-label="卸値表と商品案内">
+      <a href="../" class="ord-back">← 卸値表にもどる</a>
+      <a href="../../new/">#クリチ TOP</a>
+      <a href="../../blog/whoopie-kurichi/gift.html">クリスマスギフトを見る</a>
+    </nav>
 
     <div class="ord-hero">
       <span class="eyebrow">ORDER &amp; QUOTATION</span>
