@@ -1289,6 +1289,22 @@ h1,h2,h3 {
   min-width:0;
   min-height:clamp(580px, 48vw, 650px);
 }
+.hero-ice {
+  position:absolute;
+  height:auto;
+  filter:drop-shadow(2px 3px 2px rgba(75,55,42,.22));
+  pointer-events:none;
+}
+.hero-ice-single {
+  width:clamp(38px,7%,80px);
+  left:24%;
+  bottom:12%;
+}
+.hero-ice-pair {
+  width:clamp(80px,17%,158px);
+  right:2%;
+  bottom:5%;
+}
 .hero-character {
   position:absolute;
   z-index:4;
@@ -1410,6 +1426,16 @@ h1,h2,h3 {
   .hero-setting { grid-area:1 / 1 / 2 / 2; }
   .hero-setting img { object-position:56% 58%; }
   .hero-setting::after { content:none; }
+  .hero-ice-single {
+    width:clamp(30px,9%,55px);
+    left:24%;
+    bottom:17%;
+  }
+  .hero-ice-pair {
+    width:clamp(52px,19%,105px);
+    right:-1%;
+    bottom:8%;
+  }
   .hero-character {
   width:25%;
   height:30%;
