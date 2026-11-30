@@ -56,10 +56,13 @@
   .wh-intro{font-size:14.5px;color:#5a534c;margin:0 2px 20px;max-width:760px}
 
   /* Quick table */
+  .wh-scroll-note{display:none}
+  @media(max-width:800px){.wh-scroll-note{display:block;margin:0 0 6px;font-size:12px;color:#5a534c}}
   .wh-tbl-wrap{overflow-x:auto;border-radius:14px;box-shadow:0 10px 36px rgba(43,38,34,.12);border:1px solid rgba(43,38,34,.10)}
-  table.wh-list{width:100%;border-collapse:collapse;background:#fff;font-size:14px;min-width:620px}
+  table.wh-list{width:100%;border-collapse:collapse;background:#fff;font-size:14px;min-width:740px}
   table.wh-list th,table.wh-list td{padding:12px 14px;text-align:left;border-bottom:1px solid rgba(43,38,34,.10)}
   table.wh-list thead th{background:var(--char);color:var(--cream);font-size:12.5px;letter-spacing:.5px;font-weight:700}
+  table.wh-list td:nth-last-child(-n+2){font-variant-numeric:tabular-nums;white-space:nowrap}
   table.wh-list tbody tr:nth-child(even){background:#fcf9f2}
   table.wh-list .jancell{font-family:"Montserrat",sans-serif;font-size:12.5px;color:#6b635b}
   table.wh-list .retail{color:#9a918a;font-family:"Montserrat",sans-serif}
@@ -160,8 +163,7 @@
 
   /* ===== スマホ：早見表を主要列（商品名・卸値）優先でコンパクト表示 ===== */
   @media(max-width:560px){
-    .wh-tbl-wrap{overflow-x:visible}
-    table.wh-list{min-width:0;font-size:13px}
+    table.wh-list{min-width:535px;font-size:13px}
     table.wh-list th,table.wh-list td{padding:10px 8px}
     /* JANコード列を非表示（詳細カードに記載あり） */
     table.wh-list thead th:nth-child(3),table.wh-list .jancell{display:none}
@@ -228,33 +230,35 @@
         <!-- 00 早見表 -->
         <section class="wh-sec" id="wh-list">
           <div class="wh-sec-head"><span class="num">00</span><h2>卸値<em>早見表</em></h2></div>
-          <div class="wh-band">価格はすべて<b>税抜</b>表記。「通常卸値」が卸価格です。</div>
-          <div class="wh-tbl-wrap">
+          <div class="wh-band">価格はすべて<b>税抜</b>です。</div>
+          <p class="wh-intro">想定粗利益は、メーカー希望小売価格で販売した場合の売価と通常卸値の差額です。想定粗利率は、想定粗利益をその売価で割った割合です。送料などの諸費用は含みません。</p>
+          <p class="wh-scroll-note">表を左右にスクロールして価格と粗利の目安をご覧いただけます。</p>
+          <div class="wh-tbl-wrap" role="region" aria-label="商品別の卸値と想定粗利益" tabindex="0">
             <table class="wh-list">
-              <thead><tr><th></th><th>商品名</th><th>JANコード</th><th>一般販売価格</th><th>通常卸値</th></tr></thead>
+              <thead><tr><th></th><th>商品名</th><th>JANコード</th><th>メーカー希望小売価格</th><th>通常卸値</th><th>想定粗利益</th><th>想定粗利率</th></tr></thead>
               <tbody>
-                <tr class="grp"><td colspan="5">プレミアム#クリチ</td></tr>
-                <tr><td class="thumbcell"><img src="../assets/products/ny-lemon.png" alt="NY#クリチ（レモンプラリネ）"></td><td>NY#クリチ（レモンプラリネ）</td><td class="jancell">4595775904203</td><td class="retail">¥600</td><td class="whole">¥390</td></tr>
-                <tr><td class="thumbcell"><img src="../assets/products/ny-orange.png" alt="NY#クリチ（オレンジプラリネ）"></td><td>NY#クリチ（オレンジプラリネ）</td><td class="jancell">4595775904210</td><td class="retail">¥600</td><td class="whole">¥390</td></tr>
-                <tr class="grp"><td colspan="5">ふわもち#クリチ</td></tr>
-                <tr><td class="thumbcell"><img src="../assets/products/fuwamochi-strawberry.png" alt="ふわもち#クリチ（いちご）"></td><td>ふわもち#クリチ（いちご）</td><td class="jancell">4595775904500</td><td class="retail">¥600</td><td class="whole">¥390</td></tr>
-                <tr><td class="thumbcell"><img src="../assets/products/fuwamochi-matcha.png" alt="ふわもち#クリチ（抹茶あんこ）"></td><td>ふわもち#クリチ（抹茶あんこ）</td><td class="jancell">4595775904524</td><td class="retail">¥600</td><td class="whole">¥390</td></tr>
-                <tr><td class="thumbcell"><img src="../assets/products/fuwamochi-blueberry.png" alt="ふわもち#クリチ（ブルーベリー）"></td><td>ふわもち#クリチ（ブルーベリー）</td><td class="jancell">—</td><td class="retail">¥600</td><td class="whole">¥390</td></tr>
-                <tr class="grp"><td colspan="5">ノーマル#クリチ（The Standard）</td></tr>
-                <tr><td class="thumbcell"><img src="../assets/products/teiban-marron.png" alt="#クリチ（マロン）"></td><td>#クリチ（マロン）</td><td class="jancell">4595775904067</td><td class="retail">¥500</td><td class="whole">¥320</td></tr>
-                <tr><td class="thumbcell"><img src="../assets/products/teiban-matcha.png" alt="#クリチ（抹茶あんこ）"></td><td>#クリチ（抹茶あんこ）</td><td class="jancell">4595775904081</td><td class="retail">¥500</td><td class="whole">¥320</td></tr>
-                <tr><td class="thumbcell"><img src="../assets/products/teiban-cranberry.png" alt="#クリチ（クランベリーナッツ）"></td><td>#クリチ（クランベリーナッツ）</td><td class="jancell">4595775904050</td><td class="retail">¥500</td><td class="whole">¥320</td></tr>
-                <tr><td class="thumbcell"><img src="../assets/products/teiban-fig.png" alt="#クリチ（いちじくナッツ）"></td><td>#クリチ（いちじくナッツ）</td><td class="jancell">4595775904074</td><td class="retail">¥500</td><td class="whole">¥320</td></tr>
-                <tr class="grp"><td colspan="5">米粉#ソイチ（Health &amp; Gluten-Free）</td></tr>
-                <tr><td class="thumbcell"><img src="../assets/products/soichi-tea.png" alt="米粉#ソイチ（紅茶いちご）"></td><td>米粉#ソイチ（紅茶いちご）</td><td class="jancell">4595775904807</td><td class="retail">¥550</td><td class="whole">¥350</td></tr>
-                <tr class="grp"><td colspan="5">ウーピー#クリチ（NEW）</td></tr>
-                <tr><td class="thumbcell"><img src="../assets/products/whoopie-kurichi.png" alt="ウーピー#クリチ"></td><td>ウーピー#クリチ</td><td class="jancell">—</td><td class="retail">¥500</td><td class="whole">¥390</td></tr>
-                <tr class="grp"><td colspan="5">#クリチdisc（OEM・御社のパンにサンド）</td></tr>
-                <tr><td class="thumbcell"></td><td>#クリチdisc</td><td class="jancell">—</td><td class="retail">—</td><td class="whole">¥220</td></tr>
-                <tr class="grp"><td colspan="5">GIFTセット</td></tr>
-                <tr><td class="thumbcell"></td><td>おすすめ6個セット（箱込・送料別）</td><td class="jancell">—</td><td class="retail">¥3,700</td><td class="whole">¥2,500</td></tr>
-                <tr class="grp"><td colspan="5">グッズ（組み立てフィギュア）</td></tr>
-                <tr><td class="thumbcell"><img src="../assets/harichi/gallery/g01.jpg" alt="ハリチくん 組み立てフィギュア"></td><td>ハリチくん 組み立てフィギュア<br><span style="font-size:11px;color:#8a8178">※消費税10%（税込 ¥1,650）</span></td><td class="jancell">—</td><td class="retail">¥1,500</td><td class="whole">¥1,200</td></tr>
+                <tr class="grp"><td colspan="7">プレミアム#クリチ</td></tr>
+                <tr><td class="thumbcell"><img src="../assets/products/ny-lemon.png" alt="NY#クリチ（レモンプラリネ）"></td><td>NY#クリチ（レモンプラリネ）</td><td class="jancell">4595775904203</td><td class="retail">¥600</td><td class="whole">¥390</td><td>¥210</td><td>35%</td></tr>
+                <tr><td class="thumbcell"><img src="../assets/products/ny-orange.png" alt="NY#クリチ（オレンジプラリネ）"></td><td>NY#クリチ（オレンジプラリネ）</td><td class="jancell">4595775904210</td><td class="retail">¥600</td><td class="whole">¥390</td><td>¥210</td><td>35%</td></tr>
+                <tr class="grp"><td colspan="7">ふわもち#クリチ</td></tr>
+                <tr><td class="thumbcell"><img src="../assets/products/fuwamochi-strawberry.png" alt="ふわもち#クリチ（いちご）"></td><td>ふわもち#クリチ（いちご）</td><td class="jancell">4595775904500</td><td class="retail">¥600</td><td class="whole">¥390</td><td>¥210</td><td>35%</td></tr>
+                <tr><td class="thumbcell"><img src="../assets/products/fuwamochi-matcha.png" alt="ふわもち#クリチ（抹茶あんこ）"></td><td>ふわもち#クリチ（抹茶あんこ）</td><td class="jancell">4595775904524</td><td class="retail">¥600</td><td class="whole">¥390</td><td>¥210</td><td>35%</td></tr>
+                <tr><td class="thumbcell"><img src="../assets/products/fuwamochi-blueberry.png" alt="ふわもち#クリチ（ブルーベリー）"></td><td>ふわもち#クリチ（ブルーベリー）</td><td class="jancell">—</td><td class="retail">¥600</td><td class="whole">¥390</td><td>¥210</td><td>35%</td></tr>
+                <tr class="grp"><td colspan="7">ノーマル#クリチ（The Standard）</td></tr>
+                <tr><td class="thumbcell"><img src="../assets/products/teiban-marron.png" alt="#クリチ（マロン）"></td><td>#クリチ（マロン）</td><td class="jancell">4595775904067</td><td class="retail">¥500</td><td class="whole">¥320</td><td>¥180</td><td>36%</td></tr>
+                <tr><td class="thumbcell"><img src="../assets/products/teiban-matcha.png" alt="#クリチ（抹茶あんこ）"></td><td>#クリチ（抹茶あんこ）</td><td class="jancell">4595775904081</td><td class="retail">¥500</td><td class="whole">¥320</td><td>¥180</td><td>36%</td></tr>
+                <tr><td class="thumbcell"><img src="../assets/products/teiban-cranberry.png" alt="#クリチ（クランベリーナッツ）"></td><td>#クリチ（クランベリーナッツ）</td><td class="jancell">4595775904050</td><td class="retail">¥500</td><td class="whole">¥320</td><td>¥180</td><td>36%</td></tr>
+                <tr><td class="thumbcell"><img src="../assets/products/teiban-fig.png" alt="#クリチ（いちじくナッツ）"></td><td>#クリチ（いちじくナッツ）</td><td class="jancell">4595775904074</td><td class="retail">¥500</td><td class="whole">¥320</td><td>¥180</td><td>36%</td></tr>
+                <tr class="grp"><td colspan="7">米粉#ソイチ（Health &amp; Gluten-Free）</td></tr>
+                <tr><td class="thumbcell"><img src="../assets/products/soichi-tea.png" alt="米粉#ソイチ（紅茶いちご）"></td><td>米粉#ソイチ（紅茶いちご）</td><td class="jancell">4595775904807</td><td class="retail">¥550</td><td class="whole">¥350</td><td>¥200</td><td>36.4%</td></tr>
+                <tr class="grp"><td colspan="7">ウーピー#クリチ（NEW）</td></tr>
+                <tr><td class="thumbcell"><img src="../assets/products/whoopie-kurichi.png" alt="ウーピー#クリチ"></td><td>ウーピー#クリチ</td><td class="jancell">—</td><td class="retail">¥500</td><td class="whole">¥390</td><td>¥110</td><td>22%</td></tr>
+                <tr class="grp"><td colspan="7">#クリチdisc（OEM・御社のパンにサンド）</td></tr>
+                <tr><td class="thumbcell"></td><td>#クリチdisc</td><td class="jancell">—</td><td class="retail">—</td><td class="whole">¥220</td><td>—</td><td>—</td></tr>
+                <tr class="grp"><td colspan="7">GIFTセット</td></tr>
+                <tr><td class="thumbcell"></td><td>おすすめ6個セット（箱込・送料別）</td><td class="jancell">—</td><td class="retail">¥3,700</td><td class="whole">¥2,500</td><td>¥1,200</td><td>32.4%</td></tr>
+                <tr class="grp"><td colspan="7">グッズ（組み立てフィギュア）</td></tr>
+                <tr><td class="thumbcell"><img src="../assets/harichi/gallery/g01.jpg" alt="ハリチくん 組み立てフィギュア"></td><td>ハリチくん 組み立てフィギュア<br><span style="font-size:11px;color:#8a8178">※消費税10%（税込 ¥1,650）</span></td><td class="jancell">—</td><td class="retail">¥1,500</td><td class="whole">¥1,200</td><td>¥300</td><td>20%</td></tr>
               </tbody>
             </table>
           </div>
@@ -274,29 +278,13 @@
               <li>最低発注数量：<b>50個以上</b>（#クリチdiscのみは最低発注<b>100個以上</b>）／1回あたり</li>
               <li>100個以上のご注文は<b>送料無料</b>／100個未満は送料別途</li>
               <li>支払条件：<b>月末締め・翌月末払い</b></li>
-              <li>ブランド価値維持のため、販売価格は当社価格表に準拠いただいております</li>
-              <li>卸価格・販売価格は市場環境等により改定する場合があります</li>
+              <li>実際の販売価格は販売店が決定します。</li>
+              <li>通常卸値とメーカー希望小売価格は、市場環境等により改定する場合があります。</li>
               <li>卸価格変更の際は事前にお伝えいたします</li>
             </ul>
-            <p style="margin:12px 0 0;font-size:12px;color:#8a8178">※本価格表は当社通常卸価格です。販売価格・販売方法については取引条件に基づきます。</p>
+            <p style="margin:12px 0 0;font-size:12px;color:#8a8178">※販売方法については取引条件に基づきます。</p>
           </div>
 
-          <style>
-            .wh-menu-cta{display:flex;gap:16px;align-items:center;margin-top:18px;padding:14px;background:#fff;border:1px solid rgba(43,38,34,.10);border-radius:14px;box-shadow:0 10px 36px rgba(43,38,34,.12);text-decoration:none;color:inherit;transition:transform .15s ease,box-shadow .15s ease}
-            .wh-menu-cta:hover{transform:translateY(-2px);box-shadow:0 16px 44px rgba(43,38,34,.18)}
-            .wh-menu-cta img{width:96px;height:auto;aspect-ratio:1489/2105;object-fit:cover;object-position:top;border-radius:8px;border:1px solid rgba(43,38,34,.10);flex:0 0 auto;box-shadow:0 4px 12px rgba(43,38,34,.12)}
-            .wh-menu-cta .k{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.15em;color:var(--tomato)}
-            .wh-menu-cta b{display:block;font-size:16px;font-weight:900;margin:4px 0}
-            .wh-menu-cta small{color:#8a8178;font-size:12.5px}
-          </style>
-          <a class="wh-menu-cta" href="/menu/" target="_blank" rel="noopener">
-            <img src="/menu/preview.jpg" alt="#クリチ 商品メニュー（A4 PDF）">
-            <div class="t">
-              <span class="k">MENU / PDF</span>
-              <b>#クリチ メニュー（全ラインナップ）</b>
-              <small>クリックで拡大表示・PDFダウンロード →</small>
-            </div>
-          </a>
         </section>
 
         <!-- 01 PREMIUM -->
@@ -311,7 +299,7 @@
               <span class="wh-jan">JAN <b>4595775904203</b></span>
               <p class="wh-pdesc">竹炭を練り込んだ黒白ストライプのモード系バンズ。ほろ苦いレモンピール香るクリームチーズに、香ばしいキャラメリゼナッツのプラリネ。ひと口で広がるのは休日の午後に忘れられない&ldquo;静かな衝撃&rdquo;。</p>
               <div class="wh-price">
-                <div class="p retail"><span>一般販売価格</span><b>¥600</b><small>税抜</small></div>
+                <div class="p retail"><span>メーカー希望小売価格</span><b>¥600</b><small>税抜</small></div>
                 <div class="p whole"><span>通常卸値</span><b>¥390</b><small>税抜</small></div>
               </div>
             </div>
@@ -324,7 +312,7 @@
               <span class="wh-jan">JAN <b>4595775904210</b></span>
               <p class="wh-pdesc">赤(ビーツ)×黒ストライプ(竹炭)のバンズに、オレンジピールが華やかに香るクリームチーズ。キャラメリゼナッツのプラリネが重なり、口の中で祝祭のリズムが軽やかに弾け出す。</p>
               <div class="wh-price">
-                <div class="p retail"><span>一般販売価格</span><b>¥600</b><small>税抜</small></div>
+                <div class="p retail"><span>メーカー希望小売価格</span><b>¥600</b><small>税抜</small></div>
                 <div class="p whole"><span>通常卸値</span><b>¥390</b><small>税抜</small></div>
               </div>
             </div>
@@ -344,7 +332,7 @@
               <span class="wh-jan">JAN <b>4595775904500</b></span>
               <p class="wh-pdesc">ドライいちご入り苺クリチdisc × とろけるいちごソース</p>
               <div class="wh-price">
-                <div class="p retail"><span>一般販売価格</span><b>¥600</b><small>税抜</small></div>
+                <div class="p retail"><span>メーカー希望小売価格</span><b>¥600</b><small>税抜</small></div>
                 <div class="p whole"><span>通常卸値</span><b>¥390</b><small>税抜</small></div>
               </div>
             </div>
@@ -357,7 +345,7 @@
               <span class="wh-jan">JAN <b>4595775904524</b></span>
               <p class="wh-pdesc">抹茶クリチdisc × 中心でほどけるあんこ</p>
               <div class="wh-price">
-                <div class="p retail"><span>一般販売価格</span><b>¥600</b><small>税抜</small></div>
+                <div class="p retail"><span>メーカー希望小売価格</span><b>¥600</b><small>税抜</small></div>
                 <div class="p whole"><span>通常卸値</span><b>¥390</b><small>税抜</small></div>
               </div>
             </div>
@@ -370,7 +358,7 @@
               <span class="wh-jan">JAN <b>—</b></span>
               <p class="wh-pdesc">ブルーベリークリチdisc × とろけるブルーベリーソース</p>
               <div class="wh-price">
-                <div class="p retail"><span>一般販売価格</span><b>¥600</b><small>税抜</small></div>
+                <div class="p retail"><span>メーカー希望小売価格</span><b>¥600</b><small>税抜</small></div>
                 <div class="p whole"><span>通常卸値</span><b>¥390</b><small>税抜</small></div>
               </div>
             </div>
@@ -394,7 +382,7 @@
                 <span class="f">いちじくナッツ<small>4595775904074</small></span>
               </div>
               <div class="wh-price">
-                <div class="p retail"><span>一般販売価格</span><b>¥500</b><small>税抜</small></div>
+                <div class="p retail"><span>メーカー希望小売価格</span><b>¥500</b><small>税抜</small></div>
                 <div class="p whole"><span>通常卸値</span><b>¥320</b><small>税抜</small></div>
               </div>
             </div>
@@ -407,7 +395,7 @@
               <p class="wh-pdesc">豆乳ベースのヘルシークリームチーズに、ふわふわの紅茶香る米粉バンズ。グルテンフリーの#クリチ。</p>
               <div class="wh-flavs"><span class="f">紅茶いちご<small>4595775904807</small></span></div>
               <div class="wh-price">
-                <div class="p retail"><span>一般販売価格</span><b>¥550</b><small>税抜</small></div>
+                <div class="p retail"><span>メーカー希望小売価格</span><b>¥550</b><small>税抜</small></div>
                 <div class="p whole"><span>通常卸値</span><b>¥350</b><small>税抜</small></div>
               </div>
             </div>
@@ -426,7 +414,7 @@
               <span class="wh-jan">JAN <b>—</b></span>
               <p class="wh-pdesc">特製クッキーで #クリチ をサンドした、贅沢なアイススイーツ。ふっくらとしたクッキーと、ひんやり濃厚なクリームチーズが重なる新定番。</p>
               <div class="wh-price">
-                <div class="p retail"><span>一般販売価格</span><b>¥500</b><small>税抜</small></div>
+                <div class="p retail"><span>メーカー希望小売価格</span><b>¥500</b><small>税抜</small></div>
                 <div class="p whole"><span>通常卸値</span><b>¥390</b><small>税抜</small></div>
               </div>
             </div>
@@ -478,11 +466,11 @@
               <p class="wh-setname">おすすめ<b>6個</b>セット</p>
               <div class="wh-setmeta">3700円（税抜）+送料 ／ 内訳：ふわもち2個・プラリネ2個・ノーマル・ソイチ</div>
               <table class="wh-calc">
-                <tr><td>一般販売価格 600円 × 4個</td><td>2,400円</td></tr>
+                <tr><td>メーカー希望小売価格 600円 × 4個</td><td>2,400円</td></tr>
                 <tr><td>通常卸値 390円 × 4個</td><td class="whole">1,560円</td></tr>
-                <tr><td>一般販売価格 500円 × 2個</td><td>1,000円</td></tr>
+                <tr><td>メーカー希望小売価格 500円 × 2個</td><td>1,000円</td></tr>
                 <tr><td>通常卸値 320円 × 2個</td><td class="whole">640円</td></tr>
-                <tr class="total"><td>一般販売価格計 3,400円 + 箱300円</td><td>3,700円</td></tr>
+                <tr class="total"><td>メーカー希望小売価格の合計 3,400円 + 箱300円</td><td>3,700円</td></tr>
                 <tr class="total"><td>通常卸値計 2,200円 + 箱300円</td><td class="whole">2,500円</td></tr>
               </table>
               <div class="wh-imgnote">※価格はすべて税抜　※写真はイメージです</div>
@@ -502,10 +490,10 @@
               <span class="wh-jan">shi-gu-mix #KURICHI</span>
               <p class="wh-pdesc">パーツを組み立てて完成させる、ハリチくんの立体フィギュア。物販・ノベルティ・コラボ展開に。</p>
               <div class="wh-price">
-                <div class="p retail"><span>一般販売価格</span><b>¥1,500</b><small>税抜</small></div>
+                <div class="p retail"><span>メーカー希望小売価格</span><b>¥1,500</b><small>税抜</small></div>
                 <div class="p whole"><span>通常卸値</span><b>¥1,200</b><small>税抜</small></div>
               </div>
-              <div class="wh-imgnote" style="text-align:left;margin-top:10px">※フィギュア（非食品）のため消費税は<b>10%</b>（一般販売価格 税込 ¥1,650）</div>
+              <div class="wh-imgnote" style="text-align:left;margin-top:10px">※フィギュア（非食品）のため消費税は<b>10%</b>（メーカー希望小売価格 税込 ¥1,650）</div>
             </div>
           </div>
         </section>
@@ -537,7 +525,6 @@
       <p>取扱店・卸販売のご相談、サンプル手配、納品条件のご確認など、お気軽にお問い合わせください。担当よりご案内いたします。</p>
       <div class="wh-cta-btns">
         <a class="primary" href="../index.html#contact">お問い合わせフォーム →</a>
-        <a class="ghost" href="../menu/" target="_blank" rel="noopener">店頭掲示用メニュー（販売価格）→</a>
         <a class="ghost" href="mailto:info@vsw.co.jp?subject=%E5%8D%B8%E8%B2%A9%E5%A3%B2%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6">メールで相談 info@vsw.co.jp</a>
       </div>
       <div class="wh-cta-tel">お電話：<b>072-737-5444</b>（8:00–19:00）</div>
