@@ -1,18 +1,131 @@
-/* Category structure for the business product lineup. */
 .biz-lineup { padding: 0; }
 .biz-lineup .container { max-width: 1510px; padding-inline: clamp(18px, 5vw, 88px); }
 .lineup-overview { padding-block: clamp(40px, 5.5vw, 84px) 24px; }
 .lineup-category-links { display: flex; flex-wrap: wrap; gap: 12px; }
-.lineup-category-links a { display: inline-block; padding: 10px 16px; border: 1px solid currentColor; border-radius: 999px; color: var(--diner-ink); font-weight: 700; text-decoration: none; }
-.lineup-category-links a:hover { background: var(--diner-ink); color: #fffaf1; }
-.woo-range, .lineup-bread { scroll-margin-top: 24px; }
-.lineup-bread { padding: clamp(40px, 5.5vw, 84px) 0; }
-.woo-range-head h3, .lineup-category-head h3 { margin: 0; font-size: clamp(24px, 3vw, 40px); font-weight: 900; line-height: 1.4; }
-#woo-flavors-title span { display: inline-block; }
-.lineup-shelf-life, .lineup-category-head p { margin: 8px 0 0; font-size: 15px; line-height: 1.8; }
-.lineup-category-head { border-bottom: 2px solid var(--diner-ink); padding-bottom: 18px; margin-bottom: 24px; }
-.woo-grid h4 { margin: 12px 0 4px; font-size: clamp(18px, 1.6vw, 25px); line-height: 1.35; }
-.lineup-intro h4 { margin: 0; font: 900 clamp(19px, 2vw, 28px)/1.45 var(--diner-body); }
+.lineup-category-links a {
+  display: inline-block;
+  padding: 10px 16px;
+  border: 1px solid currentColor;
+  font-weight: 700;
+}
+.lineup-category-links a[href="#woopee"] { border-radius: 99px; background: #f0f8f4; color: #8a192a; }
+.lineup-category-links a[href="#bread-type"] { background: #eee3cf; color: #503825; }
+.lineup-category-links a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
+.woo-range, .lineup-bread { scroll-margin-top: 16px; }
+.lineup-shelf-life { font-size: 15px; line-height: 1.7; }
+
+/* The cookie counter pairs the two packaging photographs with the diner sign. */
+.woo-range {
+  background: #e2f2ec;
+  color: #213b35;
+  border-top: 5px solid #ab2835;
+}
+.woo-range-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0;
+  margin-bottom: clamp(32px, 4vw, 60px);
+  padding: 0;
+  border: 2px solid #711c28;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #a32436;
+}
+.cookie-sign {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(26px, 4vw, 68px);
+  color: #fff9e9;
+}
+.cookie-sign::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 12px;
+  background: conic-gradient(#fff3df 25%, transparent 0 50%, #fff3df 0 75%, transparent 0) 0 0 / 12px 12px;
+}
+.cookie-sign h3 { margin: 0; font: 900 clamp(28px, 4vw, 62px)/1.22 var(--diner-body); letter-spacing: -.045em; }
+.cookie-sign h3 span { display: block; margin-top: .35em; font-size: .53em; letter-spacing: .02em; }
+.cookie-sign .lineup-shelf-life { margin: 1.15em 0; }
+.cookie-sign .lineup-shelf-life strong { margin-left: .25em; font-size: 1.3em; }
+.cookie-sign .woo-text-link { color: inherit; }
+.cookie-packaging { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; background: #fff9e9; }
+.cookie-packaging img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: contain; }
+.woo-grid li { min-width: 0; }
+.woo-grid .woo-cutout {
+  aspect-ratio: 4 / 3;
+  padding: 7% 12%;
+  border: 1px solid #a1bcb0;
+  border-radius: 50%;
+  background: #fff9eb;
+}
+.woo-grid h4 { margin: 14px 0 4px; color: #871d30; font-size: clamp(18px, 1.65vw, 26px); line-height: 1.35; }
+@media (max-width: 680px) {
+  .woo-range-head { grid-template-columns: 1fr; }
+  .cookie-sign { padding: 24px 22px 32px; }
+  .woo-grid h4 { margin-top: 10px; font-size: clamp(15px, 4.2vw, 19px); }
+}
+
+/* Bread series are arranged in rows like a bakery menu. */
+.lineup-bread {
+  padding-block: clamp(48px, 6vw, 88px);
+  border-top: 6px double #856749;
+  background: #f3ead9;
+  color: #493326;
+}
+.lineup-bread .lineup-category-head h3,
+.lineup-bread .lineup-intro h4,
+.lineup-bread figcaption {
+  color: #493326;
+  font-family: 'Yu Mincho', 'Hiragino Mincho ProN', serif;
+  font-weight: 700;
+}
+.lineup-bread .lineup-category-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 10px 24px;
+  margin-bottom: clamp(24px, 3vw, 42px);
+}
+.lineup-bread .lineup-category-head h3 { margin: 0; font-size: clamp(34px, 4.7vw, 66px); line-height: 1.3; letter-spacing: .08em; }
+.lineup-bread .lineup-category-head p { margin: 0; }
+.lineup-bread .lineup-category-head p:last-child { grid-column: 1 / -1; }
+.lineup-bread .lineup-shelf-life { padding-block: 5px; border-block: 1px solid #947453; }
+.lineup-bread .lineup-shelf-life strong { margin-left: .35em; }
+.lineup-bread .lineup-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(18px, 3vw, 48px); margin: 0; }
+.lineup-bread .lineup-series {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(0, 3fr);
+  align-items: start;
+  gap: clamp(20px, 3vw, 44px);
+  padding: clamp(24px, 3.3vw, 48px) 0;
+  border: 0;
+  border-top: 1px solid #aa9176;
+  background: transparent;
+}
+.lineup-bread .lineup-intro h4 { margin: 0; font-size: clamp(21px, 2vw, 29px); line-height: 1.5; }
+.lineup-bread .lineup-intro p { margin: 8px 0 0; line-height: 1.85; }
+.lineup-bread .lineup-items { width: 100%; margin: 0; gap: 24px clamp(12px, 1.5vw, 24px); }
+.lineup-bread .lineup-items img { height: clamp(110px, 13vw, 190px); padding: 6px; background: transparent; }
+.lineup-bread .lineup-items figcaption { padding-top: 8px; border-top: 1px solid #c7b49c; }
+.lineup-bread :is(.lineup-soichi, .lineup-purichi, .lineup-brooklyn) {
+  grid-column: span 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.lineup-bread :is(.lineup-soichi, .lineup-purichi, .lineup-brooklyn) .lineup-items { margin-top: auto; }
+@media (max-width: 820px) {
+  .lineup-bread .lineup-series { grid-template-columns: 1fr; }
+  .lineup-bread :is(.lineup-soichi, .lineup-purichi, .lineup-brooklyn) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+}
 @media (max-width: 600px) {
-  .woo-grid h4 { margin-top: 8px; font-size: clamp(15px, 4.2vw, 19px); }
+  .lineup-bread .lineup-category-head { grid-template-columns: 1fr; justify-items: start; }
+  .lineup-bread .lineup-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lineup-bread :is(.lineup-soichi, .lineup-purichi, .lineup-brooklyn) .lineup-items { grid-template-columns: 1fr; }
 }
