@@ -33,6 +33,7 @@
 <link rel="stylesheet" href="../business2/woopee.css?v=38d9852eaa">
 <link rel="stylesheet" href="../business2/sections.css?v=ccf80429c0">
 <link rel="stylesheet" href="company-profile.css?v=163d3289c8">
+<link rel="stylesheet" href="lineup.css?v=128c1c3190">
 </head>
 <body>
 
@@ -84,66 +85,69 @@
   </div>
 </header>
 
+<!-- PRODUCT LINEUP -->
+<section class="biz-lineup" id="lineup" aria-labelledby="biz-lineup-title">
+  <div class="container lineup-overview">
+    <div class="lineup-head">
+      <h2 id="biz-lineup-title"><span class="woo-section-name" lang="en" aria-hidden="true">LINEUP<span>.</span></span>商品ラインナップ</h2>
+      <nav class="lineup-category-links" aria-label="商品タイプ">
+        <a href="#woopee">ウーピークリチ（クッキータイプ） <span aria-hidden="true">↓</span></a>
+        <a href="#bread-type">パンタイプ <span aria-hidden="true">↓</span></a>
+      </nav>
+    </div>
+  </div>
 <section class="woo-range" id="woopee" aria-labelledby="woo-flavors-title">
   <div class="container">
     <div class="woo-range-head">
-      <h2 id="woo-flavors-title"><span class="woo-section-name" lang="en" aria-hidden="true">FLAVORS<span>.</span></span>ウーピーのフレーバー</h2>
+      <div>
+        <h3 id="woo-flavors-title">ウーピークリチ<wbr><span>（クッキータイプ）</span></h3>
+        <p class="lineup-shelf-life">賞味期限（冷凍保存） <strong>90日</strong></p>
+      </div>
       <a class="woo-text-link" href="../blog/whoopie-kurichi.html">ウーピーの商品紹介を読む <span aria-hidden="true">↗</span></a>
     </div>
     <ul class="woo-grid" aria-labelledby="woo-flavors-title">
       <li id="woo-plain">
         <img class="woo-cutout" src="../business2/flavors/plain.png" width="529" height="390" alt="" loading="lazy" decoding="async">
-        <h3>プレーン</h3><p>クリームチーズのコクとやさしい酸味を、そのまま味わえます。</p>
+        <h4>プレーン</h4><p>クリームチーズのコクとやさしい酸味を、そのまま味わえます。</p>
       </li>
       <li id="woo-lemon">
         <img class="woo-cutout" src="../business2/flavors/lemon.png" width="463" height="381" alt="" loading="lazy" decoding="async">
-        <h3>レモン</h3><p>レモンの爽やかな風味を、まろやかなクリームチーズに。</p>
+        <h4>レモン</h4><p>レモンの爽やかな風味を、まろやかなクリームチーズに。</p>
       </li>
       <li id="woo-cranberry">
         <img class="woo-cutout" src="../business2/flavors/cranberry.png" width="496" height="358" alt="" loading="lazy" decoding="async">
-        <h3>クランベリーナッツ</h3><p>甘酸っぱいクランベリーと香ばしいくるみを合わせました。</p>
+        <h4>クランベリーナッツ</h4><p>甘酸っぱいクランベリーと香ばしいくるみを合わせました。</p>
       </li>
       <li id="woo-rumraisin">
         <img class="woo-cutout" src="../business2/flavors/rumraisin.png" width="534" height="422" alt="" loading="lazy" decoding="async">
-        <h3>ラムレーズン</h3><p>ラムが香るレーズンを、なめらかなクリームチーズに。</p>
+        <h4>ラムレーズン</h4><p>ラムが香るレーズンを、なめらかなクリームチーズに。</p>
       </li>
       <li id="woo-strawberry">
         <img class="woo-cutout" src="../new/assets/strawberry.webp?v=woopee6-20261128" width="463" height="380" alt="" loading="lazy" decoding="async">
-        <h3>いちご</h3><p>いちごの甘酸っぱさと、まろやかなクリームチーズ。</p>
+        <h4>いちご</h4><p>いちごの甘酸っぱさと、まろやかなクリームチーズ。</p>
       </li>
       <li id="woo-chocolate">
         <img class="woo-cutout" src="../new/assets/chocolate.webp?v=woopee6-20261128" width="950" height="691" alt="" loading="lazy" decoding="async">
-        <h3>チョコ</h3><p>クリームチーズに混ぜたチョコチップの食感を楽しめます。</p>
+        <h4>チョコ</h4><p>クリームチーズに混ぜたチョコチップの食感を楽しめます。</p>
       </li>
       <li id="woo-marron">
         <img class="woo-cutout" src="../new/assets/marron.webp?v=woopee6-20261128" width="1024" height="748" alt="" loading="lazy" decoding="async">
-        <h3>マロン</h3><p>マロンクリームとクリームチーズに、栗の粒とパイクラムを合わせました。</p>
+        <h4>マロン</h4><p>マロンクリームとクリームチーズに、栗の粒とパイクラムを合わせました。</p>
       </li>
     </ul>
   </div>
 </section>
 
-<section class="woo-onboarding" id="flow" aria-labelledby="woo-flow-title">
+<section class="lineup-bread" id="bread-type" aria-labelledby="bread-type-title">
   <div class="container">
-    <h2 id="woo-flow-title">ウーピーをお店に導入するまで</h2>
-    <ol class="woo-steps">
-      <li><h3>売り場と数量を相談</h3><p>店舗での常設販売や期間限定の催事など、販売場所とご希望の数量をお聞かせください。</p></li>
-      <li><h3>味と納品条件を確認</h3><p>ご希望のフレーバーを伺い、卸価格・発注単位・送料・納品日をご案内します。</p></li>
-      <li><h3>冷凍で保管し、販売へ</h3><p>ウーピーの賞味期限は冷凍保存で90日です。納品商品の期限はパッケージでご確認ください。</p></li>
-    </ol>
-  </div>
-</section>
-
-<!-- PRODUCT LINEUP -->
-<section class="biz-section biz-lineup" id="lineup" aria-labelledby="biz-lineup-title">
-  <div class="container">
-    <div class="lineup-head">
-      <h2 id="biz-lineup-title"><span class="woo-section-name" lang="en" aria-hidden="true">LINEUP<span>.</span></span>商品ラインナップ</h2>
-      <p>バンズで挟むクラシックや、香ばしく焼いたプリンを楽しむプリチなどをご紹介します。<br>パンタイプの賞味期限（冷凍保存）は<strong>30日</strong>です。</p>
+    <div class="lineup-category-head">
+      <h3 id="bread-type-title">パンタイプ</h3>
+      <p class="lineup-shelf-life">賞味期限（冷凍保存） <strong>30日</strong></p>
+      <p>バンズで挟むクラシックや、香ばしく焼いたプリンを楽しむプリチなどをご紹介します。</p>
     </div>
     <div class="lineup-groups">
       <section class="lineup-series lineup-premium" aria-labelledby="lineup-premium">
-        <div class="lineup-intro"><h3 id="lineup-premium">プレミアム #クリチ</h3>
+        <div class="lineup-intro"><h4 id="lineup-premium">プレミアム #クリチ</h4>
           <p>ストライプのバンズに、柑橘のピールとナッツのプラリネを合わせました。</p>
         </div>
         <ul class="lineup-items">
@@ -154,7 +158,7 @@
         </ul>
       </section>
       <section class="lineup-series lineup-fuwamochi" aria-labelledby="lineup-fuwamochi">
-        <div class="lineup-intro"><h3 id="lineup-fuwamochi">ふわもち #クリチ</h3>
+        <div class="lineup-intro"><h4 id="lineup-fuwamochi">ふわもち #クリチ</h4>
           <p>ふわもち食感の白いバンズで、果実やあんこを使ったクリームチーズをサンド。</p>
         </div>
         <ul class="lineup-items">
@@ -167,7 +171,7 @@
         </ul>
       </section>
       <section class="lineup-series lineup-standard" aria-labelledby="lineup-standard">
-        <div class="lineup-intro"><h3 id="lineup-standard">クラシック #クリチ</h3>
+        <div class="lineup-intro"><h4 id="lineup-standard">クラシック #クリチ</h4>
           <p>栗、抹茶、果実やナッツを楽しめる定番のスイーツバーガー。</p>
         </div>
         <ul class="lineup-items">
@@ -190,7 +194,7 @@
         </ul>
       </section>
       <section class="lineup-series lineup-soichi" aria-labelledby="lineup-soichi">
-        <div class="lineup-intro"><h3 id="lineup-soichi">米粉 #ソイチ</h3>
+        <div class="lineup-intro"><h4 id="lineup-soichi">米粉 #ソイチ</h4>
           <p>紅茶が香る米粉バンズに、豆乳ベースのクリームを合わせました。</p>
         </div>
         <ul class="lineup-items">
@@ -199,7 +203,7 @@
         </ul>
       </section>
       <section class="lineup-series lineup-purichi" aria-labelledby="lineup-purichi">
-        <div class="lineup-intro"><h3 id="lineup-purichi">#プリチ</h3>
+        <div class="lineup-intro"><h4 id="lineup-purichi">#プリチ</h4>
           <p>ふんわりしたバンズに、表面を香ばしく焼いたプリンをサンド。</p>
         </div>
         <ul class="lineup-items">
@@ -208,7 +212,7 @@
         </ul>
       </section>
       <section class="lineup-series lineup-brooklyn" aria-labelledby="lineup-brooklyn">
-        <div class="lineup-intro"><h3 id="lineup-brooklyn">ブルックリンポップオーバー</h3>
+        <div class="lineup-intro"><h4 id="lineup-brooklyn">ブルックリンポップオーバー</h4>
           <p>チョコクランチをまとった生地に、生クリチと2種のベリー。</p>
         </div>
         <ul class="lineup-items">
@@ -217,6 +221,18 @@
         </ul>
       </section>
     </div>
+  </div>
+</section>
+</section>
+
+<section class="woo-onboarding" id="flow" aria-labelledby="woo-flow-title">
+  <div class="container">
+    <h2 id="woo-flow-title">ウーピーをお店に導入するまで</h2>
+    <ol class="woo-steps">
+      <li><h3>売り場と数量を相談</h3><p>店舗での常設販売や期間限定の催事など、販売場所とご希望の数量をお聞かせください。</p></li>
+      <li><h3>味と納品条件を確認</h3><p>ご希望のフレーバーを伺い、卸価格・発注単位・送料・納品日をご案内します。</p></li>
+      <li><h3>冷凍で保管し、販売へ</h3><p>ウーピーの賞味期限は冷凍保存で90日です。納品商品の期限はパッケージでご確認ください。</p></li>
+    </ol>
   </div>
 </section>
 

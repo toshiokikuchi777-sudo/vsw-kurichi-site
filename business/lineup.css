@@ -1,0 +1,18 @@
+/* Category structure for the business product lineup. */
+.biz-lineup { padding: 0; }
+.biz-lineup .container { max-width: 1510px; padding-inline: clamp(18px, 5vw, 88px); }
+.lineup-overview { padding-block: clamp(40px, 5.5vw, 84px) 24px; }
+.lineup-category-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.lineup-category-links a { display: inline-block; padding: 10px 16px; border: 1px solid currentColor; border-radius: 999px; color: var(--diner-ink); font-weight: 700; text-decoration: none; }
+.lineup-category-links a:hover { background: var(--diner-ink); color: #fffaf1; }
+.woo-range, .lineup-bread { scroll-margin-top: 24px; }
+.lineup-bread { padding: clamp(40px, 5.5vw, 84px) 0; }
+.woo-range-head h3, .lineup-category-head h3 { margin: 0; font-size: clamp(24px, 3vw, 40px); font-weight: 900; line-height: 1.4; }
+#woo-flavors-title span { display: inline-block; }
+.lineup-shelf-life, .lineup-category-head p { margin: 8px 0 0; font-size: 15px; line-height: 1.8; }
+.lineup-category-head { border-bottom: 2px solid var(--diner-ink); padding-bottom: 18px; margin-bottom: 24px; }
+.woo-grid h4 { margin: 12px 0 4px; font-size: clamp(18px, 1.6vw, 25px); line-height: 1.35; }
+.lineup-intro h4 { margin: 0; font: 900 clamp(19px, 2vw, 28px)/1.45 var(--diner-body); }
+@media (max-width: 600px) {
+  .woo-grid h4 { margin-top: 8px; font-size: clamp(15px, 4.2vw, 19px); }
+}
