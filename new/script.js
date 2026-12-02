@@ -23,56 +23,41 @@ document.addEventListener('click', (event) => {
 });
 
 const flavors = {
-  strawberry: { name: 'STRAWBERRY', image: 'assets/strawberry.webp?v=woopee6-20261128', alt: 'いちごのWoopee #kurichi', description: 'いちごの甘酸っぱさと、クリームチーズのまろやかさ。', index: '01' },
-  rumraisin: { name: 'RUM RAISIN', image: 'assets/rumraisin.webp?v=woopee6-20261128', alt: 'ラムレーズンのWoopee #kurichi', description: 'ラムの香るレーズンを、まろやかなクリームチーズに合わせました。', index: '02' },
-  chocolate: { name: 'CHOCOLATE', image: 'assets/chocolate.webp?v=woopee6-20261128', alt: 'チョコのWoopee #kurichi', description: 'なめらかなクリームチーズにチョコチップを混ぜました。', index: '03' },
-  marron: { name: 'MARRON', image: 'assets/marron.webp?v=woopee6-20261128', alt: 'マロンのWoopee #kurichi', description: 'マロンクリームとクリームチーズに、栗の粒とパイクラムを混ぜました。', index: '04' },
-  plain: { name: 'PLAIN', image: 'assets/plain.webp?v=woopee6-20261128', alt: 'プレーンのWoopee #kurichi', description: 'クリームチーズのコクを、まっすぐ楽しむ。王道のひとくち。', index: '05' },
-  cranberry: { name: 'CRANBERRY NUTS', image: 'assets/cranberry.webp?v=woopee6-20261128', alt: 'クランベリーナッツのWoopee #kurichi', description: 'クリームチーズに、甘酸っぱいクランベリーと香ばしいくるみを合わせました。', index: '06' }
+  strawberry: { name: 'STRAWBERRY', jp: 'ドライいちご', description: 'ドライいちごの甘酸っぱさと、クリームチーズのまろやかさ。' },
+  chocolate: { name: 'CHOCOLATE', jp: 'チョコ', description: 'なめらかなクリームチーズにチョコチップを混ぜました。' },
+  rumraisin: { name: 'RUM RAISIN', jp: 'ラムレーズン', description: 'ラムの香るレーズンを、まろやかなクリームチーズに合わせました。' },
+  marron: { name: 'MARRON', jp: 'マロン', description: 'マロンクリームとクリームチーズに、栗の粒とパイクラムを混ぜました。' },
+  plain: { name: 'PLAIN', jp: 'プレーン', description: 'クリームチーズのコクを、まっすぐ楽しむ。王道のひとくち。' },
+  cranberry: { name: 'CRANBERRY NUTS', jp: 'クランベリーナッツ', description: 'クリームチーズに、甘酸っぱいクランベリーと香ばしいくるみを合わせました。' },
+  lemon: { name: 'LEMON', jp: 'レモン', description: 'レモンの爽やかな風味を、まろやかなクリームチーズに。' }
 };
 
-const flavorSection = document.querySelector('.flavors');
-const flavorTabs = [...document.querySelectorAll('.flavor-tab')];
-const flavorPanel = document.querySelector('#flavor-panel');
-const flavorImage = document.querySelector('#flavor-image');
-const flavorName = document.querySelector('#flavor-name');
-const flavorDescription = document.querySelector('#flavor-description');
-const flavorIndex = document.querySelector('#flavor-index');
-const flavorOverline = document.querySelector('.flavor-panel-overline');
-
-function selectFlavor(tab, focus = false) {
-  const flavor = flavors[tab.dataset.flavor];
-  if (!flavor) return;
-  flavorTabs.forEach((item) => {
-    const selected = item === tab;
-    item.classList.toggle('is-active', selected);
-    item.setAttribute('aria-selected', String(selected));
-    item.tabIndex = selected ? 0 : -1;
+const flavorDialog = document.querySelector('.flavor-dialog');
+let lastFlavorLink;
+if (flavorDialog && typeof flavorDialog.showModal === 'function') {
+  document.querySelectorAll('.flavor-card[data-flavor]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      const flavor = flavors[link.dataset.flavor];
+      if (!flavor || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      lastFlavorLink = link;
+      const image = document.querySelector('#flavor-dialog-image');
+      image.src = link.href;
+      image.alt = `${flavor.jp}のWoopee #kurichi`;
+      document.querySelector('#flavor-dialog-title').textContent = flavor.name;
+      document.querySelector('#flavor-dialog-jp').textContent = flavor.jp;
+      document.querySelector('#flavor-dialog-description').textContent = flavor.description;
+      flavorDialog.showModal();
+    });
   });
-  flavorSection.dataset.flavor = tab.dataset.flavor;
-  flavorPanel.setAttribute('aria-labelledby', tab.id);
-  flavorImage.src = flavor.image;
-  flavorImage.alt = flavor.alt;
-  flavorName.textContent = flavor.name;
-  flavorDescription.textContent = flavor.description;
-  flavorIndex.textContent = `${flavor.index} / ${String(Object.keys(flavors).length).padStart(2, '0')}`;
-  flavorOverline.textContent = `YOUR CURRENT CRAVING / ${flavor.index}`;
-  if (focus) tab.focus();
+  flavorDialog.querySelector('.flavor-dialog-close').addEventListener('click', () => flavorDialog.close());
+  flavorDialog.addEventListener('click', (event) => {
+    if (event.target !== flavorDialog) return;
+    const rect = flavorDialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) flavorDialog.close();
+  });
+  flavorDialog.addEventListener('close', () => lastFlavorLink?.focus());
 }
-
-flavorTabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => selectFlavor(tab));
-  tab.addEventListener('keydown', (event) => {
-    let nextIndex;
-    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIndex = (index + 1) % flavorTabs.length;
-    else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') nextIndex = (index - 1 + flavorTabs.length) % flavorTabs.length;
-    else if (event.key === 'Home') nextIndex = 0;
-    else if (event.key === 'End') nextIndex = flavorTabs.length - 1;
-    else return;
-    event.preventDefault();
-    selectFlavor(flavorTabs[nextIndex], true);
-  });
-});
 
 // Product details use the browser's modal focus and Escape handling.
 document.querySelectorAll('.lineup-detail[data-lineup-dialog]').forEach((button) => {
