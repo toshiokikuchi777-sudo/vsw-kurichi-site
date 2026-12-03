@@ -1,0 +1,73 @@
+.guide-viewer {
+  width: min(920px, calc(100% - 32px));
+  height: min(94vh, 1120px);
+  height: min(94dvh, 1120px);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  color: var(--diner-ink);
+  background: var(--diner-paper);
+  border: 1px solid var(--diner-ink);
+}
+.guide-viewer[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.guide-viewer:not([open]) { display: none; }
+.guide-viewer::backdrop { background: rgb(23 18 15 / 74%); }
+html:has(.guide-viewer[open]) { overflow: hidden; }
+.guide-bar, .guide-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 18px;
+}
+.guide-bar { border-bottom: 1px solid #b9afa2; }
+.guide-bar h2 { font: 800 clamp(17px, 2.6vw, 22px)/1.3 var(--diner-body); margin: 0; }
+.guide-bar small { display: block; font-size: 12px; margin-top: 3px; font-weight: 600; }
+.guide-bar form { margin: 0; }
+.guide-paper {
+  container-type: size;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 14px;
+  background: #d8d4cd;
+}
+.guide-paper img:not([hidden]) {
+  display: block;
+  width: min(100%, 800px);
+  width: min(100%, 70.66cqh, 800px);
+  height: auto;
+  margin: 0 auto;
+  box-shadow: 0 2px 9px rgb(33 29 25 / 15%);
+}
+.guide-paper.is-zoomed img:not([hidden]) { width: min(200%, max(840px, 100%), 1450px); max-width: none; }
+.guide-paper img[hidden] { display: none; }
+.guide-tools { border-top: 1px solid #b9afa2; flex-wrap: wrap; }
+.guide-controls { display: flex; align-items: center; gap: 8px; }
+.guide-count { min-width: 5.8em; text-align: center; font-size: 13px; font-variant-numeric: tabular-nums; }
+.guide-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid #8c8174;
+  border-radius: 3px;
+  color: var(--diner-ink);
+  background: #fff;
+  font: 700 13px/1.4 var(--diner-body);
+  cursor: pointer;
+  text-decoration: none;
+}
+.guide-control[aria-pressed="true"], .guide-save { color: white; background: var(--diner-ink); border-color: var(--diner-ink); }
+.guide-control:disabled { opacity: .44; cursor: default; }
+@media (max-width: 600px) {
+  .guide-viewer { width: 100%; height: 100vh; height: 100dvh; border: 0; }
+  .guide-paper { padding: 6px; }
+  .guide-bar, .guide-tools { padding: 7px 10px; }
+  .guide-tools { justify-content: center; padding-bottom: max(7px, env(safe-area-inset-bottom)); }
+  .guide-controls { gap: 5px; }
+}
