@@ -1054,7 +1054,6 @@ h1,h2,h3 {
   right:0;
   bottom:2%;
   filter:drop-shadow(8px 15px 10px rgba(35,66,76,.22));
-  transform:rotate(-10deg);
 }
 .hero-art-caption {
   position:absolute;
