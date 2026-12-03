@@ -1047,13 +1047,34 @@ h1,h2,h3 {
 }
 .hero-product {
   position:absolute;
-  z-index:3;
-  width:90%;
-  height:93%;
-  object-fit:contain;
   right:0;
   bottom:2%;
-  filter:drop-shadow(8px 15px 10px rgba(35,66,76,.22));
+  width:95%;
+  height:93%;
+  object-fit:contain;
+  pointer-events:none;
+}
+.hero-product-back {
+  z-index:2;
+  filter:drop-shadow(4px 7px 6px rgba(35,66,76,.16));
+}
+.hero-product-front {
+  z-index:3;
+  filter:drop-shadow(7px 13px 9px rgba(35,66,76,.22));
+}
+@keyframes woopee-hover {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(var(--hover-offset)); }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .hero-product-front {
+    --hover-offset:clamp(-21px,-1.35vw,-13px);
+    animation:woopee-hover 4.8s ease-in-out infinite;
+  }
+  .hero-product-back {
+    --hover-offset:clamp(-14px,-.9vw,-8px);
+    animation:woopee-hover 7.2s ease-in-out -2.4s infinite;
+  }
 }
 .hero-art-caption {
   position:absolute;
