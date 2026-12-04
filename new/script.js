@@ -1,6 +1,22 @@
 const menuToggle = document.querySelector('.menu-toggle');
 const primaryNav = document.querySelector('.primary-nav');
 
+const landFilm = document.querySelector('.end-film video');
+if (landFilm && 'IntersectionObserver' in window) {
+  let firstVisit = true;
+  const filmObserver = new IntersectionObserver(([entry]) => {
+    if (firstVisit && entry.intersectionRatio >= 0.25) {
+      firstVisit = false;
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        landFilm.play().catch(() => { /* Native controls remain available. */ });
+      }
+    } else if (!entry.isIntersecting && !landFilm.paused && document.pictureInPictureElement !== landFilm) {
+      landFilm.pause();
+    }
+  }, { threshold: [0, 0.25] });
+  filmObserver.observe(landFilm);
+}
+
 function closeMenu() {
   menuToggle?.setAttribute('aria-expanded', 'false');
   menuToggle?.setAttribute('aria-label', 'メニューを開く');
