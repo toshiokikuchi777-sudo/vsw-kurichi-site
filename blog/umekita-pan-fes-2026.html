@@ -33,6 +33,9 @@
 .brooklyn-pop p{margin:10px 0;line-height:1.9}
 @media(max-width:700px){.brooklyn-posters{grid-template-columns:1fr}}
 
+.event-link { display: inline-flex; align-items: center; min-height: 44px; color: #fff; font-weight: 700; text-underline-offset: 4px; }
+.event-link:hover, .event-link:focus-visible { color: #e8b6a8; }
+
 .category-index {
   padding: 44px 0 48px;
   background: var(--paper);
@@ -90,23 +93,8 @@
 .category-nav .name > b { font-weight: inherit; }
 .category-nav .name > b, #brooklyn-heading span { white-space: nowrap; }
 
-.classic-menu {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(16px, 4vw, 46px);
-  margin: 0 auto 36px;
-  padding: 16px;
-  max-width: 680px;
-  border: 1px solid #d9ccbc;
-  color: var(--ink);
-  background: var(--paper);
-  text-decoration: none;
-}
-.classic-menu img { width: clamp(90px, 22vw, 154px); height: auto; flex: none; }
-.classic-menu strong { display: block; font-size: clamp(18px, 2.3vw, 27px); }
-.classic-menu-link { display: block; margin-top: 8px; color: var(--red); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
-.classic-menu:hover, .classic-menu:focus-visible { border-color: var(--red); }
+.classic-menu { width: min(100%, 460px); margin: 0 auto 36px; }
+.classic-menu img { width: 100%; height: auto; }
 
 .classic-flavor-pops { margin: 0 0 48px; }
 .classic-flavor-pops h3 { margin: 0 0 22px; font-size: clamp(24px, 3vw, 32px); }
@@ -123,10 +111,30 @@
 <header class="masthead"><div class="wrap"><div class="brand"><img src="../assets/logo-vsw.png" alt="" width="42" height="42"> Vsw <span>/ #KURICHI</span></div><div class="mast-label">NEWS / 2026.11.17</div></div></header>
 <main>
 <section class="hero"><div class="wrap hero-grid"><div><p class="eyebrow">OSAKA UMEKITA / 2026.12.11 — 13</p><h1>うめきたで、<br><em>おいしい出会い。</em></h1><p class="hero-lead">「パンのフェス2026 in うめきた公園」に、<br>#クリチ Vsw CREAM CHEESEが出店します。<br>大阪・梅田で初開催のパンのフェスへ、3日間お届けします。</p><a class="hero-jump" href="#shop-pop-heading">商品カテゴリーを見る ↓</a></div><div class="hero-image"><div class="product-visual hero-visual"><img class="ingredient" src="../assets/blog/umekita-pan-fes-2026/pop-v3/background-purichi.webp" alt=""><img class="food" src="../assets/blog/umekita-pan-fes-2026/pop-v3/image-purichi.webp" alt="バンズを開いたクラシック ブリュレ #プリチ" fetchpriority="high"></div><div class="hero-stamp">HELLO!<br>UMEKITA</div></div></div></section>
-<section class="event" aria-label="開催情報"><div class="wrap"><div class="event-grid"><div><div class="event-label">DATE / 日程</div><div class="event-value">2026年12月11日（金）〜13日（日）<br>11:00〜18:00（予定）</div></div><div><div class="event-label">PLACE / 会場</div><div class="event-value">グラングリーン大阪 うめきた公園<br>ロートハートスクエアうめきた</div></div><div><div class="event-label">SHOP / 出店名</div><div class="event-value">#クリチ Vsw CREAM CHEESE<br>3日間出店</div></div></div><p class="event-note">※パン屋さんエリアは時間帯により有料です。開催情報：パンのフェス公式発表（2026年11月17日確認）</p></div></section>
+<section class="event" id="event-info" aria-label="開催情報">
+  <div class="wrap">
+    <div class="event-grid">
+      <div>
+        <div class="event-label">DATE / 日程</div>
+        <div class="event-value">2026年12月11日（金）〜13日（日）<br>11:00〜18:00（予定）</div>
+        <a class="event-link" href="https://pannofes.jp/event/umekitakouen2026/">パンのフェス公式サイトを見る</a>
+      </div>
+      <div>
+        <div class="event-label">PLACE / 会場</div>
+        <div class="event-value">グラングリーン大阪 うめきた公園<br>ロートハートスクエアうめきた</div>
+        <a class="event-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%AD%E3%83%BC%E3%83%88%E3%83%8F%E3%83%BC%E3%83%88%E3%82%B9%E3%82%AF%E3%82%A8%E3%82%A2%E3%81%86%E3%82%81%E3%81%8D%E3%81%9F">会場をGoogle マップで開く</a>
+      </div>
+      <div>
+        <div class="event-label">SHOP / 出店名</div>
+        <div class="event-value">#クリチ Vsw CREAM CHEESE<br>3日間出店</div>
+      </div>
+    </div>
+    <p class="event-note">※パン屋さんエリアは時間帯により有料です。</p>
+  </div>
+</section>
 <section class="section" id="special-picks" aria-labelledby="special-picks-heading"><div class="wrap"><div class="section-heading"><p class="eyebrow">SPECIAL PICKS</p><h2 id="special-picks-heading">まずは、このふたつ。</h2><p>うめきたで出会う、とっておきの味わい。</p></div><div class="features">
 <article class="feature"><div class="product-visual"><img class="ingredient" src="../assets/blog/umekita-pan-fes-2026/pop-v3/background-purichi.webp" alt="" loading="lazy"><img class="food" src="../assets/blog/umekita-pan-fes-2026/pop-v3/image-purichi.webp" alt="プリチ" loading="lazy"></div><div class="feature-copy"><span class="tag">おすすめ</span><h3>クラシック ブリュレ <span style="white-space:nowrap">#プリチ</span></h3><div class="en">CLASSIC BRÛLÉE #プリチ / プリチ</div><p>ふんわりバンズに、濃厚プリン。</p></div></article>
-<article class="feature"><div class="product-visual"><img class="ingredient" src="../assets/blog/umekita-pan-fes-2026/pop-v3/background-brooklyn.webp" alt="" loading="lazy"><img class="food" src="../assets/blog/umekita-pan-fes-2026/brooklyn-pop/berry-xmas-cutout.webp" alt="チョコクランチと赤いベリーをまとったブルックリンポップオーバー" loading="lazy"></div><div class="feature-copy"><span class="tag">限定</span><h3>BROOKLYN BERRY XMAS #クリチ</h3><div class="en">ブルックリン</div><p>チョコとベリー、濃厚な生クリチ。</p><a class="pop-jump" href="#brooklyn-pop">ブルックリンのクリスマスPOPを見る ↓</a></div></article>
+<article class="feature"><div class="product-visual"><img class="ingredient" src="../assets/blog/umekita-pan-fes-2026/pop-v3/background-brooklyn.webp" alt="" loading="lazy"><img class="food" src="../assets/blog/umekita-pan-fes-2026/brooklyn-pop/berry-xmas-cutout.webp" alt="チョコクランチと赤いベリーをまとったブルックリンポップオーバー" loading="lazy"></div><div class="feature-copy"><span class="tag">限定</span><h3>BROOKLYN BERRY XMAS #クリチ</h3><div class="en">ブルックリン</div><p>チョコとベリー、濃厚な生クリチ。</p><a class="pop-jump" href="#brooklyn-pop">ブルックリンのクリスマス限定商品を見る ↓</a></div></article>
 </div></div></section>
 <section class="category-index" aria-labelledby="shop-pop-heading">
   <div class="wrap">
@@ -140,37 +148,34 @@
   </div>
 </section>
 <section class="section category-section" id="category-purichi" aria-labelledby="purichi-heading"><div class="wrap"><div class="section-heading"><h2 id="purichi-heading">プリチ</h2></div>
-<figure class="purichi-poster"><img src="../assets/blog/umekita-pan-fes-2026/pop-v5/purichi-vintage-a4-no-price.webp" width="1055" height="1491" alt="クラシック ブリュレ #プリチのPOP" loading="lazy" decoding="async"><figcaption>クラシック ブリュレ #プリチ</figcaption></figure>
+<figure class="purichi-poster"><img src="../assets/blog/umekita-pan-fes-2026/pop-v5/purichi-vintage-a4-no-price.webp" width="1055" height="1491" alt="クラシック ブリュレ #プリチ" loading="lazy" decoding="async"><figcaption>クラシック ブリュレ #プリチ</figcaption></figure>
 <a class="back-index" href="#shop-pop-heading">カテゴリー一覧へ ↑</a></div></section>
 <section class="section category-section" id="category-brooklyn" aria-labelledby="brooklyn-heading"><div class="wrap"><div class="section-heading"><h2 id="brooklyn-heading"><span>ブルックリン</span><wbr><span>ポップオーバー</span></h2><p>ザクザクのチョコクランチをまとった生地に、濃厚な生クリチクリームとブルーベリー、クランベリーをサンド。</p></div>
 <section class="brooklyn-pop" id="brooklyn-pop" aria-labelledby="brooklyn-pop-title">
-  <h3 id="brooklyn-pop-title">ブルックリンのクリスマスPOP</h3>
+  <h3 id="brooklyn-pop-title">ブルックリンのクリスマス限定商品</h3>
   <div class="brooklyn-posters">
     <figure>
-      <img src="../assets/blog/umekita-pan-fes-2026/brooklyn-pop/berry-xmas-sage-no-price.webp" width="1055" height="1491" alt="緑のテーブルに並ぶチョコとベリー、クラフト袋からのぞくブルックリンポップオーバーのクリスマスPOP" loading="lazy" decoding="async">
-      <figcaption><a class="pop-jump" href="../assets/blog/umekita-pan-fes-2026/brooklyn-pop/berry-xmas-sage-no-price-A4.pdf">袋入り版を開く（A4 PDF）</a></figcaption>
+      <img src="../assets/blog/umekita-pan-fes-2026/brooklyn-pop/berry-xmas-sage-no-price.webp" width="1055" height="1491" alt="緑のテーブルに並ぶチョコとベリー、クラフト袋からのぞくブルックリンポップオーバーのクリスマス限定商品" loading="lazy" decoding="async">
     </figure>
     <figure id="brooklyn-pop-sky">
-      <img src="../assets/blog/umekita-pan-fes-2026/brooklyn-pop/berry-xmas-blue-sky-no-price.webp" width="1055" height="1491" alt="青空と自由の女神を背景に、チョコとベリーのポップオーバーを手に持ったクリスマスPOP" loading="lazy" decoding="async">
-      <figcaption><a class="pop-jump" href="../assets/blog/umekita-pan-fes-2026/brooklyn-pop/berry-xmas-blue-sky-no-price-A4.pdf">青空・手持ち版を開く（A4 PDF）</a></figcaption>
+      <img src="../assets/blog/umekita-pan-fes-2026/brooklyn-pop/berry-xmas-blue-sky-no-price.webp" width="1055" height="1491" alt="青空と自由の女神を背景に、チョコとベリーのポップオーバーを手に持ったクリスマス限定商品" loading="lazy" decoding="async">
     </figure>
   </div>
 </section>
 <a class="back-index" href="#shop-pop-heading">カテゴリー一覧へ ↑</a></div></section>
 <section class="section lineup category-section" id="category-classic" aria-labelledby="classic-heading"><div class="wrap"><div class="section-heading"><h2 id="classic-heading">CLASSIC#クリチの6つの味</h2></div>
-<a class="classic-menu" id="classic-menu-pop" href="../assets/blog/umekita-pan-fes-2026/classic-pop/classic-menu-no-price-A4.pdf">
-  <img src="../assets/blog/umekita-pan-fes-2026/classic-pop/classic-menu-no-price.webp" width="1054" height="1491" alt="" loading="lazy" decoding="async">
-  <span><strong>6種類の一覧POP</strong><span class="classic-menu-link">印刷用PDFを開く（A4縦）</span></span>
-</a>
+<figure class="classic-menu" id="classic-menu-pop">
+  <img src="../assets/blog/umekita-pan-fes-2026/classic-pop/classic-menu-no-price.webp" width="1054" height="1491" alt="CLASSIC#クリチの6つの味" loading="lazy" decoding="async">
+</figure>
 <section class="classic-flavor-pops" id="classic-flavor-pops" aria-labelledby="classic-flavor-pops-heading">
-  <h3 id="classic-flavor-pops-heading">味別の単品POP</h3>
+  <h3 id="classic-flavor-pops-heading">6つの味をご紹介</h3>
   <div class="classic-flavor-grid">
-    <figure><img src="../assets/blog/umekita-pan-fes-2026/pop-v6/rum-raisin-vintage-a4-no-price.webp" width="1055" height="1491" alt="ラムレーズンのPOP" loading="lazy" decoding="async"><figcaption>ラムレーズン</figcaption></figure>
-    <figure><img src="../assets/blog/umekita-pan-fes-2026/pop-v6/marron-vintage-a4-no-price.webp" width="1055" height="1491" alt="マロンのPOP" loading="lazy" decoding="async"><figcaption>マロン</figcaption></figure>
-    <figure><img src="../assets/blog/umekita-pan-fes-2026/pop-v6/matcha-vintage-a4-no-price.webp" width="1055" height="1491" alt="抹茶あんこのPOP" loading="lazy" decoding="async"><figcaption>抹茶あんこ</figcaption></figure>
-    <figure><img src="../assets/blog/umekita-pan-fes-2026/pop-v6/strawberry-vintage-a4-no-price.webp" width="1055" height="1491" alt="いちごのPOP" loading="lazy" decoding="async"><figcaption>いちご</figcaption></figure>
-    <figure><img src="../assets/blog/umekita-pan-fes-2026/pop-v6/chocolate-vintage-a4-no-price.webp" width="1055" height="1491" alt="チョコのPOP" loading="lazy" decoding="async"><figcaption>チョコ</figcaption></figure>
-    <figure><img src="../assets/blog/umekita-pan-fes-2026/pop-v6/vanilla-maple-vintage-a4-no-price.webp" width="1055" height="1491" alt="バニラメープルのPOP" loading="lazy" decoding="async"><figcaption>バニラメープル</figcaption></figure>
+    <figure><img src="../assets/blog/umekita-pan-fes-2026/pop-v6/rum-raisin-vintage-a4-no-price.webp" width="1055" height="1491" alt="ラムレーズン" loading="lazy" decoding="async"><figcaption>ラムレーズン</figcaption></figure>
+    <figure><img src="../assets/blog/umekita-pan-fes-2026/pop-v6/marron-vintage-a4-no-price.webp" width="1055" height="1491" alt="マロン" loading="lazy" decoding="async"><figcaption>マロン</figcaption></figure>
+    <figure><img src="../assets/blog/umekita-pan-fes-2026/pop-v6/matcha-vintage-a4-no-price.webp" width="1055" height="1491" alt="抹茶あんこ" loading="lazy" decoding="async"><figcaption>抹茶あんこ</figcaption></figure>
+    <figure><img src="../assets/blog/umekita-pan-fes-2026/pop-v6/strawberry-vintage-a4-no-price.webp" width="1055" height="1491" alt="いちご" loading="lazy" decoding="async"><figcaption>いちご</figcaption></figure>
+    <figure><img src="../assets/blog/umekita-pan-fes-2026/pop-v6/chocolate-vintage-a4-no-price.webp" width="1055" height="1491" alt="チョコ" loading="lazy" decoding="async"><figcaption>チョコ</figcaption></figure>
+    <figure><img src="../assets/blog/umekita-pan-fes-2026/pop-v6/vanilla-maple-vintage-a4-no-price.webp" width="1055" height="1491" alt="バニラメープル" loading="lazy" decoding="async"><figcaption>バニラメープル</figcaption></figure>
   </div>
 </section>
 <div class="grid">
