@@ -34,6 +34,39 @@
 .brook-sheet{height:100%;background:#381d12;color:#fff3d7;display:flex;flex-direction:column}
 .brook-art{width:100%;flex:none;overflow:hidden;aspect-ratio:1055/1190}.brook-hand .brook-art{aspect-ratio:1055/1152}
 .brook-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+@media screen and (min-width:601px) and (max-width:1279px) {
+  #special-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media screen and (min-width:1280px) {
+  #special-gallery { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+/* The berry still life sits behind the original printed masthead and torn red edge. */
+#brooklyn-berry { scroll-margin-top:16px; }
+.brook-berry .brook-art { position:relative; aspect-ratio:1055/1152; background:#50311e; }
+.berry-photo { position:absolute; inset:32% 1.75% .55%; overflow:hidden; border:.28cqw solid #8b643f; }
+.berry-photo img { position:absolute; inset:0; object-position:center; }
+.berry-photo .berry-popover { inset:12% 17.5% 1.5%; width:65%; height:86.5%; object-fit:contain; filter:drop-shadow(0 .85cqw .7cqw #603a2340); }
+.brook-berry .berry-print,.brook-berry .berry-seal { position:absolute; inset:0; object-position:top; }
+.berry-print {
+  clip-path:polygon(0 0,100% 0,100% 84.9%,98.8% 83.2%,97.4% 79.5%,96.4% 78.5%,95.8% 74.5%,94.2% 72.7%,94.4% 71.1%,92.5% 67.2%,93.1% 65.6%,91.1% 62.8%,91.6% 59.9%,90.4% 58.1%,91.7% 55.6%,92.8% 50%,92.1% 45.8%,89.8% 41.5%,82.8% 41.5%,81.4% 42.4%,18% 42.4%,16.4% 41.5%,13% 41.5%,14.2% 39%,12.3% 37.2%,0 36%);
+}
+/* Keep the scalloped edge of the original letterpress seal. */
+.berry-seal {
+  clip-path:polygon(
+    95.22% 52.52%, 94.37% 53.45%, 95.19% 54.40%, 94.17% 55.16%, 94.80% 56.24%, 93.66% 56.82%,
+    94.08% 57.99%, 92.85% 58.37%, 93.05% 59.60%, 91.75% 59.76%, 91.73% 61.02%, 90.42% 60.96%,
+    90.16% 62.20%, 88.88% 61.93%, 88.40% 63.11%, 87.18% 62.63%, 86.50% 63.72%, 85.37% 63.05%,
+    84.51% 64.01%, 83.52% 63.17%, 82.50% 63.98%, 81.67% 62.99%, 80.52% 63.62%, 79.88% 62.51%,
+    78.65% 62.95%, 78.21% 61.75%, 76.92% 61.98%, 76.71% 60.74%, 75.40% 60.75%, 75.42% 59.50%,
+    74.13% 59.29%, 74.38% 58.07%, 73.16% 57.65%, 73.62% 56.49%, 72.50% 55.88%, 73.17% 54.82%,
+    72.19% 54.02%, 73.04% 53.10%, 72.22% 52.15%, 73.24% 51.38%, 72.61% 50.31%, 73.75% 49.73%,
+    73.33% 48.55%, 74.57% 48.18%, 74.37% 46.95%, 75.66% 46.78%, 75.69% 45.53%, 77.00% 45.58%,
+    77.25% 44.35%, 78.54% 44.62%, 79.01% 43.44%, 80.23% 43.92%, 80.91% 42.83%, 82.04% 43.50%,
+    82.90% 42.53%, 83.89% 43.38%, 84.91% 42.57%, 85.74% 43.56%, 86.89% 42.93%, 87.53% 44.03%,
+    88.77% 43.60%, 89.20% 44.79%, 90.49% 44.56%, 90.70% 45.80%, 92.01% 45.80%, 91.99% 47.04%,
+    93.28% 47.25%, 93.03% 48.47%, 94.25% 48.89%, 93.79% 50.05%, 94.91% 50.67%, 94.24% 51.72%
+  );
+}
 .brook-foot{position:relative;background:#381d12;flex:1;min-height:0;padding:1.6cqw 4.7cqw 1.8cqw;display:flex;flex-direction:column;justify-content:center;text-align:center;border:.5cqw double #bf9761;margin:0 1.4cqw 1.4cqw}
 .brook-sale{display:flex;align-items:center;justify-content:space-between;gap:1.5cqw;text-align:left;border-bottom:.16cqw solid #a87e50;line-height:1.2;padding-bottom:.9cqw;margin-bottom:1cqw}
 .brook-sale>span{font-weight:700;font-size:2.35cqw}.brook-sale>b{font-size:2.7cqw}.brook-sale strong{font-size:6.9cqw;line-height:.95;color:#ffda8f}.brook-sale small{font-size:1.95cqw}
@@ -124,7 +157,7 @@
 .gift-poster .price-number{font-size:7.3cqw}.gift-poster .price-unit{font-size:2.7cqw}.gift-poster .price-tax{font-size:1.9cqw}
 .gift-poster .price:has(.unpriced){display:none}
 .gift-footer{margin:1.8cqw 0 0;border-top:.16cqw solid #b79668;padding-top:1cqw;color:#67473a;font-size:1.75cqw;letter-spacing:.06em}
-</style></head><body class="invalid"><header class="top"><strong class="brand-head">Vsw <span>/ #クリチ</span></strong><span>パンのフェス2026 in うめきた公園　｜　STAFF</span></header><main class="wrap"><div class="intro"><p class="eyebrow">POP GALLERY / 2026.12.11—13</p><h1>うめきた POP 一覧</h1><p>POPを一覧で確認し、それぞれのカードからA4縦で印刷できます。価格を編集できるPOPは、税込価格を確認してから印刷してください。印刷設定はA4・縦・余白なし、背景のグラフィックを有効にしてください。</p></div><nav class="jumps" aria-label="POPの種類"><a href="#new">新しいPOP ↓</a><a href="#flavor-posters">プリチとCLASSICのクラフト調POP ↓</a><a href="#brooklyn-kraft">ブルックリンのクラフト調POP ↓</a><a href="#individual">商品別POP ↓</a></nav><section class="group" id="new"><h2>新しいPOP</h2><p class="description">CLASSICの6種一覧と、ブルックリンの袋入り・手持ちの2案です。マロン・いちご・チョコの断面は、具材を反映した商品イメージです。</p><div class="gallery" id="special-gallery"></div></section><div id="kraft-gallery">
+</style></head><body class="invalid"><header class="top"><strong class="brand-head">Vsw <span>/ #クリチ</span></strong><span>パンのフェス2026 in うめきた公園　｜　STAFF</span></header><main class="wrap"><div class="intro"><p class="eyebrow">POP GALLERY / 2026.12.11—13</p><h1>うめきた POP 一覧</h1><p>POPを一覧で確認し、それぞれのカードからA4縦で印刷できます。価格を編集できるPOPは、税込価格を確認してから印刷してください。印刷設定はA4・縦・余白なし、背景のグラフィックを有効にしてください。</p></div><nav class="jumps" aria-label="POPの種類"><a href="#new">新しいPOP ↓</a><a href="#flavor-posters">プリチとCLASSICのクラフト調POP ↓</a><a href="#brooklyn-kraft">ブルックリンのクラフト調POP ↓</a><a href="#individual">商品別POP ↓</a></nav><section class="group" id="new"><h2>新しいPOP</h2><p class="description">CLASSICの6種一覧と、ブルックリンの袋入り・手持ち・ベリーとチョコの3案です。マロン・いちご・チョコの断面は、具材を反映した商品イメージです。</p><div class="gallery" id="special-gallery"></div></section><div id="kraft-gallery">
   <section class="group" id="kraft">
     <h2 id="flavor-posters">プリチとCLASSICのクラフト調POP</h2>
     <p class="description">税込価格は各POPの下で変更できます。入力した金額で、その1枚をA4印刷できます。</p>
@@ -201,6 +234,25 @@
     <div class="brook-foot">
       <div class="brook-sale"><span>ブルックリン<br>ベリークリスマス #クリチ</span><b><strong data-amount>650</strong> 円<small>（税込）</small></b></div>
       <p class="brook-lead">ふくらむかたち。自由なおいしさ。</p><p class="brook-copy">同じじゃない。それがいい。<br>ひとつひとつの個性を楽しむ、ブルックリンスタイル。</p><p class="brook-sign">Vsw / #KURICHI</p>
+    </div>
+  </div>
+</template>
+
+<template id="design-brooklyn-berry">
+  <div class="brook-sheet brook-berry">
+    <div class="brook-art">
+      <div class="berry-photo">
+        <img src="../assets/blog/umekita-pan-fes-2026/pop-v3/background-brooklyn.webp" alt="">
+        <img class="berry-popover" src="../assets/blog/umekita-pan-fes-2026/brooklyn-pop/berry-xmas-cutout.webp" alt="ベリーとチョコを添えたブルックリン ベリークリスマス。チョコがけのポップオーバーに赤いベリーと粉糖">
+      </div>
+      <img class="berry-print" src="../assets/blog/umekita-pan-fes-2026/pop-v5/brooklyn-vintage-a4.webp" alt="BROOKLYN POP｜BERRY XMAS #クリチ">
+      <img class="berry-seal" src="../assets/blog/umekita-pan-fes-2026/pop-v5/brooklyn-vintage-a4.webp" alt="">
+    </div>
+    <div class="brook-foot">
+      <div class="brook-sale"><span>ブルックリン<br>ベリークリスマス #クリチ</span><b><strong data-amount>650</strong> 円<small>（税込）</small></b></div>
+      <p class="brook-lead">チョコとベリー、濃厚な生クリチ。</p>
+      <p class="brook-copy">ふくらむかたち。自由なおいしさ。</p>
+      <p class="brook-sign">Vsw / #KURICHI</p>
     </div>
   </div>
 </template>
@@ -418,8 +470,33 @@ function refreshPrices(){for(const s of cards){if(!s.input)continue;if(s.priceKe
   amount.textContent=number;
   if(s.kraftNumber)amount.style.setProperty('--characters',String(number.length));
 }const price=s.sheet.querySelector('.price');if(price){price.replaceChildren();if(s.valid){price.append(element('span','price-number',number),element('span','price-unit','円'),element('span','price-tax','（税込）'))}else price.append(element('span','unpriced','価格を入力してください'))}setStatus(s)}}
-const specials=[['classic6','CLASSIC #クリチ 6種一覧'],['brooklyn-bag','ブルックリン（袋入り）'],['brooklyn-hand','ブルックリン（手持ち）']];
-for(const [id,title] of specials){const state=cardBase(document.getElementById('special-gallery'),title);const design=document.getElementById('design-'+id);const poster=element('article','special-poster');state.sheet.append(poster);if(design instanceof HTMLTemplateElement)poster.append(design.content.cloneNode(true));else state.error='レイアウトを読み込めませんでした。';state.priceKey=id==='classic6'?'classic':'brooklyn';state.priceLabel=id==='classic6'?'税込価格（各種・円）':'税込価格（円）';priceControl(state,id==='classic6'?classicPrice:products[1].price,v=>{if(id==='classic6')classicPrice=v;else products[1].price=v});makeButton(state);if(id==='classic6')choose(state);if(!state.error)loadImages(state);else setStatus(state)}
+const specials = [
+  ['classic6', 'CLASSIC #クリチ 6種一覧'],
+  ['brooklyn-bag', 'ブルックリン（袋入り）'],
+  ['brooklyn-hand', 'ブルックリン（手持ち）'],
+  ['brooklyn-berry', 'ブルックリン（ベリーとチョコ）']
+];
+for (const [id, title] of specials) {
+  const state = cardBase(document.getElementById('special-gallery'), title);
+  state.card.id = id;
+  const design = document.getElementById('design-' + id);
+  const poster = element('article', 'special-poster');
+  state.sheet.append(poster);
+  if (design instanceof HTMLTemplateElement) poster.append(design.content.cloneNode(true));
+  else state.error = 'レイアウトを読み込めませんでした。';
+
+  const classic = id === 'classic6';
+  state.priceKey = classic ? 'classic' : 'brooklyn';
+  state.priceLabel = classic ? '税込価格（各種・円）' : '税込価格（円）';
+  priceControl(state, classic ? classicPrice : products[1].price, value => {
+    if (classic) classicPrice = value;
+    else products[1].price = value;
+  });
+  makeButton(state);
+  if (classic) choose(state);
+  if (state.error) setStatus(state);
+  else loadImages(state);
+}
 // Box coordinates are measured on the 1055 × 1491 master artworks.
 function drawKraftPoster(item, state, product) {
   const [x, y, width, height] = item.numeralBox;
