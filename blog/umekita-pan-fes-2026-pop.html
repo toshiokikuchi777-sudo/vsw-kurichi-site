@@ -142,7 +142,8 @@
 
 /* Christmas gift poster */
 .status.awaiting-price{color:#776c60}
-#gift{scroll-margin-top:20px}
+#gift,#eating-guide{scroll-margin-top:20px}
+#eating-guide .sheet>img{display:block;object-fit:contain;background:#fff}
 .gift-poster{width:100%;height:100%;display:flex;flex-direction:column;background:#f9efdf;color:#441e28;text-align:center;overflow:hidden}
 .gift-crown{background:#521c2a;color:#fff0d6;padding:2.6cqw 5.2cqw 2.8cqw;border-bottom:.48cqw solid #c7a165}
 .gift-mast,.gift-footer{display:flex;align-items:center;justify-content:space-between}
@@ -158,7 +159,7 @@
 .gift-flavors{font-size:2.15cqw;line-height:1.55;margin:1cqw 0 0}
 .gift-poster .poster-price{color:#712934;margin:1cqw auto 0}
 .gift-footer{margin:1.8cqw 0 0;border-top:.16cqw solid #b79668;padding-top:1cqw;color:#67473a;font-size:1.75cqw;letter-spacing:.06em}
-</style></head><body class="invalid"><header class="top"><strong class="brand-head">Vsw <span>/ #クリチ</span></strong><span>パンのフェス2026 in うめきた公園　｜　STAFF</span></header><main class="wrap"><div class="intro"><p class="eyebrow">POP GALLERY / 2026.12.11—13</p><h1>うめきた POP 一覧</h1><p>POPを一覧で確認し、それぞれのカードからA4縦で印刷できます。価格を編集できるPOPは、税込価格を確認してから印刷してください。印刷設定はA4・縦・余白なし、背景のグラフィックを有効にしてください。</p></div><nav class="jumps" aria-label="POPの種類"><a href="#new">新しいPOP ↓</a><a href="#flavor-posters">プリチとCLASSICのクラフト調POP ↓</a><a href="#brooklyn-kraft">ブルックリンのクラフト調POP ↓</a><a href="#christmas-gift">クリスマスギフトセット ↓</a></nav><section class="group" id="new"><h2>新しいPOP</h2><p class="description">CLASSICの6種一覧と、ブルックリンの袋入り・手持ち・ベリーとチョコの3案です。マロン・いちご・チョコの断面は、具材を反映した商品イメージです。</p><div class="gallery" id="special-gallery"></div></section><div id="kraft-gallery">
+</style></head><body class="invalid"><header class="top"><strong class="brand-head">Vsw <span>/ #クリチ</span></strong><span>パンのフェス2026 in うめきた公園　｜　STAFF</span></header><main class="wrap"><div class="intro"><p class="eyebrow">POP GALLERY / 2026.12.11—13</p><h1>うめきた POP 一覧</h1><p>POPを一覧で確認し、それぞれのカードからA4縦で印刷できます。価格を編集できるPOPは、税込価格を確認してから印刷してください。印刷設定はA4・縦・余白なし、背景のグラフィックを有効にしてください。</p></div><nav class="jumps" aria-label="POPの種類"><a href="#new">新しいPOP ↓</a><a href="#flavor-posters">プリチとCLASSICのクラフト調POP ↓</a><a href="#brooklyn-kraft">ブルックリンのクラフト調POP ↓</a><a href="#christmas-gift">クリスマスギフトセット ↓</a><a href="#eating-guide">おいしい食べ方 ↓</a></nav><section class="group" id="new"><h2>新しいPOP</h2><p class="description">CLASSICの6種一覧と、ブルックリンの袋入り・手持ち・ベリーとチョコの3案です。マロン・いちご・チョコの断面は、具材を反映した商品イメージです。</p><div class="gallery" id="special-gallery"></div></section><div id="kraft-gallery">
   <section class="group" id="kraft">
     <h2 id="flavor-posters">プリチとCLASSICのクラフト調POP</h2>
     <p class="description">税込価格は各POPの下で変更できます。入力した金額で、その1枚をA4印刷できます。</p>
@@ -456,6 +457,7 @@ function priceControl(state, value, onInput) {
 }
 function refreshPrices() {
   for (const state of cards) {
+    if (!state.input) continue;
     if (state.priceKey === 'brooklyn') state.input.value = brooklynPrice;
     state.valid = priceValid(state.input);
     state.amount.textContent = state.valid ? Number(state.input.value).toLocaleString('ja-JP') : '—';
@@ -611,6 +613,16 @@ function makeGiftPoster(state, product) {
   loadImages(state);
 }
 const gift = products.find(product => product.gift);
-makeGiftPoster(cardBase(document.getElementById('gift-gallery'), gift.name), gift);
+const giftGallery = document.getElementById('gift-gallery');
+makeGiftPoster(cardBase(giftGallery, gift.name), gift);
+
+const guide = cardBase(giftGallery, 'ウーピー#クリチのおいしい食べ方');
+guide.card.id = 'eating-guide';
+const guideImage = element('img');
+guideImage.src = '../assets/blog/umekita-pan-fes-2026/team-pop/woopee-eating-guide.webp';
+guideImage.alt = '冷凍庫から出して、室温20℃前後で約30秒が目安です。冷たいうちはアイスサンドのような食感。もう少し待つとなめらかな口どけに。−18℃以下の冷凍庫で保存し、賞味期限はパッケージをご確認ください。一度解凍した商品の再冷凍はお避けください。';
+guide.sheet.append(guideImage);
+makeButton(guide);
+loadImages(guide);
 refreshPrices();
 </script></body></html>
