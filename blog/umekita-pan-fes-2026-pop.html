@@ -45,57 +45,41 @@
 
 
 #flavor-posters { scroll-margin-top:20px; }
-.flavor-poster {
-  height:100%; display:flex; flex-direction:column; overflow:hidden;
-  color:var(--flavor-ink); background:var(--flavor-paper);
-  font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+/* Color the two paper panels, keeping the photography in the middle unfiltered. */
+.stock-filters { position:absolute; pointer-events:none; }
+.colored-stock { isolation:isolate; background:#fff9e8; --dye-mode:color; --dye-opacity:.9; }
+.colored-stock[data-stock="chocolate"] { --dye-mode:multiply; --dye-opacity:.57; }
+.stock-ink {
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+  mix-blend-mode:var(--dye-mode); opacity:var(--dye-opacity);
+  -webkit-mask-image:linear-gradient(black 0 25%, transparent 33%, transparent 77%, black 77.7% 100%);
+  mask-image:linear-gradient(black 0 25%, transparent 33%, transparent 77%, black 77.7% 100%);
 }
-.flavor-head { flex:none; padding:5cqw 6.3cqw 0; }
-.flavor-brand {
-  display:flex; justify-content:space-between; align-items:baseline; gap:2cqw;
-  color:var(--flavor-ink); border-bottom:.3cqw solid currentColor; padding-bottom:1.6cqw;
+.colored-stock .kraft-number,.stock-caption { isolation:isolate; }
+.stock-patch {
+  position:absolute; inset:0; overflow:hidden; clip-path:inset(0);
+  filter:var(--dye-filter); mix-blend-mode:var(--dye-mode); opacity:var(--dye-opacity);
 }
-.flavor-brand b { font:bold italic 4.3cqw Georgia,serif; line-height:1; }
-.flavor-brand span { font-weight:750; font-size:2.9cqw; letter-spacing:.04em; }
-.flavor-head .flavor-name {
-  margin:3.2cqw 0 .4cqw; font-family:inherit; font-weight:900; font-size:12.2cqw;
-  line-height:1.18; letter-spacing:-.075em; white-space:nowrap;
+.colored-stock .kraft-number strong,.stock-caption span { z-index:1; }
+.stock-scene { position:absolute; inset:0; pointer-events:none; }
+.stock-frame {
+  position:absolute; left:3.1%; top:33.15%; width:94.6%; height:43.8%;
+  clip-path:polygon(0 0, 91.5% 0.0%, 92.5% 3.8%, 93.8% 7.7%, 93.9% 11.5%, 94.7% 15.3%, 95.2% 19.1%, 95.2% 23.0%, 95.1% 26.8%, 94.4% 30.6%, 92.8% 34.5%, 92.3% 38.3%, 92.3% 42.1%, 93.4% 45.9%, 94.2% 49.8%, 95.1% 53.6%, 95.6% 57.4%, 96.0% 61.3%, 96.3% 65.1%, 97.2% 68.9%, 98.2% 72.7%, 99.1% 76.6%, 100.0% 80.4%, 100.0% 100.0%, 0 100%);
+  -webkit-mask-image:linear-gradient(transparent, black 2.7%);
+  mask-image:linear-gradient(transparent, black 2.7%);
 }
-.flavor-english {
-  margin:0; font:600 3cqw/1.2 "Helvetica Neue",Arial,sans-serif;
-  text-transform:uppercase; letter-spacing:.12em;
+.stock-setting { display:block; width:100%; height:100%; object-fit:cover; }
+.stock-sandwich {
+  position:absolute; left:5.4%; top:2%; width:77%; height:96%;
+  object-fit:contain; filter:drop-shadow(0 1cqw .6cqw #41251046);
 }
-.flavor-visual {
-  flex:1; min-height:0; position:relative; isolation:isolate;
-  overflow:hidden; clip-path:inset(0); display:grid; place-items:center;
+.stock-seal { display:block; width:100%; height:100%; clip-path:ellipse(10.8% 7.55% at 82.1% 42%); }
+.stock-caption {
+  position:absolute; left:9%; top:79.2%; width:46.5%; height:8.5%;
+  overflow:hidden; clip-path:inset(0); display:grid; align-content:center;
+  color:#311c12; font:800 4.1cqw/1.22 "Yu Mincho","Hiragino Mincho ProN",serif;
 }
-.flavor-visual::before {
-  content:""; position:absolute; width:164%; height:122%; left:-29%; bottom:-69%;
-  border-radius:50%; background:var(--flavor-wash); transform:rotate(-12deg);
-}
-.flavor-visual img {
-  position:absolute; inset:3% 5% 2%; width:90%; height:95%; object-fit:contain;
-  filter:drop-shadow(0 1.55cqw 1.25cqw rgb(66 40 23 / .16));
-}
-.flavor-poster.purichi .flavor-visual img { inset:0; width:100%; height:100%; }
-.flavor-foot {
-  flex:none; display:flex; align-items:center; justify-content:space-between; gap:3cqw;
-  background:#fffcf6; padding:4.5cqw 5.7cqw; min-height:22cqw;
-}
-.flavor-copy {
-  margin:0; max-width:53%; font-size:3.45cqw; font-weight:700; line-height:1.55;
-  color:#372c28; line-break:strict;
-}
-.flavor-copy span { display:block; }
-.flavor-foot .price { flex:none; margin:0; color:var(--flavor-ink); gap:.6cqw; }
-.flavor-foot .price-number {
-  font:750 8.7cqw/1 "Helvetica Neue",Arial,sans-serif;
-  font-variant-numeric:tabular-nums; letter-spacing:-.055em;
-}
-.flavor-foot .price-unit { font-size:3.25cqw; }
-.flavor-foot .price-tax { font-size:2.05cqw; }
-.flavor-foot .unpriced { font-size:2.6cqw; }
-
+.stock-caption span { position:relative; display:block; text-align:center; white-space:nowrap; }
 /* The printed yen/tax lettering is part of the original kraft artwork. */
 .kraft-poster { width:100%; height:100%; position:relative; }
 .kraft-art {
@@ -140,9 +124,9 @@
 .gift-poster .price-number{font-size:7.3cqw}.gift-poster .price-unit{font-size:2.7cqw}.gift-poster .price-tax{font-size:1.9cqw}
 .gift-poster .price:has(.unpriced){display:none}
 .gift-footer{margin:1.8cqw 0 0;border-top:.16cqw solid #b79668;padding-top:1cqw;color:#67473a;font-size:1.75cqw;letter-spacing:.06em}
-</style></head><body class="invalid"><header class="top"><strong class="brand-head">Vsw <span>/ #クリチ</span></strong><span>パンのフェス2026 in うめきた公園　｜　STAFF</span></header><main class="wrap"><div class="intro"><p class="eyebrow">POP GALLERY / 2026.12.11—13</p><h1>うめきた POP 一覧</h1><p>POPを一覧で確認し、それぞれのカードからA4縦で印刷できます。価格を編集できるPOPは、税込価格を確認してから印刷してください。印刷設定はA4・縦・余白なし、背景のグラフィックを有効にしてください。</p></div><nav class="jumps" aria-label="POPの種類"><a href="#new">新しいPOP ↓</a><a href="#flavor-posters">プリチとCLASSICのPOP ↓</a><a href="#brooklyn-kraft">ブルックリンのクラフト調POP ↓</a><a href="#individual">商品別POP ↓</a></nav><section class="group" id="new"><h2>新しいPOP</h2><p class="description">CLASSICの6種一覧と、ブルックリンの袋入り・手持ちの2案です。マロン・いちご・チョコの断面は、具材を反映した商品イメージです。</p><div class="gallery" id="special-gallery"></div></section><div id="kraft-gallery">
+</style></head><body class="invalid"><header class="top"><strong class="brand-head">Vsw <span>/ #クリチ</span></strong><span>パンのフェス2026 in うめきた公園　｜　STAFF</span></header><main class="wrap"><div class="intro"><p class="eyebrow">POP GALLERY / 2026.12.11—13</p><h1>うめきた POP 一覧</h1><p>POPを一覧で確認し、それぞれのカードからA4縦で印刷できます。価格を編集できるPOPは、税込価格を確認してから印刷してください。印刷設定はA4・縦・余白なし、背景のグラフィックを有効にしてください。</p></div><nav class="jumps" aria-label="POPの種類"><a href="#new">新しいPOP ↓</a><a href="#flavor-posters">プリチとCLASSICのクラフト調POP ↓</a><a href="#brooklyn-kraft">ブルックリンのクラフト調POP ↓</a><a href="#individual">商品別POP ↓</a></nav><section class="group" id="new"><h2>新しいPOP</h2><p class="description">CLASSICの6種一覧と、ブルックリンの袋入り・手持ちの2案です。マロン・いちご・チョコの断面は、具材を反映した商品イメージです。</p><div class="gallery" id="special-gallery"></div></section><div id="kraft-gallery">
   <section class="group" id="kraft">
-    <h2 id="flavor-posters">プリチとCLASSICのフレーバーPOP</h2>
+    <h2 id="flavor-posters">プリチとCLASSICのクラフト調POP</h2>
     <p class="description">税込価格は各POPの下で変更できます。入力した金額で、その1枚をA4印刷できます。</p>
     <div class="gallery" id="flavor-gallery"></div>
   </section>
@@ -152,6 +136,16 @@
   </section>
 </div><section class="group" id="individual"><h2>商品別POP</h2><p class="description">商品ごとに税込価格を変更できます。変更内容はこの画面を開いている間だけ保持されます。6種一覧の価格は別に設定します。</p><div class="gallery" id="individual-gallery"></div></section><div class="draft-print">価格と画像の読み込みを確認してから印刷してください。</div></main>
 
+<!-- Select yellow-brown paper fibers, leaving dark ink and the red brand tape visible. -->
+<svg class="stock-filters" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg"><defs>
+  <filter id="stock-purichi" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.8941  0 0 0 0 0.7255  0 0 0 0 0.2431  -3 11 -8 0 -0.32"/></filter>
+  <filter id="stock-rum-raisin" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.6824  0 0 0 0 0.5412  0 0 0 0 0.7922  -3 11 -8 0 -0.32"/></filter>
+  <filter id="stock-marron" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.8118  0 0 0 0 0.5020  0 0 0 0 0.3490  -3 11 -8 0 -0.32"/></filter>
+  <filter id="stock-matcha" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.5137  0 0 0 0 0.6392  0 0 0 0 0.4078  -3 11 -8 0 -0.32"/></filter>
+  <filter id="stock-strawberry" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.8863  0 0 0 0 0.5490  0 0 0 0 0.6431  -3 11 -8 0 -0.32"/></filter>
+  <filter id="stock-chocolate" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.6235  0 0 0 0 0.4471  0 0 0 0 0.4039  -3 11 -8 0 -0.32"/></filter>
+  <filter id="stock-vanilla-maple" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.5176  0 0 0 0 0.7098  0 0 0 0 0.7765  -3 11 -8 0 -0.32"/></filter>
+</defs></svg>
 <template id="design-classic6">
   <div class="six-sheet">
     <div class="six-mast"><b>Vsw / #KURICHI</b><span>パンのフェス2026 in うめきた公園</span></div>
@@ -220,16 +214,16 @@
     "price": 500,
     "image": "../assets/blog/umekita-pan-fes-2026/pop-v3/image-purichi.webp",
     "background": "../assets/blog/umekita-pan-fes-2026/pop-v3/background-purichi.webp",
-    "flavorAd": {
-      "title": "#プリチ",
-      "subtitle": "Classic Brûlée",
-      "paper": "#fff0ba",
-      "wash": "#f2bc50",
-      "ink": "#63310f",
-      "copyLines": [
-        "ふんわりバンズに、",
-        "濃厚なブリュレプリン。"
-      ]
+    "stockAd": {
+      "key": "purichi",
+      "image": "../assets/blog/umekita-pan-fes-2026/pop-v5/purichi-vintage-a4.webp",
+      "numeralBox": [
+        645,
+        1197,
+        199,
+        111
+      ],
+      "pigment": "#e4b93e"
     }
   },
   {
@@ -249,16 +243,16 @@
     "price": 500,
     "image": "../assets/blog/umekita-pan-fes-2026/pop-v3/image-rum-raisin.webp",
     "background": "../assets/blog/umekita-pan-fes-2026/pop-v3/background-rum-raisin.webp",
-    "flavorAd": {
-      "title": "ラムレーズン",
-      "subtitle": "Rum Raisin",
-      "paper": "#f4eafb",
-      "wash": "#cfbadf",
-      "ink": "#4e315d",
-      "copyLines": [
-        "ラムの香りと、",
-        "レーズンの甘み。"
-      ]
+    "stockAd": {
+      "key": "rum-raisin",
+      "image": "../assets/blog/umekita-pan-fes-2026/pop-v6/rum-raisin-vintage-a4.webp",
+      "numeralBox": [
+        602,
+        1194,
+        211,
+        114
+      ],
+      "pigment": "#ae8aca"
     }
   },
   {
@@ -269,12 +263,16 @@
     "price": 500,
     "image": "../assets/blog/umekita-pan-fes-2026/team-pop/marron-disc.webp",
     "background": "../assets/blog/umekita-pan-fes-2026/pop-v3/background-marron.webp",
-    "flavorAd": {
-      "title": "マロン",
-      "subtitle": "Marron",
-      "paper": "#ffe7ce",
-      "wash": "#e9b78e",
-      "ink": "#683b27",
+    "stockAd": {
+      "key": "marron",
+      "image": "../assets/blog/umekita-pan-fes-2026/pop-v6/marron-vintage-a4.webp",
+      "numeralBox": [
+        645,
+        1195,
+        199,
+        113
+      ],
+      "pigment": "#cf8059",
       "copyLines": [
         "マロンダイスと",
         "パイクラム入り。"
@@ -289,16 +287,16 @@
     "price": 500,
     "image": "../assets/blog/umekita-pan-fes-2026/pop-v3/image-matcha.webp",
     "background": "../assets/blog/umekita-pan-fes-2026/pop-v3/background-matcha.webp",
-    "flavorAd": {
-      "title": "抹茶あんこ",
-      "subtitle": "Matcha & Anko",
-      "paper": "#edf4d2",
-      "wash": "#bad397",
-      "ink": "#345135",
-      "copyLines": [
-        "抹茶のほろ苦さに、",
-        "あんこの甘み。"
-      ]
+    "stockAd": {
+      "key": "matcha",
+      "image": "../assets/blog/umekita-pan-fes-2026/pop-v6/matcha-vintage-a4.webp",
+      "numeralBox": [
+        611,
+        1195,
+        216,
+        113
+      ],
+      "pigment": "#83a368"
     }
   },
   {
@@ -309,12 +307,16 @@
     "price": 500,
     "image": "../assets/blog/umekita-pan-fes-2026/team-pop/strawberry-disc.webp",
     "background": "../assets/blog/umekita-pan-fes-2026/pop-v3/background-strawberry.webp",
-    "flavorAd": {
-      "title": "いちご",
-      "subtitle": "Strawberry",
-      "paper": "#ffe5e8",
-      "wash": "#f1b9bd",
-      "ink": "#862940",
+    "stockAd": {
+      "key": "strawberry",
+      "image": "../assets/blog/umekita-pan-fes-2026/pop-v6/strawberry-vintage-a4.webp",
+      "numeralBox": [
+        645,
+        1196,
+        199,
+        112
+      ],
+      "pigment": "#e28ca4",
       "copyLines": [
         "ドライいちご入りの",
         "クリームチーズ。"
@@ -329,12 +331,16 @@
     "price": 500,
     "image": "../assets/blog/umekita-pan-fes-2026/team-pop/chocolate-disc.webp",
     "background": "../assets/blog/umekita-pan-fes-2026/pop-v3/background-chocolate.webp",
-    "flavorAd": {
-      "title": "チョコ",
-      "subtitle": "Chocolate",
-      "paper": "#f5dfd8",
-      "wash": "#ce9c8c",
-      "ink": "#552e29",
+    "stockAd": {
+      "key": "chocolate",
+      "image": "../assets/blog/umekita-pan-fes-2026/pop-v6/chocolate-vintage-a4.webp",
+      "numeralBox": [
+        625,
+        1195,
+        220,
+        112
+      ],
+      "pigment": "#9f7267",
       "copyLines": [
         "チョコチップ入りの",
         "クリームチーズ。"
@@ -349,16 +355,16 @@
     "price": 500,
     "image": "../assets/blog/umekita-pan-fes-2026/pop-v3/image-vanilla-maple.webp",
     "background": "../assets/blog/umekita-pan-fes-2026/pop-v3/background-vanilla-maple.webp",
-    "flavorAd": {
-      "title": "バニラメープル",
-      "subtitle": "Vanilla Maple",
-      "paper": "#fff4d7",
-      "wash": "#f0d790",
-      "ink": "#63472a",
-      "copyLines": [
-        "バニラの香りと、",
-        "メープルの甘み。"
-      ]
+    "stockAd": {
+      "key": "vanilla-maple",
+      "image": "../assets/blog/umekita-pan-fes-2026/pop-v6/vanilla-maple-vintage-a4.webp",
+      "numeralBox": [
+        620,
+        1196,
+        202,
+        113
+      ],
+      "pigment": "#84b5c6"
     }
   },
   {
@@ -415,7 +421,7 @@ function refreshPrices(){for(const s of cards){if(!s.input)continue;if(s.priceKe
 const specials=[['classic6','CLASSIC #クリチ 6種一覧'],['brooklyn-bag','ブルックリン（袋入り）'],['brooklyn-hand','ブルックリン（手持ち）']];
 for(const [id,title] of specials){const state=cardBase(document.getElementById('special-gallery'),title);const design=document.getElementById('design-'+id);const poster=element('article','special-poster');state.sheet.append(poster);if(design instanceof HTMLTemplateElement)poster.append(design.content.cloneNode(true));else state.error='レイアウトを読み込めませんでした。';state.priceKey=id==='classic6'?'classic':'brooklyn';state.priceLabel=id==='classic6'?'税込価格（各種・円）':'税込価格（円）';priceControl(state,id==='classic6'?classicPrice:products[1].price,v=>{if(id==='classic6')classicPrice=v;else products[1].price=v});makeButton(state);if(id==='classic6')choose(state);if(!state.error)loadImages(state);else setStatus(state)}
 // Box coordinates are measured on the 1055 × 1491 master artworks.
-function drawKraftPoster(item, state) {
+function drawKraftPoster(item, state, product) {
   const [x, y, width, height] = item.numeralBox;
   const poster = element('div', 'kraft-poster');
   const art = element('img', 'kraft-art');
@@ -431,56 +437,80 @@ function drawKraftPoster(item, state) {
   const paper = element('img', 'kraft-paper');
   paper.src = item.image;
   paper.alt = '';
-  const sampleHeight = 16;
-  paper.style.width = (100 * 1055 / width) + '%';
-  paper.style.height = (100 * 1491 / sampleHeight) + '%';
-  paper.style.left = (-100 * x / width) + '%';
-  paper.style.top = (-100 * (y - sampleHeight) / sampleHeight) + '%';
-
+  samplePaper(paper, x, y - 16, width);
   const amount = element('strong');
   amount.setAttribute('data-amount', '');
-  price.append(paper, amount);
-  poster.append(art, price);
+  price.append(paper);
+  if (item.pigment) addPatchInk(price, paper);
+  price.append(amount);
+  poster.append(art);
+  if (item.pigment) applyColoredPaper(poster, item, product);
+  poster.append(price);
   state.sheet.append(poster);
   state.kraftNumber = true;
 }
 
 
-function makeFlavorAd(product) {
-  const design = product.flavorAd;
+// Frame a clean strip from the stock just above the type on the 1055 × 1491 master.
+function samplePaper(image, x, y, width) {
+  const sampleHeight = 16;
+  image.style.width = (100 * 1055 / width) + '%';
+  image.style.height = (100 * 1491 / sampleHeight) + '%';
+  image.style.left = (-100 * x / width) + '%';
+  image.style.top = (-100 * y / sampleHeight) + '%';
+}
+
+function addPatchInk(container, paper) {
+  const patch = element('div', 'stock-patch');
+  patch.setAttribute('aria-hidden', 'true');
+  patch.append(paper.cloneNode());
+  container.append(patch);
+}
+
+function applyColoredPaper(poster, stock, product) {
+  poster.classList.add('colored-stock');
+  poster.dataset.stock = stock.key;
+  poster.style.setProperty('--dye-filter', 'url(#stock-' + stock.key + ')');
+  const ink = element('img', 'stock-ink');
+  ink.src = stock.image;
+  ink.alt = '';
+  ink.style.filter = 'var(--dye-filter)';
+  poster.append(ink);
+  if (!stock.copyLines) return;
+
+  // Keep the corrected Woopee-disc image and ingredient copy for these three flavors.
+  const scene = element('div', 'stock-scene');
+  const frame = element('div', 'stock-frame');
+  const setting = element('img', 'stock-setting');
+  setting.src = product.background;
+  setting.alt = '';
+  const sandwich = element('img', 'stock-sandwich');
+  sandwich.src = product.image;
+  sandwich.alt = product.name + 'のクリームチーズディスク';
+  frame.append(setting, sandwich);
+  const seal = element('img', 'stock-seal');
+  seal.src = stock.image;
+  seal.alt = '';
+  scene.append(frame, seal);
+
+  const caption = element('div', 'stock-caption');
+  const paper = element('img', 'kraft-paper');
+  paper.src = stock.image;
+  paper.alt = '';
+  samplePaper(paper, 285, 1169, 270);
+  caption.append(paper);
+  addPatchInk(caption, paper);
+  for (const line of stock.copyLines) caption.append(element('span', '', line));
+  poster.append(scene, caption);
+}
+
+for (const product of products.filter(item => item.stockAd)) {
   const state = cardBase(document.getElementById('flavor-gallery'), product.name);
-  const isPurichi = design.title === '#プリチ';
-  const poster = element('article', 'flavor-poster' + (isPurichi ? ' purichi' : ''));
-  poster.style.setProperty('--flavor-paper', design.paper);
-  poster.style.setProperty('--flavor-wash', design.wash);
-  poster.style.setProperty('--flavor-ink', design.ink);
-
-  const head = element('header', 'flavor-head');
-  const brand = element('div', 'flavor-brand');
-  brand.append(element('b', '', 'Vsw'), element('span', '', isPurichi ? 'クラシック ブリュレ' : product.group));
-  const english = element('p', 'flavor-english', design.subtitle);
-  english.lang = 'en';
-  head.append(brand, element('h2', 'flavor-name', design.title), english);
-
-  const visual = element('div', 'flavor-visual');
-  const image = element('img');
-  image.src = product.image;
-  image.alt = isPurichi ? 'バンズを開いてブリュレしたプリンを見せたプリチ' : product.name + 'のクリームチーズを挟んだバンズ';
-  visual.append(image);
-  const foot = element('div', 'flavor-foot');
-  const copy = element('p', 'flavor-copy');
-  for (const line of design.copyLines) copy.append(element('span', '', line));
-  foot.append(copy, element('div', 'price'));
-  poster.append(head, visual, foot);
-  state.sheet.append(poster);
-
-  // Each printed design has its own editable price, just like the previous cards.
+  drawKraftPoster({...product.stockAd, name:product.name}, state, product);
   priceControl(state, product.price);
   makeButton(state);
   loadImages(state);
 }
-
-products.filter(product => product.flavorAd).forEach(makeFlavorAd);
 
 for (const item of kraft) {
   const state = cardBase(document.getElementById('brooklyn-kraft-gallery'), item.name);
