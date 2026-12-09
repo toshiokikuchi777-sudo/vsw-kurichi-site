@@ -1,1163 +1,593 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>VSW ― #クリチ / Got KURICHI? | NY発・大阪生まれのクリームチーズバーガー</title>
-<meta name="description" content="NY発・大阪生まれの新感覚クリームチーズバーガー「#クリチ」。カラフルで香ばしい、ひと口で世界が変わる味。リアル店舗からメタバースまで、クリチの世界をどうぞ。" />
-<meta name="keywords" content="#クリチ,クリームチーズバーガー,KURICHI,VSW,Vsw株式会社,大阪,池田,横浜パンフェス,NY#クリチ,米粉ソイチ,Bakery Ferdinand,メタバース,The Sandbox,KURICHI LAND">
-<meta name="robots" content="index,follow">
-<meta name="theme-color" content="#e63946">
-<link rel="canonical" href="https://vsw.co.jp/">
-<link rel="icon" type="image/gif" href="assets/favicon.gif">
-<link rel="apple-touch-icon" href="assets/logo-vsw.png">
-
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://vsw.co.jp/">
-<meta property="og:title" content="VSW ― #クリチ / Got KURICHI?">
-<meta property="og:description" content="NY発・大阪生まれの新感覚クリームチーズバーガー「#クリチ」。見た目も味も楽しめる、ひと口食べるたびに新しい発見。">
-<meta property="og:image" content="https://vsw.co.jp/assets/kurichi-dorobou/og-key-art.jpg">
-<meta property="og:site_name" content="VSW / #クリチ">
-<meta property="og:locale" content="ja_JP">
-
-<!-- Twitter Card -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="VSW ― #クリチ / Got KURICHI?">
-<meta name="twitter:description" content="NY発・大阪生まれの新感覚クリームチーズバーガー「#クリチ」。">
-<meta name="twitter:image" content="https://vsw.co.jp/assets/kurichi-dorobou/og-key-art.jpg">
-
-<!-- Structured data -->
-<script type="application/ld+json">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://vsw.co.jp/">
+  <link rel="apple-touch-icon" href="/assets/logo-vsw.png">
+  <meta name="theme-color" content="#f5f0e5">
+  <link rel="icon" type="image/svg+xml" href="/new/assets/vsw-logo.svg">
+  <meta name="description" content="#クリチ、食べた？ KURICHIのクリームチーズで毎日を楽しく。ドライいちご、チョコ、抹茶など、ウーピーのフレーバーとクリチの仲間たちをご紹介。">
+  <script>
+    // Existing links to sections that live on the original brand page.
+    const originalSections = new Set([
+      '#press-ticker', '#kokura-news', '#dorobou-spotlight', '#whoopie-spotlight',
+      '#clips', '#song', '#kurichiland', '#taste-gallery', '#harichi-spotlight',
+      '#story', '#shop', '#contact', '#company'
+    ]);
+    function followMovedSection() {
+      if (location.hash === '#kokura-event') {
+        location.replace('/news/kokura-pillow-fight-2026.html' + location.search);
+      } else if (originalSections.has(location.hash)) {
+        location.replace('/original.html' + location.search + location.hash);
+      }
+    }
+    window.addEventListener('hashchange', followMovedSection);
+    followMovedSection();
+  </script>
+  <title>KURICHI — クリームチーズで、毎日をちょっと楽しく。</title>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vsw.co.jp/">
+  <meta property="og:site_name" content="VSW / #クリチ">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="KURICHI — クリームチーズで、毎日をちょっと楽しく。">
+  <meta property="og:description" content="#クリチ、食べた？ KURICHIのクリームチーズで毎日を楽しく。ドライいちご、チョコ、抹茶など、ウーピーのフレーバーとクリチの仲間たちをご紹介。">
+  <meta property="og:image" content="https://vsw.co.jp/assets/blog/whoopie-kurichi/hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Vsw株式会社","alternateName":"VSW / #クリチ","url":"https://vsw.co.jp/","logo":"https://vsw.co.jp/assets/logo-vsw.png","description":"NY発・大阪生まれのクリームチーズバーガー「#クリチ」ブランド","address":{"@type":"PostalAddress","streetAddress":"井口堂１丁目１２−２","addressLocality":"池田市","addressRegion":"大阪府","postalCode":"563-0023","addressCountry":"JP"},"telephone":"+81-72-737-5444","sameAs":["https://www.instagram.com/kurichi.jp","https://www.instagram.com/harichi_kurichiland/","https://www.tiktok.com/@kurichi.jp","https://www.youtube.com/@vswcreamcheese","https://vswferdinand.base.shop/"]}
 </script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://my.spline.design">
-<link rel="dns-prefetch" href="https://www.youtube.com">
-<link rel="preload" as="image" href="assets/3d/vsw-logo-animated.gif">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,700;1,700&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=640b4f19">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="/new/assets/hero-woopee-front.png?v=1902b7875698" as="image">
+  <link rel="preload" href="/new/assets/hero-woopee-back.png?v=ad469af3b02a" as="image">
+  <link rel="preload" href="/new/assets/diner-hosts.webp" as="image">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/new/style.css?v=267e16df207e">
+  <script src="/new/script.js?v=e4cb1af12138" defer></script>
+  <noscript><style>@media(max-width:760px){.site-header{height:auto;display:block;padding-block:18px}.primary-nav{display:flex;position:static;flex-wrap:wrap;flex-direction:row;box-shadow:none;padding:18px 0 0;gap:12px;height:auto}.primary-nav>a:not(.nav-shop){border:0;padding:6px 0;font-size:13px}.nav-shop{margin:0}.menu-toggle{display:none}}</style></noscript>
 </head>
 <body>
-
-<!-- =========== SVG icon symbol library =========== -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M19.3 6.3c-1.4-.9-2.3-2.5-2.4-4.3h-3.1v13.5c0 1.6-1.3 2.9-2.9 2.9s-2.9-1.3-2.9-2.9 1.3-2.9 2.9-2.9c.3 0 .6 0 .8.1V9.5c-.3 0-.6-.1-.8-.1-3.3 0-6 2.7-6 6s2.7 6 6 6 6-2.7 6-6V9.2c1.3.9 2.8 1.4 4.5 1.4V7.5c-.7 0-1.4-.2-2.1-.6z"/></symbol>
-    <symbol id="i-instagram" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M4 8a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z"/><circle cx="12" cy="12" r="3.8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></symbol>
-    <symbol id="i-youtube" viewBox="0 0 24 24"><path fill="currentColor" d="M21.6 7.2c-.2-.9-.9-1.6-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4c-.9.2-1.6.9-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8c.2.9.9 1.6 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 3H22l-7.6 8.7L23 21h-6.8l-5.3-6.5L4.8 21H1.7l8.1-9.3L1.3 3h7l4.8 6L18.9 3Zm-1.2 16h1.7L6.5 4.9H4.7L17.7 19Z"/></symbol>
-    <symbol id="i-sandbox" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 2 7v10l10 5 10-5V7L12 2Zm0 2.3 7.6 3.8L12 11.9 4.4 8.1 12 4.3Zm-8 5.5 7 3.5v7l-7-3.5v-7Zm9 10.5v-7l7-3.5v7l-7 3.5Z"/></symbol>
-    <symbol id="i-3d" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m12 3 9 5v8l-9 5-9-5V8l9-5Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 8l9 5 9-5M12 13v10"/></symbol>
-    <symbol id="i-line" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3c-5.5 0-10 3.6-10 8 0 4 3.5 7.3 8.3 7.9.3.1.7.2.8.5.1.3.1.7 0 1l-.1.9c-.1.3-.2 1.1.9.6 1.2-.5 6.2-3.7 8.4-6.3 1.6-1.7 2.2-3.6 2.2-5.6C22 6.6 17.5 3 12 3Zm-4 10.5H6.3c-.2 0-.4-.2-.4-.4V9.8c0-.2.2-.4.4-.4s.4.2.4.4v3h1.3c.2 0 .4.2.4.4s-.2.4-.4.4Zm2-.4c0 .2-.2.4-.4.4s-.4-.2-.4-.4V9.8c0-.2.2-.4.4-.4s.4.2.4.4v3.3Zm4 0c0 .2-.1.3-.3.4h-.1c-.1 0-.3-.1-.3-.1l-1.7-2.3v2c0 .2-.2.4-.4.4s-.4-.2-.4-.4V9.8c0-.2.1-.3.3-.4h.1c.1 0 .3.1.3.1l1.7 2.3v-2c0-.2.2-.4.4-.4s.4.2.4.4v3.3Zm3.2-2h-1.3v.8h1.3c.2 0 .4.2.4.4s-.2.4-.4.4h-1.3v.8h1.3c.2 0 .4.2.4.4s-.2.4-.4.4h-1.7c-.2 0-.4-.2-.4-.4V9.8c0-.2.2-.4.4-.4h1.7c.2 0 .4.2.4.4s-.2.4-.4.4h-1.3v.8h1.3c.2 0 .4.2.4.4s-.2.4-.4.4Z"/></symbol>
-  </defs>
-</svg>
-
-<!-- NAV -->
-<nav class="nav">
-  <div class="container nav-inner">
-    <a href="#top" class="brand">
-      <span class="brand-mark" style="background-image:url('assets/3d/vsw-logo-animated.gif')"></span>
-      <span class="brand-text">Vsw <em class="brand-hash">#KURICHI</em></span>
-    </a>
-    <div class="nav-links">
-      <a href="https://ai.vsw.co.jp/" target="_blank" rel="noopener" class="nav-ai">✦ Vsw AI</a>
-      <a href="#products">Products</a>
-      <a href="#story">Story</a>
-      <a href="kurichiland.html">3D World</a>
-      <a href="roblox/kurichi-dorobou/">Roblox</a>
-      <a href="harichi.html">Harichi</a>
-      <a href="news/index.html">News</a>
-      <a href="business/index.html">Business</a>
-      <a href="business/china.html">China</a>
-      <a href="collaboration.html">Partnership</a>
-      <a href="shop.html">Online Shop</a>
-      <a href="#shop">Shop</a>
-      <a href="about.html">Company</a>
-      <a href="ai-migiude/" class="nav-mobile-only">AI右腕サービス</a>
-    </div>
-    <a href="https://ai.vsw.co.jp/" target="_blank" rel="noopener" class="nav-ai-top">✦ Vsw AI</a>
-    <a href="shop.html" class="cta">Online Shop →</a>
-    <button class="nav-toggle" aria-label="menu">☰</button>
-  </div>
-  <!-- Nickname marquee -->
-  <div class="nav-marquee" aria-hidden="true">
-    <div class="nav-marquee-track">
-      <span>"KURICHI" a nickname for cream cheese in Japan</span>
-      <span class="dot">●</span>
-      <span>"KURICHI" a nickname for cream cheese in Japan</span>
-      <span class="dot">●</span>
-      <span>"KURICHI" a nickname for cream cheese in Japan</span>
-      <span class="dot">●</span>
-      <span>"KURICHI" a nickname for cream cheese in Japan</span>
-      <span class="dot">●</span>
-      <span>"KURICHI" a nickname for cream cheese in Japan</span>
-      <span class="dot">●</span>
-      <span>"KURICHI" a nickname for cream cheese in Japan</span>
-      <span class="dot">●</span>
-    </div>
-  </div>
-</nav>
-
-<!-- HERO -->
-<header id="top" class="hero">
-  <!-- Full-bleed Spline 3D background -->
-  <iframe
-    src="https://my.spline.design/copy-327515acaf0d72aee80d95dda424ab98/"
-    frameborder="0"
-    title="#クリチ 3D Scene"
-    loading="eager"
-    allow="fullscreen; autoplay"
-    class="hero-bg-spline"></iframe>
-  <!-- Secondary Spline 3D (applewatchcopy) layered directly under the button -->
-  <iframe
-    src="https://my.spline.design/applewatchcopy-bcab29a377618726553d012ad8541da1/"
-    frameborder="0"
-    title="KURICHI 3D widget"
-    loading="lazy"
-    allow="fullscreen; autoplay"
-    class="hero-applewatch"></iframe>
-  <!-- Cover button over the Built-with-Spline badge -->
-  <a href="#products" class="spline-cover-btn">#クリチ 食べた？ <span class="arrow">→</span></a>
-
-  <div class="container hero-content">
-    <div class="reveal">
-      <div class="eyebrow">Vsw Creamcheese Burger</div>
-      <h1 class="display">
-        <span class="hash">#</span>クリチ<br>
-        <span class="slash">食べた？</span>
-      </h1>
-      <a href="blog/silver-award-2026.html" class="hero-award-badge">
-        <span class="hero-award-icon">🏆</span>
-        <span class="hero-award-text">
-          <strong>横浜パンのフェス 2026</strong>
-          <span>「#クリチ」がシルバー賞を受賞しました</span>
-        </span>
-      </a>
-    </div>
-  </div>
-</header>
-
-  <!-- PRESS TICKER -->
-  <section id="press-ticker" aria-label="Press Release">
-    <div class="container">
-      <div class="press-ticker-wrap">
-        <span class="press-ticker-label">PRESS</span>
-        <ul class="press-ticker-list">
-          <li><a href="blog/umekita-pan-fes-2026.html"><time datetime="2026-12-04">2026.12.04</time><span class="cat">EVENT</span>12月11日〜13日、「パンのフェス2026 in うめきた公園」に #クリチが出店</a></li>
-          <li><a href="news/kokura-pillow-fight-2026.html"><time datetime="2026-11-29">2026.11.29</time><span class="cat">EVENT</span>ウーピー#クリチ、九州初上陸！ 12月6日、小倉駅JAM広場のピローファイト大会に出店</a></li>
-          <li><a href="blog/purichi.html"><time>2026.11.17</time><span class="cat">PRODUCT</span>パンの中に、プリンのしあわせ。「クラシック#プリチ」をご紹介</a></li>
-          <li><a href="roblox/kurichi-dorobou/"><time>2026.08.20</time><span class="cat">METAVERSE</span>Robloxゲーム「クリチ泥棒」公開。よるのクリチランドにしのびこむ、よふかしかくれんぼ</a></li>
-          <li><a href="blog/whoopie-kurichi.html"><time>2026.07.30</time><span class="cat">PRODUCT</span>冷たく楽しむ、新感覚クリームチーズスイーツ「ウーピー#クリチ」新登場</a></li>
-          <li><a href="blog/harichi-line-stamp.html"><time>2026.07.26</time><span class="cat">PRODUCT</span>ハリチくんがLINEスタンプに。「クリチ大好きハリチくん ver1」LINE STOREで発売開始</a></li>
-          <li><a href="press/shutoken-network-2026.html"><time>2026.07.21</time><span class="cat">PRESS</span>「#クリチ」販売ネットワーク、首都圏で拡大。新たに横須賀・清澄白河の2店舗で販売スタート</a></li>
-          <li><a href="kurichibranch/"><time>2026.05.15</time><span class="cat">PROJECT</span>街角に "会いに行けるクリチ" を建てる。カルチャー販売機「KURICHI BRANCH」構想 公開・パートナー募集中</a></li>
-          <li><a href="shanghai-shop/"><time>2026.05.15</time><span class="cat">SHOP</span>上海ショッピングモール内に「#クリチ」インモール型専門店オープン構想を公開</a></li>
-          <li><a href="blog/shanghai-panfes-2026.html"><time>2026.05.04</time><span class="cat">EVENT</span>「#クリチ」が上海野雀真香面包节に初出店。國見クリチも現地参戦</a></li>
-          <li><a href="press/ai-business-support-2026.html"><time>2026.05.01</time><span class="cat">COMPANY</span>Vsw株式会社、AI事業成長サポート領域へ本格参入</a></li>
-          <li><a href="press/kobe-pan-fest.html"><time>2026.03.13</time><span class="cat">EVENT</span>横浜パンフェスで話題の #クリチ が「てくてくパンまつり」神戸に登場</a></li>
-          <li><a href="press/silver-award-2026.html"><time>2026.03.09</time><span class="cat">AWARD</span>横浜パンのフェス 2026 アワードにて「#クリチ」がシルバー賞を受賞</a></li>
-          <li><a href="press/nationwide-pan-fest.html"><time>2025.09.12</time><span class="cat">EVENT</span>Vsw #クリチ、全国各地のパンフェスに続々出店</a></li>
-          <li><a href="press/kirara-join.html"><time>2025.07.07</time><span class="cat">COMPANY</span>國見きらら、Vsw株式会社に正式加入</a></li>
-          <li><a href="press/toshin-partnership.html"><time>2025.05.19</time><span class="cat">PARTNERSHIP</span>中国における「#クリチ」販売に向け株式会社トーシンと戦略的パートナーシップを締結</a></li>
-          <li><a href="press/new-directors.html"><time>2025.02.27</time><span class="cat">COMPANY</span>経営体制強化のため新たに代表取締役を2名迎え入れ</a></li>
-        </ul>
-        <a href="press/index.html" class="press-ticker-more">すべて見る →</a>
+  <svg class="site-icon-defs" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="icon-asterisk" viewBox="0 0 24 24">
+        <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M4.9 19.1 19.1 4.9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-snowflake" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+          <path id="icon-snowflake-axis" d="M12 2v20M9.5 3.6 12 6l2.5-2.4M9.5 20.4 12 18l2.5 2.4"/>
+          <use href="#icon-snowflake-axis" transform="rotate(60 12 12)"/>
+          <use href="#icon-snowflake-axis" transform="rotate(120 12 12)"/>
+        </g>
+      </symbol>
+      <symbol id="icon-half-circle" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M3 12h18a9 9 0 0 1-18 0Z" fill="currentColor"/>
+      </symbol>
+      <symbol id="icon-arrow-up-right" viewBox="0 0 24 24">
+        <path d="m5 19 14-14M6 5h13v13" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-arrow-right" viewBox="0 0 24 24">
+        <path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-arrow-down" viewBox="0 0 24 24">
+        <path d="M12 3v17m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M6 18 18 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-copyright" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M15.5 8.5a5 5 0 1 0 0 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <div class="announcement"><span class="announcement-star" aria-hidden="true"><svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-asterisk"></use></svg></span> A LITTLE CHILL. A LOT OF HAPPY. <span class="announcement-star" aria-hidden="true"><svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-asterisk"></use></svg></span></div>
+  <header class="site-header" id="top">
+    <a class="wordmark" href="#top" aria-label="VSW / KURICHI トップ"><img class="company-logo" src="/new/assets/vsw-logo.svg" alt="VSW"></a>
+    <button class="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="メニューを開く"><span></span><span></span></button>
+    <nav class="primary-nav" id="primary-nav" aria-label="メインナビゲーション">
+      <a href="#about">About</a><a href="#flavors">Flavors</a><a href="#gift">Gift</a><a href="#enjoy">Enjoy</a><a href="#products">Lineup</a><a href="#news">News</a><a href="#site-guide">サイト案内</a>
+      <a class="nav-shop" href="https://kurichi.vsw.co.jp/" target="_blank" rel="noopener noreferrer">SHOP NOW <span aria-hidden="true"><svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></span></a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-overline"><span>CREAM CHEESE, MADE FUN.</span><span>WOOPEE / THE COOKIE SAND</span></div>
+        <div class="hero-stage">
+          <picture class="hero-setting" aria-hidden="true">
+            <source media="(max-width:760px)" srcset="/new/assets/frozen-counter-mobile.webp">
+            <img src="/new/assets/frozen-counter.webp" alt="" width="1774" height="887" fetchpriority="high">
+          </picture>
+          <div class="hero-copy">
+            <h1 id="hero-title">KURICHI</h1>
+            <p class="hero-label">WOOPEE <span>by #kurichi</span></p>
+            <p class="hero-jp">#クリチ、食べた？</p>
+            <p class="hero-desc">クリームチーズで、<br>毎日をちょっと楽しく。<br>しっとりクッキーでクリームチーズをサンドした、ひんやりスイーツ「Woopee」。</p>
+            <a class="button button-red" href="#flavors">フレーバーを見る <span aria-hidden="true"><svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></span></a>
+            <div><a class="text-link hero-sticker-link" href="https://vsw.co.jp/kurichi-stickers3/">シール図鑑を見る <span aria-hidden="true"><svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></span></a></div>
+          </div>
+          <div class="hero-art">
+            <img class="hero-ice hero-ice-single" src="/new/assets/diner-ice-single.png" alt="" width="175" height="184">
+            <img class="hero-ice hero-ice-pair" src="/new/assets/diner-ice-pair.png" alt="" width="320" height="245">
+            <img class="hero-character" width="1254" height="1254" src="/new/assets/diner-hosts.webp" onerror="this.onerror=null;this.src='/new/assets/kurichi-crew.webp'" alt="クリチの仲間たち" fetchpriority="high">
+            <img class="hero-product hero-product-back" src="/new/assets/hero-woopee-back.png?v=ad469af3b02a" width="1404" height="1197" alt="ラムレーズン、チョコ、ドライいちごのウーピーの断面" fetchpriority="high">
+            <img class="hero-product hero-product-front" src="/new/assets/hero-woopee-front.png?v=1902b7875698" onerror="this.onerror=null;this.src='/new/assets/hero-stack.webp?v=90f6f9100afd'" width="1404" height="1197" alt="手前に重なった3段のウーピー。上からクランベリーナッツ、マロン、チョコ" fetchpriority="high">
+            <span class="hero-art-caption">A LITTLE BITE.<br>A LOT OF HAPPY. <svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-asterisk"></use></svg></span>
+          </div>
+        </div>
+        <div class="hero-foot"><span>CREAM CHEESE, BUT MAKE IT FUN.</span><span>SCROLL TO EXPLORE <svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-down"></use></svg></span></div>
       </div>
-    </div>
-  </section>
+    </section>
+    <div class="checker-band" aria-hidden="true"></div>
 
-  <section id="kokura-news" aria-labelledby="kokura-news-title">
-    <div class="container">
-      <a class="spot-card" href="news/kokura-pillow-fight-2026.html">
-        <div class="kokura-news-art">
-          <img src="news/assets/kokura-2026/diamond-match-poster.jpg" width="1170" height="1400" alt="ピローファイト大会「DIAMOND MATCH」の公式ポスター" loading="lazy">
-        </div>
-        <div class="spot-body">
-          <div class="spot-eyebrow">EVENT NEWS</div>
-          <h2 class="spot-title" id="kokura-news-title">ウーピー#クリチ、九州初上陸！</h2>
-          <p class="kokura-news-place"><time datetime="2026-12-06">12月6日（日）</time> 小倉駅JAM広場</p>
-          <p class="spot-lead">ピローファイト大会に出店します。観戦は無料。会場では、いちご・チョコ・ラムレーズンなど全6種を販売します。</p>
-          <span class="spot-cta">小倉の出店情報を見る <span aria-hidden="true">→</span></span>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <!-- KURICHI DOROBOU TRAILER SPOTLIGHT -->
-  <section id="dorobou-spotlight" style="background:var(--cream);padding-bottom:0">
-    <div class="container">
-      <a href="roblox/kurichi-dorobou/" class="spot-card reveal">
-        <div class="spot-media" style="background:#0a0a14">
-          <video src="assets/kurichi-dorobou/trailer-720-muted.mp4" poster="assets/kurichi-dorobou/key-art.webp" autoplay muted loop playsinline preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></video>
-          <span class="spot-badge">🎮 ROBLOX</span>
-        </div>
-        <div class="spot-body">
-          <div class="spot-eyebrow">METAVERSE SPOTLIGHT</div>
-          <h3 class="spot-title">よるのクリチランドに、しのびこめ。<br>Roblox「クリチ泥棒」トレーラー公開。</h3>
-          <p class="spot-lead">5つの「あじみ」を集めて、おかしに化けて、クリチちゃんから逃げきる「よふかしかくれんぼ」。音声つきの30秒トレーラーは紹介ページでどうぞ。</p>
-          <span class="spot-cta">トレーラーを見る →</span>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <!-- WHOOPIE SPOTLIGHT BANNER -->
-  <section id="whoopie-spotlight">
-    <div class="container">
-      <a href="blog/whoopie-kurichi.html" class="spot-card reveal">
-        <div class="spot-media">
-          <img src="assets/blog/whoopie-kurichi/hero.jpg" alt="ウーピー#クリチ 特製クッキーで濃厚クリームチーズをサンドした新感覚アイススイーツ" loading="lazy">
-          <span class="spot-badge">NEW</span>
-        </div>
-        <div class="spot-body">
-          <div class="spot-eyebrow">PRODUCT SPOTLIGHT</div>
-          <h3 class="spot-title">冷たく楽しむ、新感覚クリームチーズスイーツ。<br>「ウーピー#クリチ」新登場。</h3>
-          <p class="spot-lead">特製クッキーで濃厚な#クリチをサンドした、アイス感覚のごほうびスイーツ。プレーン・レモン・クランベリーナッツ・ラムレーズンの4フレーバーをブログで詳しくご紹介。</p>
-          <span class="spot-cta">記事を読む →</span>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <!-- VIDEO SHOWCASE (vertical clips) -->
-  <section id="clips">
-    <div class="container">
-      <div class="section-head reveal">
-        <div>
-          <div class="eyebrow">CLIPS / SHORT</div>
-          <h2 class="section-title">動く<em>#クリチ</em>。</h2>
-        </div>
-        <p class="section-lead">
-          口に入れるまでの一瞬、断面の色、チーズのとろけ。<br>
-          ショート動画でしか伝わらない「#クリチ」をどうぞ。
-        </p>
+    <section class="flavors" id="flavors" aria-labelledby="flavors-title">
+      <div class="flavor-heading"><h2 id="flavors-title" lang="en">PICK YOUR FLAVOR.</h2><p>写真は一例です。抹茶もお楽しみいただけます。</p></div>
+      <div class="flavor-gallery">
+        <a class="flavor-card" href="/new/assets/flavor-diner/strawberry.webp?v=e346ec2dfb36" data-flavor="strawberry" aria-haspopup="dialog">
+          <img src="/new/assets/flavor-portraits/strawberry.webp?v=e9143a002b95" alt="" loading="lazy" width="800" height="1000">
+          <span class="flavor-caption">
+            <strong lang="en">STRAWBERRY</strong><small>ドライいちご</small>
+            <span class="flavor-arrow" aria-hidden="true">↗</span>
+          </span>
+        </a>
+        <a class="flavor-card" href="/new/assets/flavor-diner/chocolate.webp?v=dd6464dd2503" data-flavor="chocolate" aria-haspopup="dialog">
+          <img src="/new/assets/flavor-portraits/chocolate.webp?v=78497f458a63" alt="" loading="lazy" width="800" height="1000">
+          <span class="flavor-caption">
+            <strong lang="en">CHOCOLATE</strong><small>チョコ</small>
+            <span class="flavor-arrow" aria-hidden="true">↗</span>
+          </span>
+        </a>
+        <div class="flavor-card flavor-editorial" aria-hidden="true"><img src="/new/assets/flavor-portraits/stack.webp?v=e5acc646309e" alt="" loading="lazy" width="800" height="1000"></div>
+        <a class="flavor-card" href="/new/assets/flavor-diner/rumraisin.webp?v=6ba80e18309a" data-flavor="rumraisin" aria-haspopup="dialog">
+          <img src="/new/assets/flavor-portraits/rumraisin.webp?v=8e12a4a534d0" alt="" loading="lazy" width="800" height="1000">
+          <span class="flavor-caption">
+            <strong lang="en">RUM RAISIN</strong><small>ラムレーズン</small>
+            <span class="flavor-arrow" aria-hidden="true">↗</span>
+          </span>
+        </a>
+        <a class="flavor-card" href="/new/assets/flavor-diner/marron.webp?v=2d31feb30ace" data-flavor="marron" aria-haspopup="dialog">
+          <img src="/new/assets/flavor-portraits/marron.webp?v=db9cdbb95fcd" alt="" loading="lazy" width="800" height="1000">
+          <span class="flavor-caption">
+            <strong lang="en">MARRON</strong><small>マロン</small>
+            <span class="flavor-arrow" aria-hidden="true">↗</span>
+          </span>
+        </a>
+        <a class="flavor-card" href="/new/assets/flavor-diner/plain.webp?v=1192bdec429e" data-flavor="plain" aria-haspopup="dialog">
+          <img src="/new/assets/flavor-portraits/plain.webp?v=d60390441673" alt="" loading="lazy" width="800" height="1000">
+          <span class="flavor-caption">
+            <strong lang="en">PLAIN</strong><small>プレーン</small>
+            <span class="flavor-arrow" aria-hidden="true">↗</span>
+          </span>
+        </a>
+        <a class="flavor-card" href="/new/assets/flavor-diner/cranberry.webp?v=d46f0301280a" data-flavor="cranberry" aria-haspopup="dialog">
+          <img src="/new/assets/flavor-portraits/cranberry.webp?v=0fc51abc955c" alt="" loading="lazy" width="800" height="1000">
+          <span class="flavor-caption">
+            <strong lang="en">CRANBERRY NUTS</strong><small>クランベリーナッツ</small>
+            <span class="flavor-arrow" aria-hidden="true">↗</span>
+          </span>
+        </a>
+        <a class="flavor-card" href="/new/assets/flavor-diner/lemon.webp?v=c0fd77d6353c" data-flavor="lemon" aria-haspopup="dialog">
+          <img src="/new/assets/flavor-portraits/lemon.webp?v=f6c9b458197a" alt="" loading="lazy" width="800" height="1000">
+          <span class="flavor-caption">
+            <strong lang="en">LEMON</strong><small>レモン</small>
+            <span class="flavor-arrow" aria-hidden="true">↗</span>
+          </span>
+        </a>
       </div>
-      <div class="clips-grid reveal">
-        <div class="clip-card">
-          <video src="assets/videos/clip-vertical-1.mp4" poster="assets/clip-poster-1.jpg" autoplay muted loop playsinline preload="metadata"></video>
-        </div>
-        <div class="clip-card">
-          <video src="assets/videos/clip-vertical-2.mp4" poster="assets/clip-poster-2.jpg" autoplay muted loop playsinline preload="metadata"></video>
-        </div>
-        <div class="clip-card">
-          <video src="assets/videos/clip-vertical-3.mp4" poster="assets/clip-poster-3.jpg" autoplay muted loop playsinline preload="metadata"></video>
-        </div>
-      </div>
-      <div class="clips-cta reveal" style="text-align:center;margin-top:40px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center">
-        <a href="https://www.tiktok.com/@kurichi.jp" target="_blank" rel="noopener" class="btn btn-primary">TikTokでもっと見る →</a>
-        <a href="https://www.instagram.com/kurichi.jp" target="_blank" rel="noopener" class="btn btn-ghost"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:middle;margin-right:6px"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@kurichi.jp</a>
-        <a href="https://www.instagram.com/harichi_kurichiland/" target="_blank" rel="noopener" class="btn btn-ghost"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:middle;margin-right:6px"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@harichi_kurichiland</a>
-      </div>
-    </div>
-  </section>
+      <div class="flavor-footer"><p>※クランベリーナッツにはくるみを使用しています。</p><a class="button button-dark" href="https://kurichi.vsw.co.jp/" target="_blank" rel="noopener noreferrer">ショップで見る <span aria-hidden="true"><svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></span></a></div>
+      <dialog class="flavor-dialog" aria-labelledby="flavor-dialog-title" aria-describedby="flavor-dialog-description">
+        <button class="flavor-dialog-close" type="button" aria-label="閉じる">×</button>
+        <img id="flavor-dialog-image" width="900" height="600" alt="">
+        <div class="flavor-dialog-copy"><p id="flavor-dialog-jp"></p><h3 id="flavor-dialog-title"></h3><p id="flavor-dialog-description"></p></div>
+      </dialog>
+    </section>
 
-  <!-- SONG / HOW-TO-EAT (YouTube embed) -->
-  <section id="song" style="background:var(--char);color:#fff">
-    <div class="container">
-      <div class="section-head reveal">
-        <div>
-          <div class="eyebrow" style="color:var(--cheese)">SONG & HOW-TO-EAT</div>
-          <h2 class="section-title" style="color:#fff">あなたに届けこの<em style="color:var(--cheese)">#クリチ</em></h2>
-        </div>
-        <p class="section-lead" style="color:#cbbba4">
-          ✨ 新発見！#クリチ (アイスクリームチーズバーガー)の楽しみ方 ✨<br>
-          外はカリッ＆中はとろ〜り溶けかけ♡<br>
-          オーブントースターでたったの1分半＋余熱1分で完成！
-        </p>
-      </div>
-      <div class="yt-wrap reveal">
-        <iframe
-          src="https://www.youtube.com/embed/kjAA3TUWeAs?si=Uf0pzoA6iT66_S8Y"
-          title="#クリチ のうた"
-          frameborder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen></iframe>
-      </div>
-    </div>
-  </section>
+    <div class="marquee" aria-hidden="true"><div class="marquee-track">COOL OUT <span><svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-asterisk"></use></svg></span> BITE IN <span><svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-asterisk"></use></svg></span> FEEL GOOD <span><svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-asterisk"></use></svg></span> COOL OUT <span><svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-asterisk"></use></svg></span> BITE IN <span><svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-asterisk"></use></svg></span> FEEL GOOD <span><svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-asterisk"></use></svg></span>&nbsp;</div></div>
 
-  <!-- KURICHI LAND / 3D Voxel Band -->
-  <section id="kurichiland" style="padding-top:0">
-    <div class="container kl-wrap">
-      <div class="kl-left reveal">
-        <div class="kl-logo"><img src="assets/3d/vsw-logo-animated.gif" alt="VSW"></div>
-        <div class="eyebrow">KURICHI LAND / 3D Voxel World</div>
-        <h2>ボクセルの街で、<em>#クリチ</em>を食べる。</h2>
-        <p class="kl-sub">
-          The Sandbox 上に広がる「KURICHI LAND」。<br>
-          ニューヨークをモチーフにしたボクセル世界で、昼と夜でまったく違う表情のクリチを体験できます。
-          かわいくて、ちょっと都会で、小さな大冒険。
-        </p>
-        <ul class="meta-list kl-features">
-          <li><span class="num">01</span><div><strong>バーチャル旗艦店</strong><small>限定アイテムや特典を配布</small></div></li>
-          <li><span class="num">02</span><div><strong>クリチ・ミニクエスト</strong><small>クリアでリアル店舗のクーポンGET</small></div></li>
-          <li><span class="num">03</span><div><strong>GAME JAM 入賞作</strong><small>明治神宮モチーフのデジタル空間</small></div></li>
-        </ul>
-        <div class="kl-ctas">
-          <a href="kurichiland.html" class="kl-play">
-            KURICHI LANDを詳しく見る <span class="arrow">→</span>
+    <section class="battle-feature section-pad" id="moments" aria-labelledby="battle-title">
+      <div class="battle-feature-copy">
+        <p class="battle-feature-kicker">BATTLE CLUB / WOOPEE #KURICHI</p>
+        <h2 id="battle-title">REAL BITES.<br><span>GOOD TIMES.</span></h2>
+        <p class="battle-feature-lead">ウーピーと、楽しい時間。</p>
+        <p class="battle-feature-note">音楽と笑顔に包まれた、<br>Woopee #kurichiのひとときを。</p>
+        <div class="battle-feature-checker" aria-hidden="true"></div>
+      </div>
+      <div class="battle-feature-media">
+        <video src="/new/assets/woopee-battle-club.mp4" poster="/new/assets/woopee-battle-club-poster.jpg" width="720" height="1280" controls muted playsinline loop preload="metadata" aria-label="Woopee #kurichiを楽しむ人たちとクラブの様子を映した動画"></video>
+        <span>BATTLE CLUB / #KURICHI <svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-asterisk"></use></svg></span>
+      </div>
+    </section>
+
+    <section class="about section-pad" id="about" aria-labelledby="about-title">
+      <div class="section-intro"><span class="section-kicker">01 / THE IDEA</span><span class="section-kicker">ABOUT #KURICHI</span></div>
+      <div class="about-grid">
+        <div class="about-title-wrap"><h2 id="about-title">GOOD FOOD.<br><span>GOOD MOOD.</span><br><em>#KURICHI.</em></h2><div class="scribble" aria-hidden="true"><svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></div></div>
+        <div class="about-body"><p class="about-lead">アメリカ生まれの<br>ウーピーパイに、<br><strong>#クリチらしい遊び心を。</strong></p><p>特製のしっとりクッキーで、クリームチーズを贅沢に使った#クリチdiscをサンド。アイスサンドのようにひんやり、口どけはなめらか。小さなひとくちに、ちょっと特別な気分を詰め込みました。</p><a class="text-link" href="/blog/whoopie-kurichi.html">ブランドストーリーを読む <span aria-hidden="true"><svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></span></a></div>
+      </div>
+      <div class="about-photo-wrap">
+        <figure class="about-photo">
+          <img width="1672" height="941" src="/new/assets/texture-editorial.webp" alt="ウーピーのクッキーとクリームチーズの断面" loading="lazy">
+          <figcaption>SOFT COOKIE / RICH CREAM CHEESE / HAPPY FINISH</figcaption>
+        </figure>
+        <img class="about-box-photo" width="600" height="800" src="/new/assets/woopee-box-on-ice.webp" alt="氷の上に並べたウーピーと赤いパッケージ" loading="lazy">
+        <div class="photo-stamp" aria-hidden="true"><span>MADE TO<br>MAKE YOU<br>SMILE</span><svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-asterisk"></use></svg></div>
+      </div>
+    </section>
+
+    <section class="gift section-pad" id="gift" aria-labelledby="gift-title">
+      <div class="section-intro"><span class="section-kicker">03 / SHARE THE GOOD MOOD</span><span class="section-kicker">THE GIFT</span></div>
+      <div class="gift-grid"><div class="gift-copy"><span class="gift-small">A LITTLE SOMETHING FOR SOMEONE</span><h2 id="gift-title">GOOD<br>THINGS<br>COME IN<br><em>RED BOXES.</em></h2><p class="gift-jp">あの人の「おいしい！」が、<br>目に浮かぶギフト。</p><p>手に取りやすいサイズのウーピーは、ちょっとした贈りものにも。冷たいおいしさを、大切な人へ。</p><a class="button button-red" href="/blog/whoopie-kurichi/gift.html">クリスマスギフトを見る <span aria-hidden="true"><svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></span></a></div><figure class="gift-visual"><img width="1086" height="1448" src="/new/assets/gift-editorial.webp?v=woopee6-20261128" alt="赤い#クリチのギフトボックスとWoopee #kurichi" loading="lazy"><figcaption>THE GIFT THAT GETS A GRIN.</figcaption></figure></div>
+    </section>
+
+    <section class="enjoy section-pad" id="enjoy" aria-labelledby="enjoy-title"><div class="section-intro"><span class="section-kicker">04 / THE BEST BITE</span><span class="section-kicker">HOW TO ENJOY</span></div><div class="enjoy-heading"><h2 id="enjoy-title">STAY COOL.<br><em>THEN DIG IN.</em></h2><p>ひんやりから、なめらかへ。<br>自分好みの食べごろを見つけて。</p></div><div class="steps"><div class="step"><span>01 / KEEP</span><div class="step-icon" aria-hidden="true"><svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-snowflake"></use></svg></div><h3>冷凍でキープ。</h3><p>食べるまでは冷凍庫で。ひんやりおいしさをスタンバイ。</p></div><div class="step"><span>02 / WAIT</span><div class="step-icon" aria-hidden="true"><svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-half-circle"></use></svg></div><h3>少しだけ解凍。</h3><p>お好みに合わせて少し解凍。やわらかな口どけが広がります。</p></div><div class="step"><span>03 / BITE</span><div class="step-icon" aria-hidden="true"><svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-asterisk"></use></svg></div><h3>さあ、ひとくち。</h3><p>クッキーと#クリチdiscを一緒に。今日のご褒美時間へ。</p></div></div></section>
+
+    <section id="products" class="ported-lineup section-pad" aria-labelledby="lineup-title">
+      <span id="originals" aria-hidden="true"></span>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">LINEUP / 01</div>
+            <h2 class="section-title" id="lineup-title">#KURICHI <em>LINEUP</em></h2>
+          </div>
+          <p class="section-lead">
+            POPover / プレミアム / ふわもち / ウーピー / クラシック / 米粉ソイチ。<br>
+            生地とクリームの組み合わせを楽しむ、VSWのスイーツ。
+          </p>
+        </div>
+
+        <h3 id="popover" class="product-group-title"><span>POPover（ポップオーバー）</span></h3>
+        <div class="product-grid popover-grid">
+          <a class="card card-link" href="/popover/index.html#brooklyn">
+            <div class="card-thumb"><img src="/popover/assets/brooklyn-blueberry-v2.jpg" width="1448" height="1086" loading="lazy" alt="ベリーをのせたチョコクランチのポップオーバー"></div>
+            <div class="card-body">
+              <span class="card-kana" lang="en">BROOKLYN POP</span>
+              <h4 class="card-title">ブルックリンPOP（ブルーベリー味）</h4>
+              <p class="card-desc">チョコクランチをまとった生地に、濃厚な#生クリチクリーム。ブルーベリーとクランベリーの甘酸っぱさが広がります。</p>
+              <div class="card-foot"><span class="more">ブルックリンPOPを見る <svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></span></div>
+            </div>
           </a>
-          <a href="roblox/kurichi-dorobou/" class="kl-reset">
-            🎮 Roblox「クリチ泥棒」を見る
+          <a class="card card-link" href="/popover/index.html#manhattan">
+            <div class="card-thumb"><img src="/popover/assets/manhattan-caramel-pearl-sugar.jpg" width="1448" height="1086" loading="lazy" alt="キャラメルポップコーンを挟んだマンハッタンPOP"></div>
+            <div class="card-body">
+              <span class="card-kana" lang="en">MANHATTAN POP</span>
+              <h4 class="card-title">マンハッタンPOP（キャラメル味）</h4>
+              <p class="card-desc">#生クリチクリームとカスタードに、キャラメルソースをとろり。キャラメルポップコーンとナッツの香ばしさがアクセントです。</p>
+              <div class="card-foot"><span class="more">マンハッタンPOPを見る <svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></span></div>
+            </div>
           </a>
         </div>
+
+        <!-- 01 プレミアム #クリチ -->
+        <h3 class="product-group-title"><span>プレミアム #クリチ</span></h3>
+        <div class="product-grid">
+          <article class="card card-modal">
+            <div class="card-thumb thumb-a"><span class="badge">PREMIUM</span><img src="/assets/products/ny-lemon.png" alt="NY#クリチ レモンプラリネ - プレミアムクリームチーズバーガー" class="product-img" loading="lazy"></div>
+            <div class="card-body">
+              <span class="card-kana">NY #Kurichi</span>
+              <h4 class="card-title">NY#クリチ<br>（レモンプラリネ）</h4>
+              <p class="card-desc">竹炭を練り込んだ黒白ストライプのモード系バンズ。ほろ苦いレモンピール香るクリームチーズに、香ばしいキャラメリゼナッツのプラリネ。</p>
+              <div class="card-foot"><button type="button" class="lineup-detail more" data-lineup-dialog="modal-ny-lemon" aria-controls="modal-ny-lemon" aria-haspopup="dialog" aria-label="レモンプラリネの詳細">詳細 <svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></button></div>
+            </div>
+          </article>
+          <article class="card card-modal">
+            <div class="card-thumb thumb-b"><span class="badge">PREMIUM</span><img src="/assets/products/ny-orange.png" alt="NY#クリチ オレンジプラリネ - プレミアムクリームチーズバーガー" class="product-img" loading="lazy"></div>
+            <div class="card-body">
+              <span class="card-kana">赤レンガ #Kurichi</span>
+              <h4 class="card-title">NY#クリチ<br>（オレンジプラリネ）</h4>
+              <p class="card-desc">赤（ビーツ）×黒ストライプ（竹炭）のバンズに、オレンジピールが華やかに香るクリームチーズ。キャラメリゼナッツのプラリネが重なります。</p>
+              <div class="card-foot"><button type="button" class="lineup-detail more" data-lineup-dialog="modal-ny-orange" aria-controls="modal-ny-orange" aria-haspopup="dialog" aria-label="オレンジプラリネの詳細">詳細 <svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></button></div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 02 ふわもち #クリチ -->
+        <h3 class="product-group-title"><span>ふわもち #クリチ</span></h3>
+        <div class="product-grid">
+          <a class="card card-link" href="/blog/fuwamochi-kurichi.html">
+            <div class="card-thumb thumb-e"><span class="badge badge-new">NEW</span><img src="/assets/products/fuwamochi-strawberry.png" alt="ふわもち#クリチ いちご - ふわもち食感の白バンズ新感覚スイーツバーガー" class="product-img" loading="lazy"></div>
+            <div class="card-body">
+              <span class="card-kana">#Fuwamochi Strawberry</span>
+              <h4 class="card-title">ふわもち#クリチ<br>（いちご）</h4>
+              <p class="card-desc">ドライいちご入り苺クリチdisc × とろけるいちごソース</p>
+              <div class="card-foot"><span class="more">記事を読む <svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></span></div>
+            </div>
+          </a>
+          <a class="card card-link" href="/blog/fuwamochi-kurichi.html">
+            <div class="card-thumb thumb-c"><span class="badge badge-new">NEW</span><img src="/assets/products/fuwamochi-matcha.png" alt="ふわもち#クリチ 抹茶あんこ - ふわもち食感の白バンズ新感覚スイーツバーガー" class="product-img" loading="lazy"></div>
+            <div class="card-body">
+              <span class="card-kana">#Fuwamochi Matcha & Anko</span>
+              <h4 class="card-title">ふわもち#クリチ<br>（抹茶あんこ）</h4>
+              <p class="card-desc">抹茶クリチdisc × 中心でほどけるあんこ</p>
+              <div class="card-foot"><span class="more">記事を読む <svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></span></div>
+            </div>
+          </a>
+          <a class="card card-link" href="/blog/fuwamochi-kurichi.html">
+            <div class="card-thumb thumb-b"><span class="badge badge-new">NEW</span><img src="/assets/products/fuwamochi-blueberry.png" alt="ふわもち#クリチ ブルーベリー - ふわもち食感の白バンズ新感覚スイーツバーガー" class="product-img" loading="lazy"></div>
+            <div class="card-body">
+              <span class="card-kana">#Fuwamochi Blueberry</span>
+              <h4 class="card-title">ふわもち#クリチ<br>（ブルーベリー）</h4>
+              <p class="card-desc">ブルーベリークリチdisc × みずみずしい果実の粒</p>
+              <div class="card-foot"><span class="more">記事を読む <svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></span></div>
+            </div>
+          </a>
+        </div>
+
+        <!-- 02b ウーピー #クリチ -->
+        <h3 class="product-group-title"><span>ウーピー #クリチ</span></h3>
+        <div class="product-grid">
+          <article class="card">
+            <div class="card-thumb thumb-woopee"><span class="badge badge-new">NEW</span><img src="/assets/products/whoopie-kurichi.png" alt="ウーピー#クリチ - 特製クッキーで#クリチをサンドした贅沢なアイススイーツ" class="product-img" loading="lazy"></div>
+            <div class="card-body">
+              <span class="card-kana">#Whoopie Kurichi</span>
+              <h4 class="card-title">ウーピー#クリチ</h4>
+              <p class="card-desc">特製クッキーで #クリチ をサンドした、贅沢なアイススイーツ。</p>
+              <div class="card-foot"></div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 03 クラシック #クリチ（The Standard） -->
+        <h3 class="product-group-title"><span>クラシック #クリチ（The Standard）</span></h3>
+        <div class="product-grid">
+          <article class="card">
+            <div class="card-thumb thumb-a"><span class="badge">CLASSIC</span><img src="/assets/products/teiban-marron.png" alt="#クリチ マロン - 定番クリームチーズバーガー" class="product-img" loading="lazy"></div>
+            <div class="card-body">
+              <span class="card-kana">#Kurichi Marron</span>
+              <h4 class="card-title">#クリチ<br>（マロン）</h4>
+              <div class="card-foot"></div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-thumb thumb-c"><span class="badge">CLASSIC</span><img src="/assets/products/teiban-matcha.png" alt="#クリチ 抹茶あんこ - 定番クリームチーズバーガー" class="product-img" loading="lazy"></div>
+            <div class="card-body">
+              <span class="card-kana">#Kurichi Matcha & Anko</span>
+              <h4 class="card-title">#クリチ<br>（抹茶あんこ）</h4>
+              <div class="card-foot"></div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-thumb thumb-b"><span class="badge">CLASSIC</span><img src="/assets/products/teiban-cranberry.png" alt="#クリチ クランベリーナッツ - 定番クリームチーズバーガー" class="product-img" loading="lazy"></div>
+            <div class="card-body">
+              <span class="card-kana">#Kurichi Cranberry Nuts</span>
+              <h4 class="card-title">#クリチ<br>（クランベリーナッツ）</h4>
+              <div class="card-foot"></div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-thumb thumb-f"><span class="badge">CLASSIC</span><img src="/assets/products/teiban-fig.png" alt="#クリチ いちじくナッツ - 定番クリームチーズバーガー" class="product-img" loading="lazy"></div>
+            <div class="card-body">
+              <span class="card-kana">#Kurichi Fig Nuts</span>
+              <h4 class="card-title">#クリチ<br>（いちじくナッツ）</h4>
+              <div class="card-foot"></div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 04 米粉 #ソイチ -->
+        <h3 class="product-group-title"><span>米粉 #ソイチ</span></h3>
+        <div class="product-grid">
+          <article class="card card-modal">
+            <div class="card-thumb thumb-f"><span class="badge">RICE FLOUR</span><img src="/assets/products/soichi-tea.png" alt="米粉#ソイチ 紅茶いちご - グルテンフリー米粉クリームチーズバーガー" class="product-img" loading="lazy"></div>
+            <div class="card-body">
+              <span class="card-kana">#Soichi Tea & Berry</span>
+              <h4 class="card-title">米粉#ソイチ<br>（紅茶いちご）</h4>
+              <p class="card-desc">豆乳ベースのヘルシークリームチーズに、ふわふわの紅茶香る米粉バンズ。グルテンフリーの#クリチ。</p>
+              <div class="card-foot"><button type="button" class="lineup-detail more" data-lineup-dialog="modal-soichi-tea" aria-controls="modal-soichi-tea" aria-haspopup="dialog" aria-label="紅茶いちごの詳細">詳細 <svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></button></div>
+            </div>
+          </article>
+        </div>
       </div>
-      <div class="kl-right reveal">
-        <div class="kl-right-card">
-          <!-- メタバース紹介動画（自動再生） -->
-          <video
-            src="assets/videos/metaverse-intro.mp4"
-            autoplay muted loop playsinline preload="metadata"
-            poster="assets/3d/voxel-shop-night.avif"
-            style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></video>
+
+
+    <dialog class="lineup-dialog" id="modal-ny-lemon" aria-labelledby="title-ny-lemon">
+      <div class="p-modal-body">
+        <button class="p-modal-close" type="button" aria-label="閉じる"><svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-close"></use></svg></button>
+        <header class="p-modal-header">
+          <h3 id="title-ny-lemon">NY#クリチ</h3>
+          <p class="sub">（プラリネ絡むビターなレモン）</p>
+        </header>
+        <div class="p-modal-grid">
+          <div class="p-vis p-vis-lemon">
+            <img src="/assets/modal/ny-lemon.png" alt="NY#クリチ">
+          </div>
+          <div class="p-detail">
+            <div class="p-block">
+              <h4>バンズ</h4>
+              <ul><li>黒×白ストライプ</li><li>竹炭バンズ（黒）</li><li>白いライン（小麦粉生地）</li></ul>
+            </div>
+            <div class="p-block">
+              <h4>フィリング</h4>
+              <ul><li>アーモンドとクルミのプラリネ</li><li>レモンピール入りクリームチーズ</li></ul>
+            </div>
+            <p class="p-note">※プラリネ＝ナッツとキャラメルをペースト状にしたもの。香ばしさ・食感・コクを加える #クリチ の重要要素。</p>
+          </div>
         </div>
-        <img src="assets/3d/voxel-character.avif" alt="" class="kl-character">
+        <div class="p-taste">
+          <h4>味の特徴</h4>
+          <p>ビターなレモンの香り<br>ナッツの香ばしさとコク<br>甘さ控えめで大人向け</p>
+        </div>
+        <div class="p-allergy">
+          <strong>【アレルギー表示】</strong> 小麦, 卵, 乳成分, クルミ
+          <small>くるみ、ピーナッツ、アーモンド、そば、ゴマ、オレンジ、キウイ、もも、大豆、豚肉、牛肉、鶏肉、さば、ゼラチン、カシューナッツを使用した設備で製造</small>
+        </div>
       </div>
-    </div>
-  </section>
+    </dialog>
 
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>#クリチ<span class="dot"></span></span>
-      <span>Got KURICHI?<span class="dot"></span></span>
-      <span>Creamcheese Burger<span class="dot"></span></span>
-      <span>From NY to Osaka<span class="dot"></span></span>
-      <span>Metaverse × Real<span class="dot"></span></span>
-      <span>#クリチ<span class="dot"></span></span>
-      <span>Got KURICHI?<span class="dot"></span></span>
-      <span>Creamcheese Burger<span class="dot"></span></span>
-      <span>From NY to Osaka<span class="dot"></span></span>
-      <span>Metaverse × Real<span class="dot"></span></span>
-    </div>
-  </div>
-
-<!-- PRODUCTS -->
-<section id="products">
-  <div class="container">
-    <div class="section-head reveal">
-      <div>
-        <div class="eyebrow">LINEUP / 01</div>
-        <h2 class="section-title">#KURICHI <em>LINEUP</em></h2>
+    <dialog class="lineup-dialog" id="modal-ny-orange" aria-labelledby="title-ny-orange">
+      <div class="p-modal-body">
+        <button class="p-modal-close" type="button" aria-label="閉じる"><svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-close"></use></svg></button>
+        <header class="p-modal-header">
+          <h3 id="title-ny-orange">赤レンガ#クリチ</h3>
+          <p class="sub">（祝祭のオレンジプラリネ）</p>
+        </header>
+        <div class="p-modal-grid">
+          <div class="p-vis p-vis-orange">
+            <img src="/assets/modal/ny-orange.png" alt="赤レンガ#クリチ">
+          </div>
+          <div class="p-detail">
+            <div class="p-block">
+              <h4>バンズ</h4>
+              <ul><li>赤×黒ストライプ</li><li>ビーツのバンズ（赤）</li><li>黒ライン（竹炭入り生地）</li></ul>
+            </div>
+            <div class="p-block">
+              <h4>フィリング</h4>
+              <ul><li>アーモンドとクルミのプラリネ</li><li>オレンジピール入りクリームチーズ</li></ul>
+            </div>
+            <p class="p-note">※プラリネ＝ナッツとキャラメルをペースト状にしたもの。香ばしさ・食感・コクを加える #クリチ の重要要素。</p>
+          </div>
+        </div>
+        <div class="p-taste">
+          <h4>味の特徴</h4>
+          <p>柑橘の明るい酸味<br>ナッツのコクとのコントラスト<br>見た目と味のインパクト重視</p>
+        </div>
+        <div class="p-allergy">
+          <strong>【アレルギー表示】</strong> 小麦, 卵, 乳成分, クルミ
+          <small>くるみ、ピーナッツ、アーモンド、そば、ゴマ、オレンジ、キウイ、もも、大豆、豚肉、牛肉、鶏肉、さば、ゼラチン、カシューナッツを使用した設備で製造</small>
+        </div>
       </div>
-      <p class="section-lead">
-        プレミアム / ふわもち / ウーピー / ノーマル / 米粉ソイチ の5ライン、全11種。<br>
-        見た目・食感・物語のすべてにこだわった、VSWでしか出会えないクリームチーズバーガー。
-      </p>
-    </div>
+    </dialog>
 
-    <!-- 01 プレミアム #クリチ -->
-    <h3 class="product-group-title reveal"><span>プレミアム #クリチ</span></h3>
-    <div class="product-grid">
-      <article class="card card-modal reveal" data-modal="ny-lemon">
-        <div class="card-thumb thumb-a"><span class="badge">PREMIUM</span><img src="assets/products/ny-lemon.png" alt="NY#クリチ レモンプラリネ - プレミアムクリームチーズバーガー" class="product-img" loading="lazy" style="width:82%;max-width:300px;height:auto;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.18))"></div>
-        <div class="card-body">
-          <span class="card-kana">NY #Kurichi</span>
-          <h3 class="card-title">NY#クリチ<br>（レモンプラリネ）</h3>
-          <p class="card-desc">竹炭を練り込んだ黒白ストライプのモード系バンズ。ほろ苦いレモンピール香るクリームチーズに、香ばしいキャラメリゼナッツのプラリネ。</p>
-          <div class="card-foot"><span class="more">詳細 →</span></div>
+    <dialog class="lineup-dialog" id="modal-soichi-tea" aria-labelledby="title-soichi-tea">
+      <div class="p-modal-body">
+        <button class="p-modal-close" type="button" aria-label="閉じる"><svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-close"></use></svg></button>
+        <header class="p-modal-header">
+          <h3 id="title-soichi-tea">米粉#ソイチ</h3>
+          <p class="sub">（紅茶香る大粒いちご）</p>
+        </header>
+        <div class="p-modal-grid">
+          <div class="p-vis p-vis-soichi">
+            <img src="/assets/modal/soichi-tea.png" alt="米粉#ソイチ">
+          </div>
+          <div class="p-detail">
+            <div class="p-block">
+              <h4>バンズ</h4>
+              <ul><li>紅茶風味の米粉バンズ（アールグレイ茶葉入り）</li></ul>
+            </div>
+            <div class="p-block">
+              <h4>フィリング</h4>
+              <ul><li>豆乳ベースのクリームチーズ（ソイチ）</li><li>苺ピューレ、大粒いちご</li></ul>
+            </div>
+            <p class="p-note">※ソイチ＝クリームチーズ×豆乳クリームをベースにした新シリーズ。軽さ・植物性・次世代スイーツ枠。</p>
+          </div>
         </div>
-      </article>
-      <article class="card card-modal reveal" data-modal="ny-orange">
-        <div class="card-thumb thumb-b"><span class="badge">PREMIUM</span><img src="assets/products/ny-orange.png" alt="NY#クリチ オレンジプラリネ - プレミアムクリームチーズバーガー" class="product-img" loading="lazy" style="width:82%;max-width:300px;height:auto;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.18))"></div>
-        <div class="card-body">
-          <span class="card-kana">赤レンガ #Kurichi</span>
-          <h3 class="card-title">NY#クリチ<br>（オレンジプラリネ）</h3>
-          <p class="card-desc">赤（ビーツ）×黒ストライプ（竹炭）のバンズに、オレンジピールが華やかに香るクリームチーズ。キャラメリゼナッツのプラリネが重なります。</p>
-          <div class="card-foot"><span class="more">詳細 →</span></div>
+        <div class="p-taste">
+          <h4>味の特徴</h4>
+          <p>小麦不使用<br>乳製品控えめ<br>やさしい甘さ・軽い口当たり</p>
         </div>
-      </article>
-    </div>
-
-    <!-- 02 ふわもち #クリチ -->
-    <h3 class="product-group-title reveal"><span>ふわもち #クリチ</span></h3>
-    <div class="product-grid">
-      <a class="card card-link reveal" href="blog/fuwamochi-kurichi.html">
-        <div class="card-thumb thumb-e"><span class="badge badge-new">NEW</span><img src="assets/products/fuwamochi-strawberry.png" alt="ふわもち#クリチ いちご - ふわもち食感の白バンズ新感覚スイーツバーガー" class="product-img" loading="lazy" style="width:82%;max-width:300px;height:auto;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.18))"></div>
-        <div class="card-body">
-          <span class="card-kana">#Fuwamochi Strawberry</span>
-          <h3 class="card-title">ふわもち#クリチ<br>（いちご）</h3>
-          <p class="card-desc">ドライいちご入り苺クリチdisc × とろけるいちごソース</p>
-          <div class="card-foot"><span class="more">記事を読む →</span></div>
+        <div class="p-allergy">
+          <strong>【アレルギー表示】</strong> 乳, 卵
+          <small>くるみ、ピーナッツ、アーモンド、そば、ゴマ、オレンジ、キウイ、もも、大豆、豚肉、牛肉、鶏肉、さば、ゼラチン、カシューナッツを使用した設備で製造</small>
         </div>
-      </a>
-      <a class="card card-link reveal" href="blog/fuwamochi-kurichi.html">
-        <div class="card-thumb thumb-c"><span class="badge badge-new">NEW</span><img src="assets/products/fuwamochi-matcha.png" alt="ふわもち#クリチ 抹茶あんこ - ふわもち食感の白バンズ新感覚スイーツバーガー" class="product-img" loading="lazy" style="width:82%;max-width:300px;height:auto;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.18))"></div>
-        <div class="card-body">
-          <span class="card-kana">#Fuwamochi Matcha & Anko</span>
-          <h3 class="card-title">ふわもち#クリチ<br>（抹茶あんこ）</h3>
-          <p class="card-desc">抹茶クリチdisc × 中心でほどけるあんこ</p>
-          <div class="card-foot"><span class="more">記事を読む →</span></div>
-        </div>
-      </a>
-      <a class="card card-link reveal" href="blog/fuwamochi-kurichi.html">
-        <div class="card-thumb thumb-b"><span class="badge badge-new">NEW</span><img src="assets/products/fuwamochi-blueberry.png" alt="ふわもち#クリチ ブルーベリー - ふわもち食感の白バンズ新感覚スイーツバーガー" class="product-img" loading="lazy" style="width:82%;max-width:300px;height:auto;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.18))"></div>
-        <div class="card-body">
-          <span class="card-kana">#Fuwamochi Blueberry</span>
-          <h3 class="card-title">ふわもち#クリチ<br>（ブルーベリー）</h3>
-          <p class="card-desc">ブルーベリークリチdisc × みずみずしい果実の粒</p>
-          <div class="card-foot"><span class="more">記事を読む →</span></div>
-        </div>
-      </a>
-    </div>
-
-    <!-- 02b ウーピー #クリチ -->
-    <h3 class="product-group-title reveal"><span>ウーピー #クリチ</span></h3>
-    <div class="product-grid">
-      <article class="card reveal">
-        <div class="card-thumb thumb-e"><span class="badge badge-new">NEW</span><img src="assets/products/whoopie-kurichi.png" alt="ウーピー#クリチ - 特製クッキーで#クリチをサンドした贅沢なアイススイーツ" class="product-img" loading="lazy" style="width:82%;max-width:300px;height:auto;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.18))"></div>
-        <div class="card-body">
-          <span class="card-kana">#Whoopie Kurichi</span>
-          <h3 class="card-title">ウーピー#クリチ</h3>
-          <p class="card-desc">特製クッキーで #クリチ をサンドした、贅沢なアイススイーツ。</p>
-          <div class="card-foot"></div>
-        </div>
-      </article>
-    </div>
-
-    <!-- 03 ノーマル #クリチ（The Standard） -->
-    <h3 class="product-group-title reveal"><span>ノーマル #クリチ（The Standard）</span></h3>
-    <div class="product-grid">
-      <article class="card reveal">
-        <div class="card-thumb thumb-a"><span class="badge">CLASSIC</span><img src="assets/products/teiban-marron.png" alt="#クリチ マロン - 定番クリームチーズバーガー" class="product-img" loading="lazy" style="width:82%;max-width:300px;height:auto;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.18))"></div>
-        <div class="card-body">
-          <span class="card-kana">#Kurichi Marron</span>
-          <h3 class="card-title">#クリチ<br>（マロン）</h3>
-          <div class="card-foot"></div>
-        </div>
-      </article>
-      <article class="card reveal">
-        <div class="card-thumb thumb-c"><span class="badge">CLASSIC</span><img src="assets/products/teiban-matcha.png" alt="#クリチ 抹茶あんこ - 定番クリームチーズバーガー" class="product-img" loading="lazy" style="width:82%;max-width:300px;height:auto;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.18))"></div>
-        <div class="card-body">
-          <span class="card-kana">#Kurichi Matcha & Anko</span>
-          <h3 class="card-title">#クリチ<br>（抹茶あんこ）</h3>
-          <div class="card-foot"></div>
-        </div>
-      </article>
-      <article class="card reveal">
-        <div class="card-thumb thumb-b"><span class="badge">CLASSIC</span><img src="assets/products/teiban-cranberry.png" alt="#クリチ クランベリーナッツ - 定番クリームチーズバーガー" class="product-img" loading="lazy" style="width:82%;max-width:300px;height:auto;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.18))"></div>
-        <div class="card-body">
-          <span class="card-kana">#Kurichi Cranberry Nuts</span>
-          <h3 class="card-title">#クリチ<br>（クランベリーナッツ）</h3>
-          <div class="card-foot"></div>
-        </div>
-      </article>
-      <article class="card reveal">
-        <div class="card-thumb thumb-f"><span class="badge">CLASSIC</span><img src="assets/products/teiban-fig.png" alt="#クリチ いちじくナッツ - 定番クリームチーズバーガー" class="product-img" loading="lazy" style="width:82%;max-width:300px;height:auto;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.18))"></div>
-        <div class="card-body">
-          <span class="card-kana">#Kurichi Fig Nuts</span>
-          <h3 class="card-title">#クリチ<br>（いちじくナッツ）</h3>
-          <div class="card-foot"></div>
-        </div>
-      </article>
-    </div>
-
-    <!-- 04 米粉 #ソイチ -->
-    <h3 class="product-group-title reveal"><span>米粉 #ソイチ</span></h3>
-    <div class="product-grid">
-      <article class="card card-modal reveal" data-modal="soichi-tea">
-        <div class="card-thumb thumb-f"><span class="badge">RICE FLOUR</span><img src="assets/products/soichi-tea.png" alt="米粉#ソイチ 紅茶いちご - グルテンフリー米粉クリームチーズバーガー" class="product-img" loading="lazy" style="width:82%;max-width:300px;height:auto;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.18))"></div>
-        <div class="card-body">
-          <span class="card-kana">#Soichi Tea & Berry</span>
-          <h3 class="card-title">米粉#ソイチ<br>（紅茶いちご）</h3>
-          <p class="card-desc">豆乳ベースのヘルシークリームチーズに、ふわふわの紅茶香る米粉バンズ。グルテンフリーの#クリチ。</p>
-          <div class="card-foot"><span class="more">詳細 →</span></div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- HOW-TO-EAT PHOTO GALLERY -->
-<!-- TASTE GALLERY（how-to-eat 参考レイアウト） -->
-<section id="taste-gallery" class="taste-section">
-
-  <!-- 1) Red hero band: What's #クリチ -->
-  <a href="how-to-eat.html" class="taste-hero" aria-label="美味しい食べ方を見る">
-    <div class="taste-hero-copy reveal">
-      <h2>What's <em>#クリチ</em></h2>
-      <p>
-        "パンでもアイスでもない！" 新感覚スイーツバーガー！<br>
-        特製バンズに濃厚なクリームチーズをサンド。<br>
-        冷凍のままでも、とろけさせても、美味しい。
-      </p>
-    </div>
-    <div class="taste-hero-img">
-      <img src="assets/kurichiphoto/hte-hero.jpg" alt="#クリチ ラインナップ" loading="lazy">
-    </div>
-  </a>
-
-  <!-- 2) Dark band: 解凍時間で楽しむ食感と風味 -->
-  <div class="taste-thaw">
-    <h3 class="taste-thaw-title">解凍時間で楽しむ食感と風味</h3>
-    <a href="how-to-eat.html" class="reveal" style="display:block;max-width:960px;margin:0 auto;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px -20px rgba(0,0,0,.35);position:relative">
-      <img src="assets/kurichiphoto/thaw-hero.jpg" alt="解凍時間で楽しむ#クリチ" loading="lazy" style="width:100%;height:auto;display:block">
-      <span style="position:absolute;bottom:20px;right:20px;background:var(--tomato);color:#fff;font-weight:700;font-size:13px;padding:10px 18px;border-radius:999px;letter-spacing:.05em">クリチの美味しい食べ方はここをクリック！→</span>
-    </a>
-    <div class="reveal" style="max-width:960px;margin:16px auto 0;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px -20px rgba(0,0,0,.35);position:relative">
-      <img src="assets/kurichiphoto/thaw-colorful.jpg" alt="カラフルなバンズは野菜の色" loading="lazy" style="width:100%;height:auto;display:block">
-      <span style="position:absolute;bottom:20px;left:20px;background:rgba(0,0,0,.55);color:#fff;font-weight:700;font-size:14px;padding:10px 20px;border-radius:999px;letter-spacing:.05em;backdrop-filter:blur(4px)">カラフルなバンズは野菜の色</span>
-    </div>
-  </div>
-
-  <!-- 3) CTA -->
-  <div class="container" style="text-align:center;padding:50px 20px 20px">
-    <a href="how-to-eat.html" class="btn btn-primary">🍽 美味しい食べ方を見る →</a>
-  </div>
-
-</section>
-
-<!-- HARICHI SPOTLIGHT -->
-<section id="harichi-spotlight" style="padding:90px 0;background:linear-gradient(180deg,#fff 0%,#fff5e9 100%);position:relative;overflow:hidden">
-  <div class="container">
-    <div class="section-head reveal">
-      <div>
-        <div class="eyebrow" style="color:var(--tomato)">PAPER ART / 02.7</div>
-        <h2 class="section-title">#<em>HARICHI</em> / ハリチくん</h2>
       </div>
-      <p class="section-lead">
-        #クリチのマスコット「ハリチくん」を、<br>
-        52ピースの紙パーツで組み立てるペーパーアート。<br>
-        shi-gu-mi＋（株式会社エーゾーン）公式コラボ。
-      </p>
-    </div>
-    <a href="harichi.html" class="harichi-spot-card reveal">
-      <div class="harichi-spot-img">
-        <img src="assets/harichi/gallery/g01.jpg" alt="#HARICHI ハリチくん 組み立て完成 3体（赤・黄・緑）" loading="lazy">
+    </dialog>
+    </section>
+
+    <section class="world section-pad" aria-labelledby="world-title"><div class="section-intro"><span class="section-kicker">06 / MORE TO EXPLORE</span><span class="section-kicker">THE WORLD OF #KURICHI</span></div><h2 id="world-title">SAME SPIRIT.<br><em>MORE TO LOVE.</em></h2><a class="crew-feature" href="https://vsw.co.jp/kurichi-stickers3/"><div class="crew-copy"><span>NY KURICHI STICKER CLUB</span><strong>NYクリチ<br>シール図鑑</strong><p>シール図鑑を見る <svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></p></div><div class="sticker-pair" aria-hidden="true"><img src="/kurichi-stickers3/assets/stickers/11-coco-sm.webp?v=coco02-20261121" width="472" height="472" alt="" loading="lazy"><img src="/kurichi-stickers3/assets/backs/11-coco.webp?v=coco01-20261121" width="1000" height="1000" alt="" loading="lazy"></div></a><div class="world-links"><a href="/original.html"><span>01 / ORIGINAL</span><strong>#kurichi</strong><b aria-hidden="true"><svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></b></a><a href="/harichi.html"><span>02 / DISCOVER</span><strong>Harichi</strong><b aria-hidden="true"><svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></b></a><a href="/about.html"><span>03 / OUR STORY</span><strong>About us</strong><b aria-hidden="true"><svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></b></a></div></section>
+
+    <section class="news section-pad" id="news" aria-labelledby="news-title">
+      <div class="section-intro"><span class="section-kicker">07 / WHAT'S NEW</span><span class="section-kicker">LATEST UPDATES</span></div>
+      <div class="news-heading">
+        <h2 id="news-title">NEWS<span>.</span></h2>
+        <a class="text-link" href="/news/index.html">全てのNEWSを見る <span aria-hidden="true"><svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></span></a>
       </div>
-      <div class="harichi-spot-body">
-        <span class="harichi-spot-badge">NEW / shi-gu-mi＋ × #クリチ</span>
-        <h3>紙一枚から、<em>ハリチくん</em>が立ち上がる。</h3>
-        <p>接着剤いらずで組める、52ピースの紙パズル。顔パーツを交換すると、街ごとに違うハリチくんが誕生します。</p>
-        <ul class="harichi-spot-specs">
-          <li><strong>¥1,650</strong><span>税込</span></li>
-          <li><strong>52</strong><span>ピース</span></li>
-          <li><strong>59×36×31</strong><span>mm</span></li>
-          <li><strong>15+</strong><span>対象年齢</span></li>
+      <div class="news-list">
+        <a class="news-story" href="/blog/umekita-pan-fes-2026.html">
+          <img class="news-thumb" src="/news/assets/umekita-2026/brooklyn.webp" width="720" height="540" alt="" loading="lazy" decoding="async">
+          <div>
+            <div class="news-meta"><time datetime="2026-12-04">2026.12.04</time><span>EVENT</span></div>
+            <h3>12月11日〜13日、「パンのフェス2026 in うめきた公園」に #クリチが出店</h3>
+          </div>
+        </a>
+        <a class="news-story" href="/news/kokura-pillow-fight-2026.html">
+          <img class="news-thumb news-thumb-poster" src="/new/assets/news/kokura-pillow-fight.webp" width="660" height="790" alt="" loading="lazy" decoding="async">
+          <div>
+            <div class="news-meta"><time datetime="2026-11-29">2026.11.29</time><span>EVENT</span></div>
+            <h3>ウーピー#クリチ、九州初上陸！ 12月6日、小倉駅JAM広場のピローファイト大会に出店</h3>
+          </div>
+        </a>
+        <a class="news-story" href="/blog/purichi.html">
+          <img class="news-thumb" src="/new/assets/news/classic-purichi.webp" width="450" height="338" alt="" loading="lazy" decoding="async">
+          <div>
+            <div class="news-meta"><time datetime="2026-11-17">2026.11.17</time><span>PRODUCT</span></div>
+            <h3>パンの中に、プリンのしあわせ。「クラシック#プリチ」をご紹介</h3>
+          </div>
+        </a>
+        <a class="news-story" href="/popover/">
+          <img class="news-thumb" src="/new/assets/news/popover-duo.webp" width="450" height="300" alt="" loading="lazy" decoding="async">
+          <div>
+            <div class="news-meta"><time datetime="2026-09-24">2026.09.24</time><span>PRODUCT</span></div>
+            <h3>ふくらむかたち。自由なおいしさ。「BROOKLYN POP」「MANHATTAN POP」の紹介ページを公開</h3>
+          </div>
+        </a>
+        <a class="news-story" href="/roblox/kurichi-dorobou/">
+          <img class="news-thumb" src="/new/assets/news/kurichi-dorobou.webp" width="450" height="254" alt="" loading="lazy" decoding="async">
+          <div>
+            <div class="news-meta"><time datetime="2026-08-20">2026.08.20</time><span>METAVERSE</span></div>
+            <h3>Robloxゲーム「クリチ泥棒」公開。よるのクリチランドにしのびこむ、よふかしかくれんぼ</h3>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="end-cta" aria-labelledby="end-title">
+      <div class="end-cta-inner">
+        <span>GOOD MOODS ARE MADE TO BE SHARED <svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-asterisk"></use></svg></span>
+        <h2 id="end-title">GOT<br><em>KURICHI?</em></h2>
+      </div>
+      <figure class="end-film" id="kurichiland-video">
+        <video src="/assets/videos/metaverse-intro.mp4" poster="/assets/3d/voxel-shop-night.avif" width="1280" height="720" controls muted loop playsinline preload="none" aria-label="クリチランドのボクセルの街を紹介する動画"></video>
+        <figcaption><a href="/kurichiland.html">クリチランドを見る <svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a></figcaption>
+      </figure>
+      <span class="end-deco" aria-hidden="true"><svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-asterisk"></use></svg></span>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-top">
+      <a class="footer-mark" href="#top">KURICHI</a>
+      <img class="footer-logo" src="/new/assets/vsw-logo.svg" alt="VSW">
+      <p>COOL OUT. BITE IN. FEEL GOOD.</p>
+    </div>
+    <nav class="site-guide" id="site-guide" aria-label="サイト案内" tabindex="-1">
+      <section>
+        <h2>#クリチの世界</h2>
+        <ul>
+          <li><a href="https://vsw.co.jp/roblox/kurichi-dorobou/">Roblox「クリチ泥棒」</a></li>
+          <li><a href="https://vsw.co.jp/kurichiland.html">3Dワールド「クリチランド」</a></li>
+          <li><a href="https://vsw.co.jp/harichi.html">ハリチくん</a></li>
         </ul>
-        <span class="harichi-spot-cta">ハリチくんの詳細を見る →</span>
-      </div>
-    </a>
-  </div>
-</section>
-
-<!-- STORY -->
-<section id="story">
-  <div class="container">
-    <div class="story-grid">
-      <div class="reveal">
-        <div class="eyebrow">OUR STORY / 02</div>
-        <h2 class="section-title">ひと口の、<em>発見</em>を<br>世界へ。</h2>
-        <p>
-          VSW株式会社は、<strong>NY発・大阪生まれ</strong>。ニューヨークで出会ったクリームチーズの感動を、大阪・池田で再構築して生まれた「クリームチーズバーガー = #クリチ」を、食の物語として広げているブランドです。
-          リアル店舗、催事、自動販売機、そしてメタバース — 人が集まる場所すべてに、色鮮やかなクリチをお届けします。
-        </p>
-        <p>
-          食べることは、文化をつくること。
-          私たちは一つひとつのバーガーに、素材の物語と作り手の遊び心を詰め込み、
-          「食べる前からワクワクする体験」をデザインしています。
-        </p>
-        <div class="stats">
-          <div class="stat"><b>12+</b><span>FLAVORS</span></div>
-          <div class="stat"><b>2026</b><span>SILVER AWARD</span></div>
-          <div class="stat"><b>∞</b><span>METAVERSE</span></div>
-        </div>
-      </div>
-      <div class="story-collage reveal">
-        <div class="collage-item collage-a"><img src="assets/story-kirara.jpg" alt="きらら #クリチ を食べる"></div>
-        <div class="collage-item collage-b"><img src="assets/story-panfes.jpg" alt="パンのフェス 会場の様子"></div>
-        <div class="collage-item collage-c"><img src="assets/story-shojo.jpg" alt="パンのフェスアワード シルバー賞状" style="width:100%;height:100%;object-fit:cover"></div>
-      </div>
+      </section>
+      <section>
+        <h2>お買い物</h2>
+        <ul>
+          <li><a href="/original.html#shop">取扱店舗一覧</a></li>
+          <li><a href="https://vsw.co.jp/shop.html">オンラインショップ</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>法人の方へ</h2>
+        <ul>
+          <li><a href="https://vsw.co.jp/business/index.html">法人向け導入案内</a></li>
+          <li><a href="https://vsw.co.jp/business/china.html">中国事業</a></li>
+          <li><a href="https://vsw.co.jp/collaboration.html">コラボレーションのご相談</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Vswについて</h2>
+        <ul>
+          <li><a href="https://vsw.co.jp/news/index.html">ニュース一覧</a></li>
+          <li><a href="https://vsw.co.jp/about.html">会社概要</a></li>
+        </ul>
+      </section>
+    </nav>
+    <div class="footer-bottom">
+      <div><a href="#products">商品ラインナップ</a><a href="/dealer.html">STOCKISTS</a><a href="https://www.instagram.com/kurichi.jp/" target="_blank" rel="noopener noreferrer">INSTAGRAM <svg class="site-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></a></div>
+      <p><svg class="site-icon" role="img" aria-label="Copyright" focusable="false"><use href="#icon-copyright"></use></svg> KURICHI / VSW</p>
     </div>
-  </div>
-</section>
-
-<!-- NEWS -->
-<section id="news">
-  <div class="container">
-    <div class="section-head reveal">
-      <div>
-        <div class="eyebrow">NEWS & BLOG / 03</div>
-        <h2 class="section-title">最新の<em>クリチ通信</em></h2>
-      </div>
-      <a href="blog/index.html" class="btn btn-ghost">すべての記事 →</a>
-    </div>
-
-    <div class="news-grid">
-      <div class="news-main">
-        <a href="blog/umekita-pan-fes-2026.html" class="news-item reveal">
-          <div class="news-thumb"><img src="news/assets/umekita-2026/brooklyn.webp" alt="" loading="lazy"></div>
-          <div>
-            <div class="news-meta-row">
-              <time class="news-date" datetime="2026-12-04">2026.12.04</time>
-              <span class="news-cat">EVENT</span>
-            </div>
-            <div class="news-title">12月11日〜13日、「パンのフェス2026 in うめきた公園」に #クリチが出店</div>
-          </div>
-          <div class="news-arrow">→</div>
-        </a>
-        <a href="news/kokura-pillow-fight-2026.html" class="news-item reveal">
-          <div class="news-thumb"><img src="news/assets/kokura-2026/diamond-match-poster.jpg" alt="" loading="lazy" style="object-fit:contain;background:#fff"></div>
-          <div>
-            <div class="news-meta-row">
-              <time class="news-date" datetime="2026-11-29">2026.11.29</time>
-              <span class="news-cat">EVENT</span>
-            </div>
-            <div class="news-title">ウーピー#クリチ、九州初上陸！ 12月6日、小倉駅JAM広場のピローファイト大会に出店</div>
-          </div>
-          <div class="news-arrow">→</div>
-        </a>
-        <a href="blog/purichi.html" class="news-item reveal">
-          <div class="news-thumb"><img src="purichi/assets/pudding-open.jpg" alt="クラシック#プリチ" loading="lazy"></div>
-          <div>
-            <div class="news-meta-row">
-              <span class="news-date">2026.11.17</span>
-              <span class="news-cat">PRODUCT</span>
-            </div>
-            <div class="news-title">パンの中に、プリンのしあわせ。「クラシック#プリチ」をご紹介</div>
-          </div>
-          <div class="news-arrow">→</div>
-        </a>
-        <a href="popover/" class="news-item reveal">
-          <div class="news-thumb"><img src="popover/assets/duo.png" alt="ブルーベリーとキャラメル、2つのPOPOVER" loading="lazy"></div>
-          <div>
-            <div class="news-meta-row">
-              <span class="news-date">2026.09.24</span>
-              <span class="news-cat">PRODUCT</span>
-            </div>
-            <div class="news-title">ふくらむかたち。自由なおいしさ。「BROOKLYN POP」「MANHATTAN POP」の紹介ページを公開</div>
-          </div>
-          <div class="news-arrow">→</div>
-        </a>
-        <a href="roblox/kurichi-dorobou/" class="news-item reveal">
-          <div class="news-thumb"><img src="assets/kurichi-dorobou/key-art.webp" alt=""></div>
-          <div>
-            <div class="news-meta-row">
-              <span class="news-date">2026.08.20</span>
-              <span class="news-cat">METAVERSE</span>
-            </div>
-            <div class="news-title">🎮 Robloxゲーム「クリチ泥棒」公開。よるのクリチランドにしのびこむ、よふかしかくれんぼ</div>
-          </div>
-          <div class="news-arrow">→</div>
-        </a>
-        <a href="blog/whoopie-kurichi.html" class="news-item reveal">
-          <div class="news-thumb"><img src="assets/blog/whoopie-kurichi/hero.jpg" alt=""></div>
-          <div>
-            <div class="news-meta-row">
-              <span class="news-date">2026.07.30</span>
-              <span class="news-cat">PRODUCT</span>
-            </div>
-            <div class="news-title">🍪 冷たく楽しむ、新感覚クリームチーズスイーツ「ウーピー#クリチ」新登場</div>
-          </div>
-          <div class="news-arrow">→</div>
-        </a>
-        <a href="blog/harichi-line-stamp.html" class="news-item reveal">
-          <div class="news-thumb"><img src="assets/blog/harichi-line-stamp/hero.jpg" alt=""></div>
-          <div>
-            <div class="news-meta-row">
-              <span class="news-date">2026.07.26</span>
-              <span class="news-cat">PRODUCT</span>
-            </div>
-            <div class="news-title">💬 ハリチくんがLINEスタンプに！「クリチ大好きハリチくん ver1」LINE STOREで発売開始</div>
-          </div>
-          <div class="news-arrow">→</div>
-        </a>
-        <a href="press/shutoken-network-2026.html" class="news-item reveal">
-          <div class="news-thumb"><img src="assets/press/2026-07-shutoken-network-hero.jpg" alt=""></div>
-          <div>
-            <div class="news-meta-row">
-              <span class="news-date">2026.07.21</span>
-              <span class="news-cat">PRESS</span>
-            </div>
-            <div class="news-title">📰 「#クリチ」販売ネットワーク、首都圏で拡大。新たに横須賀・清澄白河の2店舗で販売スタート</div>
-          </div>
-          <div class="news-arrow">→</div>
-        </a>
-        <a href="blog/fuwamochi-kurichi.html" class="news-item reveal">
-          <div class="news-thumb"><img src="assets/blog/fuwamochi-kurichi/hero.jpg" alt=""></div>
-          <div>
-            <div class="news-meta-row">
-              <span class="news-date">2026.06.08</span>
-              <span class="news-cat">PRODUCT</span>
-            </div>
-            <div class="news-title">🍓 新感覚スイーツ「ふわもち#クリチ」新登場。いちご・ブルーベリー・抹茶あんこ、3つのごほうび</div>
-          </div>
-          <div class="news-arrow">→</div>
-        </a>
-        <a href="kurichibranch/" class="news-item reveal">
-          <div class="news-thumb"><img src="kurichibranch/assets/img/kurichi-machine-reference.png" alt=""></div>
-          <div>
-            <div class="news-meta-row">
-              <span class="news-date">2026.05.15</span>
-              <span class="news-cat">PROJECT</span>
-            </div>
-            <div class="news-title">🎰 街角に "会いに行けるクリチ" を建てる。カルチャー販売機「KURICHI BRANCH」構想 公開・パートナー募集中</div>
-          </div>
-          <div class="news-arrow">→</div>
-        </a>
-        <a href="shanghai-shop/" class="news-item reveal">
-          <div class="news-thumb"><img src="assets/shanghai-shop/studio-render.png" alt=""></div>
-          <div>
-            <div class="news-meta-row">
-              <span class="news-date">2026.05.15</span>
-              <span class="news-cat">SHOP</span>
-            </div>
-            <div class="news-title">🏪 上海モールに「#クリチ」専門店オープン構想公開。モジュール式インモール型フォーマット</div>
-          </div>
-          <div class="news-arrow">→</div>
-        </a>
-        <a href="blog/shanghai-panfes-2026.html" class="news-item reveal">
-          <div class="news-thumb"><img src="assets/blog/shanghai-panfes-2026/img-01.jpg" alt=""></div>
-          <div>
-            <div class="news-meta-row">
-              <span class="news-date">2026.05.04</span>
-              <span class="news-cat">EVENT</span>
-            </div>
-            <div class="news-title">🥯 「#クリチ」が上海野雀真香面包节に初出店。國見クリチも現地参戦</div>
-          </div>
-          <div class="news-arrow">→</div>
-        </a>
-        <a href="press/ai-business-support-2026.html" class="news-item reveal">
-          <div class="news-thumb"><img src="assets/business/image-1-2.jpg" alt=""></div>
-          <div>
-            <div class="news-meta-row">
-              <span class="news-date">2026.05.01</span>
-              <span class="news-cat">COMPANY</span>
-            </div>
-            <div class="news-title">🤖 Vsw株式会社、AI事業成長サポート領域へ本格参入</div>
-          </div>
-          <div class="news-arrow">→</div>
-        </a>
-        <a href="blog/garafes-dash-2026.html" class="news-item reveal">
-          <div class="news-thumb"><img src="assets/blog/garafes-dash-2026/IMG_2116.jpg" alt=""></div>
-          <div>
-            <div class="news-meta-row">
-              <span class="news-date">2026.04.27</span>
-              <span class="news-cat">EVENT</span>
-            </div>
-            <div class="news-title">🍔 ガラフェスDASH!! 五反田に #クリチ 協賛＆出店！國見クリチ参戦＆手押し相撲優勝副賞にハリチ君進呈</div>
-          </div>
-          <div class="news-arrow">→</div>
-        </a>
-        <a href="blog/harichi-instagram-world.html" class="news-item reveal">
-          <div class="news-thumb"><img src="assets/blog/harichi-instagram-world/grid.png" alt=""></div>
-          <div>
-            <div class="news-meta-row">
-              <span class="news-date">2026.04.23</span>
-              <span class="news-cat">CULTURE</span>
-            </div>
-            <div class="news-title">🧸 何も喋らないのに、なんだか癒される。@harichi_kurichiland の世界が、じわじわくる。</div>
-          </div>
-          <div class="news-arrow">→</div>
-        </a>
-        <a href="blog/harichi-toy-release.html" class="news-item reveal">
-          <div class="news-thumb"><img src="assets/harichi/gallery/g01.jpg" alt=""></div>
-          <div>
-            <div class="news-meta-row">
-              <span class="news-date">2026.04.22</span>
-              <span class="news-cat">PRODUCT</span>
-            </div>
-            <div class="news-title">🎉 ハリチくん組み立て玩具『#HARICHI』ついに発売！ shi-gu-mi＋ × #クリチ</div>
-          </div>
-          <div class="news-arrow">→</div>
-        </a>
-        <a href="press/kobe-pan-fest.html" class="news-item reveal">
-          <div class="news-thumb"><img src="assets/news-panfes-2025.jpg" alt=""></div>
-          <div>
-            <div class="news-meta-row">
-              <span class="news-date">2026.03.13</span>
-              <span class="news-cat">EVENT</span>
-            </div>
-            <div class="news-title">横浜パンフェスで話題の #クリチ が「てくてくパンまつり」神戸に登場</div>
-          </div>
-          <div class="news-arrow">→</div>
-        </a>
-        <a href="blog/silver-award-2026.html" class="news-item reveal">
-          <div class="news-thumb"><img src="assets/blog/silver-award-2026/silver-kurichi.jpg" alt=""></div>
-          <div>
-            <div class="news-meta-row">
-              <span class="news-date">2026.03.09</span>
-              <span class="news-cat">AWARD</span>
-            </div>
-            <div class="news-title">🥈 パンのフェス2026 シルバーアワード受賞！NY#クリチ、ブロンズ→シルバーへ。</div>
-          </div>
-          <div class="news-arrow">→</div>
-        </a>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- SHOP -->
-<section id="shop">
-  <div class="container">
-    <div class="section-head reveal">
-      <div>
-        <div class="eyebrow">LOCATIONS / 05</div>
-        <h2 class="section-title">あなたの街の、<em>#クリチ</em>。</h2>
-      </div>
-      <p class="section-lead">
-        #KURICHI FACTORY &amp; SHOP<br>
-        ※各店舗により、販売フレーバー・販売形態・在庫状況が異なります。
-        最新の取り扱い状況は、各店舗へ直接ご確認ください。
-      </p>
-    </div>
-    <div class="shop-grid">
-
-      <div class="shop-card reveal">
-        <span class="shop-tag">● MAIN SHOP</span>
-        <h3>Bakery Ferdinand<br><small style="font-size:12px;color:#8a7a6e;font-weight:400;letter-spacing:0">【MAIN SHOP】</small></h3>
-        <p>〒563-0023<br>大阪府池田市井口堂１丁目１２−２</p>
-        <div class="shop-meta"><span>📞 072-737-5444</span><span>🕙 8:00–19:00</span></div>
-      </div>
-
-      <div class="shop-card reveal">
-        <span class="shop-tag">● 常設店舗</span>
-        <h3>#KURICHI Ferdinand<br><small style="font-size:12px;color:#8a7a6e;font-weight:400;letter-spacing:0">桜井店</small></h3>
-        <p>〒562-0043<br>大阪府箕面市桜井2-1-18</p>
-        <div class="shop-meta"><span>📞 072-736-8722</span><span>🕙 9:00–17:00</span></div>
-      </div>
-
-      <div class="shop-card reveal">
-        <span class="shop-tag">● 常設店舗</span>
-        <h3>蕎麦 慎</h3>
-        <p>〒562-0004<br>大阪府箕面市牧落３丁目７−１８</p>
-        <div class="shop-meta"><span>📞 072-768-8799</span></div>
-      </div>
-
-      <div class="shop-card reveal">
-        <span class="shop-tag">■ OFFICE</span>
-        <h3>横浜オフィス<br><small style="font-size:12px;color:#8a7a6e;font-weight:400;letter-spacing:0">事務所のみ（販売なし）</small></h3>
-        <p>〒224-0003<br>神奈川県横浜市都筑区中川中央１丁目２−９<br>ベイヒルズセンター北駅前 2F</p>
-        <div class="shop-meta"><span>🏢 Office only</span></div>
-      </div>
-
-      <div class="shop-card reveal">
-        <span class="shop-tag">◇ パートナー</span>
-        <h3>HASABA COFFEE<br><small style="font-size:12px;color:#8a7a6e;font-weight:400;letter-spacing:0">新所沢店</small></h3>
-        <p>〒359-0044<br>埼玉県所沢市松葉町１６−１４</p>
-        <div class="shop-meta"><span><a href="https://www.instagram.com/hasabacoffee_shintoko/" target="_blank" rel="noopener" style="color:inherit">@hasabacoffee_shintoko</a></span></div>
-      </div>
-
-      <div class="shop-card reveal">
-        <span class="shop-tag">◇ パートナー</span>
-        <h3>Bull Farm<br><small style="font-size:12px;color:#8a7a6e;font-weight:400;letter-spacing:0">横須賀</small></h3>
-        <p>〒239-0812<br>神奈川県横須賀市小原台３２−２２</p>
-        <div class="shop-meta"><span>🕙 毎週日曜営業</span><span><a href="https://www.instagram.com/bull_farm55/" target="_blank" rel="noopener" style="color:inherit">@bull_farm55</a></span></div>
-      </div>
-
-      <div class="shop-card reveal">
-        <span class="shop-tag">◇ パートナー</span>
-        <h3>Container Bakery SAN<br><small style="font-size:12px;color:#8a7a6e;font-weight:400;letter-spacing:0">清澄白河</small></h3>
-        <p>〒135-0023<br>東京都江東区平野１丁目８−４</p>
-        <div class="shop-meta"><span><a href="https://www.instagram.com/containerbakery.san_kiyosumi/" target="_blank" rel="noopener" style="color:inherit">@containerbakery.san_kiyosumi</a></span></div>
-      </div>
-
-      <div class="shop-card reveal">
-        <span class="shop-tag">🇨🇳 China</span>
-        <h3>長沙 凯德壹中心<br><small style="font-size:12px;color:#8a7a6e;font-weight:400;letter-spacing:0">戚风志作（WeiFeng ZhiZuo）</small></h3>
-        <p>〒410006<br>湖南省长沙市岳麓区凯德壹中心 LG-37号</p>
-        <div class="shop-meta"><span>🇨🇳 長沙</span></div>
-      </div>
-
-      <div class="shop-card reveal">
-        <span class="shop-tag">🇨🇳 China</span>
-        <h3>長沙 イオンモール<br><small style="font-size:12px;color:#8a7a6e;font-weight:400;letter-spacing:0">湘江新区 / 戚风志作</small></h3>
-        <p>〒410000<br>湖南省 长沙市 湘江新区 金山桥街道<br>永旺梦乐城 F1（1階）</p>
-        <div class="shop-meta"><span>🇨🇳 長沙</span></div>
-      </div>
-
-      <div class="shop-card reveal">
-        <span class="shop-tag">🇨🇳 China</span>
-        <h3>上海 金橋太茂商業広場<br><small style="font-size:12px;color:#8a7a6e;font-weight:400;letter-spacing:0">戚风志作（WeiFeng ZhiZuo）</small></h3>
-        <p>〒200120<br>上海市浦东新区<br>金桥太茂商业广场 1层120A</p>
-        <div class="shop-meta"><span>🇨🇳 上海</span></div>
-      </div>
-
-      <div class="shop-card reveal">
-        <span class="shop-tag">★ 3D / メタバース</span>
-        <h3>KURICHI LAND<br><small style="font-size:12px;color:#8a7a6e;font-weight:400;letter-spacing:0">The Sandbox</small></h3>
-        <p>24時間営業の仮想店舗。限定イベントと特別フレーバーを展開中。</p>
-        <div class="shop-meta"><span><a href="https://ny.vsw.co.jp/" target="_blank" rel="noopener" style="color:inherit">🌐 ny.vsw.co.jp →</a></span></div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT / SOCIAL -->
-<section id="contact">
-  <div class="container reveal">
-    <div class="eyebrow" style="color:#fff">CONTACT</div>
-    <h2>お問い合わせ</h2>
-    <p>出店・コラボ・取材・仕入れのご相談など、<br>お気軽にお問い合わせください。</p>
-    <button class="contact-open-btn" id="contactOpenBtn">お問い合わせはこちら →</button>
-
-    <div class="social" aria-label="social links">
-      <a href="https://www.tiktok.com/@kurichi.jp" target="_blank" rel="noopener" class="ico-tiktok">
-        <svg><use href="#i-tiktok"/></svg><span class="label">TikTok @kurichi.jp</span>
-      </a>
-      <a href="https://www.instagram.com/kurichi.jp" target="_blank" rel="noopener">
-        <svg><use href="#i-instagram"/></svg><span class="label">Instagram @kurichi.jp</span>
-      </a>
-      <a href="https://www.instagram.com/harichi_kurichiland/" target="_blank" rel="noopener">
-        <svg><use href="#i-instagram"/></svg><span class="label">Instagram @harichi_kurichiland</span>
-      </a>
-      <a href="https://www.youtube.com/@vswcreamcheese" target="_blank" rel="noopener">
-        <svg><use href="#i-youtube"/></svg><span class="label">YouTube</span>
-      </a>
-      <a href="#meta" class="ico-3d">
-        <svg><use href="#i-3d"/></svg><span class="label">3D / Metaverse</span>
-      </a>
-      <a href="https://vswferdinand.base.shop/" target="_blank" rel="noopener">
-        <svg><use href="#i-sandbox"/></svg><span class="label">ONLINE SHOP</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- COMPANY INFO -->
-<section id="company" style="background:#fff;padding:80px 0">
-  <div class="container">
-    <div class="section-head reveal" style="justify-content:center;text-align:center">
-      <div>
-        <div class="eyebrow">COMPANY</div>
-        <h2 class="section-title" style="text-align:center">会社情報</h2>
-      </div>
-    </div>
-    <div class="reveal" style="max-width:520px;margin:0 auto;background:var(--cream);border-radius:18px;padding:32px 28px;border:1px solid var(--line)">
-      <h3 style="margin:0 0 18px;font-family:'Playfair Display','Noto Sans JP',serif;font-size:24px">Vsw株式会社</h3>
-      <dl style="margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 20px;font-size:15px">
-        <dt style="color:#8a7a6e;font-weight:700">郵便番号</dt>
-        <dd style="margin:0">〒563-0023</dd>
-        <dt style="color:#8a7a6e;font-weight:700">所在地</dt>
-        <dd style="margin:0">大阪府池田市井口堂１丁目１２−２</dd>
-        <dt style="color:#8a7a6e;font-weight:700">TEL</dt>
-        <dd style="margin:0"><a href="tel:0727375444" style="color:var(--tomato);font-weight:700">072-737-5444</a> <small style="color:#8a7a6e">(8-19時)</small></dd>
-      </dl>
-      <p style="text-align:center;margin:24px 0 0">
-        <a href="about.html" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;background:var(--tomato);color:#fff;border-radius:999px;font-weight:700;text-decoration:none;font-size:14px">詳しい会社概要を見る →</a>
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="container">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <div class="brand" style="color:#fff">
-          <span class="brand-mark"></span>
-          <span>VSW / #クリチ</span>
-        </div>
-        <p>ひと口で、世界が色づく。<br>Vsw株式会社 - 大阪府池田市（本社） / 横浜（事務所のみ・販売なし）<br>NY発・大阪生まれのクリームチーズバーガー</p>
-        <div class="foot-social">
-          <a href="https://www.tiktok.com/@kurichi.jp" target="_blank" rel="noopener" aria-label="TikTok kurichi.jp"><svg><use href="#i-tiktok"/></svg></a>
-          <a href="https://www.instagram.com/kurichi.jp" target="_blank" rel="noopener" aria-label="Instagram kurichi.jp"><svg><use href="#i-instagram"/></svg></a>
-          <a href="https://www.instagram.com/harichi_kurichiland/" target="_blank" rel="noopener" aria-label="Instagram harichi_kurichiland"><svg><use href="#i-instagram"/></svg></a>
-          <a href="https://www.youtube.com/@vswcreamcheese" target="_blank" rel="noopener" aria-label="YouTube"><svg><use href="#i-youtube"/></svg></a>
-          <a href="https://vswferdinand.base.shop/" target="_blank" rel="noopener" aria-label="Online Shop"><svg><use href="#i-sandbox"/></svg></a>
-        </div>
-      </div>
-      <div>
-        <h4>EXPLORE</h4>
-        <a href="#products">Products</a>
-        <a href="how-to-eat.html">美味しい食べ方</a>
-        <a href="#story">Story</a>
-        <a href="kurichiland.html">3D World</a>
-        <a href="#news">News</a>
-        <a href="about.html">会社概要</a>
-        <a href="ai-migiude/">AI右腕サービス</a>
-      </div>
-      <div>
-        <h4>LOCATIONS</h4>
-        <a href="#shop">Osaka HQ</a>
-        <a href="#shop">Tokyo Studio</a>
-        <a href="#shop">Vending Partners</a>
-        <a href="#shop">Events</a>
-      </div>
-      <div>
-        <h4>CONTACT</h4>
-        <a href="https://vswferdinand.base.shop/" target="_blank" rel="noopener">Online Shop</a>
-        <a href="#contact">Newsletter</a>
-        <a href="press/index.html">プレスリリース</a>
-        <a href="blog/index.html">ブログ</a>
-        <a href="#">法人・OEM</a>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <span>© 2026 Vsw Inc. / #KURICHI. All rights reserved.</span>
-      <span>Privacy — Terms — Cookies — <a href="admin.html" style="color:inherit;opacity:.7;text-decoration:none">管理者</a></span>
-    </div>
-  </div>
-</footer>
-
-
-<!-- Product Detail Modals -->
-<div class="p-modal" id="modal-ny-lemon" hidden>
-  <div class="p-modal-bg"></div>
-  <div class="p-modal-body">
-    <button class="p-modal-close" aria-label="close">×</button>
-    <header class="p-modal-header">
-      <h3>NY#クリチ</h3>
-      <p class="sub">（プラリネ絡むビターなレモン）</p>
-    </header>
-    <div class="p-modal-grid">
-      <div class="p-vis p-vis-lemon">
-        <img src="assets/modal/ny-lemon.png" alt="NY#クリチ" style="width:100%;height:100%;object-fit:contain;object-position:center;border-radius:14px;display:block">
-      </div>
-      <div class="p-detail">
-        <div class="p-block">
-          <h4>バンズ</h4>
-          <ul><li>黒×白ストライプ</li><li>竹炭バンズ（黒）</li><li>白いライン（小麦粉生地）</li></ul>
-        </div>
-        <div class="p-block">
-          <h4>フィリング</h4>
-          <ul><li>アーモンドとクルミのプラリネ</li><li>レモンピール入りクリームチーズ</li></ul>
-        </div>
-        <p class="p-note">※プラリネ＝ナッツとキャラメルをペースト状にしたもの。香ばしさ・食感・コクを加える #クリチ の重要要素。</p>
-      </div>
-    </div>
-    <div class="p-taste">
-      <h4>味の特徴</h4>
-      <p>ビターなレモンの香り<br>ナッツの香ばしさとコク<br>甘さ控えめで大人向け</p>
-    </div>
-    <div class="p-allergy">
-      <strong>【アレルギー表示】</strong> 小麦, 卵, 乳成分, クルミ
-      <small>くるみ、ピーナッツ、アーモンド、そば、ゴマ、オレンジ、キウイ、もも、大豆、豚肉、牛肉、鶏肉、さば、ゼラチン、カシューナッツを使用した設備で製造</small>
-    </div>
-  </div>
-</div>
-
-<div class="p-modal" id="modal-ny-orange" hidden>
-  <div class="p-modal-bg"></div>
-  <div class="p-modal-body">
-    <button class="p-modal-close" aria-label="close">×</button>
-    <header class="p-modal-header">
-      <h3>赤レンガ#クリチ</h3>
-      <p class="sub">（祝祭のオレンジプラリネ）</p>
-    </header>
-    <div class="p-modal-grid">
-      <div class="p-vis p-vis-orange">
-        <img src="assets/modal/ny-orange.png" alt="赤レンガ#クリチ" style="width:100%;height:100%;object-fit:contain;object-position:center;border-radius:14px;display:block">
-      </div>
-      <div class="p-detail">
-        <div class="p-block">
-          <h4>バンズ</h4>
-          <ul><li>赤×黒ストライプ</li><li>ビーツのバンズ（赤）</li><li>黒ライン（竹炭入り生地）</li></ul>
-        </div>
-        <div class="p-block">
-          <h4>フィリング</h4>
-          <ul><li>アーモンドとクルミのプラリネ</li><li>オレンジピール入りクリームチーズ</li></ul>
-        </div>
-        <p class="p-note">※プラリネ＝ナッツとキャラメルをペースト状にしたもの。香ばしさ・食感・コクを加える #クリチ の重要要素。</p>
-      </div>
-    </div>
-    <div class="p-taste">
-      <h4>味の特徴</h4>
-      <p>柑橘の明るい酸味<br>ナッツのコクとのコントラスト<br>見た目と味のインパクト重視</p>
-    </div>
-    <div class="p-allergy">
-      <strong>【アレルギー表示】</strong> 小麦, 卵, 乳成分, クルミ
-      <small>くるみ、ピーナッツ、アーモンド、そば、ゴマ、オレンジ、キウイ、もも、大豆、豚肉、牛肉、鶏肉、さば、ゼラチン、カシューナッツを使用した設備で製造</small>
-    </div>
-  </div>
-</div>
-
-<div class="p-modal" id="modal-soichi-tea" hidden>
-  <div class="p-modal-bg"></div>
-  <div class="p-modal-body">
-    <button class="p-modal-close" aria-label="close">×</button>
-    <header class="p-modal-header">
-      <h3>米粉#ソイチ</h3>
-      <p class="sub">（紅茶香る大粒いちご）</p>
-    </header>
-    <div class="p-modal-grid">
-      <div class="p-vis p-vis-soichi">
-        <img src="assets/modal/soichi-tea.png" alt="米粉#ソイチ" style="width:100%;height:100%;object-fit:contain;object-position:center;border-radius:14px;display:block">
-      </div>
-      <div class="p-detail">
-        <div class="p-block">
-          <h4>バンズ</h4>
-          <ul><li>紅茶風味の米粉バンズ（アールグレイ茶葉入り）</li></ul>
-        </div>
-        <div class="p-block">
-          <h4>フィリング</h4>
-          <ul><li>豆乳ベースのクリームチーズ（ソイチ）</li><li>苺ピューレ、大粒いちご</li></ul>
-        </div>
-        <p class="p-note">※ソイチ＝クリームチーズ×豆乳クリームをベースにした新シリーズ。軽さ・植物性・次世代スイーツ枠。</p>
-      </div>
-    </div>
-    <div class="p-taste">
-      <h4>味の特徴</h4>
-      <p>小麦不使用<br>乳製品控えめ<br>やさしい甘さ・軽い口当たり</p>
-    </div>
-    <div class="p-allergy">
-      <strong>【アレルギー表示】</strong> 乳, 卵
-      <small>くるみ、ピーナッツ、アーモンド、そば、ゴマ、オレンジ、キウイ、もも、大豆、豚肉、牛肉、鶏肉、さば、ゼラチン、カシューナッツを使用した設備で製造</small>
-    </div>
-  </div>
-</div>
-
-<!-- Contact Modal -->
-<div class="c-modal" id="contactModal" hidden aria-modal="true" role="dialog" aria-label="お問い合わせ">
-  <div class="c-modal-bg" id="contactModalBg"></div>
-  <div class="c-modal-body">
-    <button class="c-modal-close" id="contactModalClose" aria-label="閉じる">×</button>
-    <div class="c-modal-head">
-      <div class="eyebrow" style="color:var(--tomato)">CONTACT</div>
-      <h3>お問い合わせ</h3>
-      <p class="c-modal-sub">出店・コラボ・取材・仕入れなど、下記フォームよりご連絡ください。</p>
-    </div>
-    <form class="c-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
-      <input type="hidden" name="access_key" value="e0966916-21fc-4283-bafc-bb85c4255d8f">
-      <input type="hidden" name="subject" value="【VSWサイト】お問い合わせ">
-      <input type="hidden" name="from_name" value="VSW #クリチ サイト">
-      <!-- スパム対策ハニーポット -->
-      <input type="checkbox" name="botcheck" style="display:none">
-      <div class="c-field">
-        <label for="cf-name">お名前 <span>*</span></label>
-        <input type="text" id="cf-name" name="name" placeholder="山田 太郎" required>
-      </div>
-      <div class="c-field">
-        <label for="cf-email">メールアドレス <span>*</span></label>
-        <input type="email" id="cf-email" name="email" placeholder="your@email.com" required>
-      </div>
-      <div class="c-field">
-        <label for="cf-inquiry">お問い合わせ種別</label>
-        <input type="text" id="cf-inquiry" name="inquiry" placeholder="出店のご相談・コラボ・取材など">
-      </div>
-      <div class="c-field">
-        <label for="cf-body">お問い合わせ内容 <span>*</span></label>
-        <textarea id="cf-body" name="message" rows="5" placeholder="お気軽にご記入ください。" required></textarea>
-      </div>
-      <button type="submit" class="c-submit" id="contactSubmitBtn">送信する →</button>
-    </form>
-    <div class="c-success" id="contactSuccess" hidden>
-      <p>✅ 送信しました！<br>2〜3営業日以内にご返信いたします。</p>
-    </div>
-    <p class="c-modal-email">または直接メールで：<a href="mailto:info@vsw.co.jp">info@vsw.co.jp</a></p>
-  </div>
-</div>
-
-<!-- Fixed LINE友だち追加 -->
-<a href="https://page.line.me/552gvrkj?openQrModal=true" target="_blank" rel="noopener" class="line-fab" aria-label="AIクリチちゃん LINE友だち追加">
-  <svg class="line-fab-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-line"/></svg>
-  <span class="line-fab-label">AIクリチちゃん</span>
-</a>
-<style>
-.line-fab{position:fixed;right:16px;bottom:16px;z-index:9000;display:inline-flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;background:#06C755;color:#fff;border-radius:999px;font-family:'Noto Sans JP',sans-serif;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 6px 20px rgba(6,199,85,.4);transition:transform .2s ease,box-shadow .2s ease;animation:line-fab-in .5s ease both}
-.line-fab:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(6,199,85,.5)}
-.line-fab-icon{width:24px;height:24px;flex:0 0 auto}
-.line-fab-label{white-space:nowrap;line-height:1}
-@keyframes line-fab-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@media (max-width:480px){.line-fab{right:12px;bottom:12px;padding:9px 14px 9px 11px;font-size:13px}.line-fab-icon{width:22px;height:22px}}
-</style>
-<script src="script.js?v=20260425b"></script>
+    <small>販売フレーバー・在庫状況はオンラインショップでご確認ください。</small>
+  </footer>
 </body>
 </html>
