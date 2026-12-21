@@ -101,6 +101,34 @@
   .dl-alt a{flex:1;text-align:center;border:1.4px solid rgba(26,22,19,.18);color:#5a4d45;padding:6px 8px;border-radius:8px;font-size:11.5px;font-weight:700;text-decoration:none;transition:.15s}
   .dl-alt a:hover{border-color:var(--tomato);color:var(--tomato)}
 
+  /* うめきたの印刷物は用紙全体を表示。両面カタログは表裏を並べる。 */
+  #umekita{padding:0}
+  #umekita .dl-grid{grid-template-columns:repeat(4,minmax(0,1fr));scroll-margin-top:145px}
+  #umekita .dl-thumb{aspect-ratio:210/297;background:#fff}
+  #umekita .dl-thumb .badge{display:none}
+  #umekita .dl-card-t{min-height:0;word-break:keep-all;overflow-wrap:anywhere}
+  #umekita .dl-meta{color:#75665c}
+  #umekita-woopee .dl-card:first-child{grid-column:span 2}
+  #umekita #umekita-woopee .dl-card:first-child .dl-thumb{aspect-ratio:1.45}
+  .dl-cat-desc a{color:var(--tomato);text-decoration:underline;text-underline-offset:3px}
+  @media (min-width:1000px){
+    #umekita #umekita-popover{grid-template-columns:repeat(5,minmax(0,1fr))}
+  }
+  @media (max-width:820px){
+    #umekita .dl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:640px){
+    #umekita .dl-cat-head{gap:7px;align-items:center}
+    #umekita .dl-cat-head h2{font-size:clamp(16px,4.6vw,22px);line-height:1.4;word-break:keep-all}
+    #umekita .dl-cat-head .ico{font-size:22px}
+    #umekita .dl-cat-head .cnt{padding:4px 9px}
+  }
+  @media (max-width:380px){
+    #umekita .dl-card-body{padding:11px 8px}
+    #umekita .dl-card-t{font-size:12px}
+    #umekita .dl-btn{font-size:12px;padding-inline:4px;gap:4px}
+  }
+
   .dl-foot-note{max-width:900px;margin:10px auto 0;text-align:center;color:#7a6d63;font-size:12.5px;line-height:1.8}
 
   @media (max-width:640px){
@@ -218,7 +246,44 @@ function normVideo(u){
   return u;
 }
 
+function umekitaPop(slug, title, size) {
+  return {
+    t:title, thumb:"umekita-"+slug+".jpg", kind:"pdf", type:"PDF", size,
+    file:"KURICHI_POP/umekita-2026/"+slug+".pdf", dl:"うめきた_"+title+"_A4.pdf"
+  };
+}
+
 const CATS = [
+  {
+    id:"umekita", icon:"🥐", title:"うめきた 店頭POP・カタログ",
+    desc:"「パンのフェス2026 in うめきた公園」の販促素材です。店頭POPはA4縦、ウーピーの商品カタログはB5両面で印刷できます。すべて価格表記なしです。",
+    sections:[
+      { head:"プリチ・CLASSIC #クリチ", items:[
+        umekitaPop("purichi", "#プリチ クラシックブリュレ", "1.9MB"),
+        umekitaPop("classic-six", "CLASSIC #クリチ 6種一覧", "1.4MB"),
+        umekitaPop("rum-raisin", "ラムレーズン", "1.8MB"),
+        umekitaPop("marron", "マロン", "1.8MB"),
+        umekitaPop("matcha", "抹茶あんこ", "1.9MB"),
+        umekitaPop("strawberry", "いちご", "1.8MB"),
+        umekitaPop("chocolate", "チョコ", "1.9MB"),
+        umekitaPop("vanilla-maple", "バニラメープル", "1.9MB"),
+      ]},
+      { id:"umekita-popover", head:"ブルックリン ポップオーバー", items:[
+        umekitaPop("brooklyn-berry", "ブルックリン（ベリーとチョコ）", "1.6MB"),
+        umekitaPop("brooklyn-bag", "ブルックリン（袋入り）", "1.7MB"),
+        umekitaPop("brooklyn-hand", "ブルックリン（手持ち）", "1.6MB"),
+        umekitaPop("brooklyn-sage", "ブルックリン（セージ）", "1.9MB"),
+        umekitaPop("brooklyn-sky", "ブルックリン（青空）", "1.8MB"),
+      ]},
+      { id:"umekita-woopee", head:"ウーピー#クリチ", items:[
+        { t:"ウーピー商品カタログ（B5両面）", thumb:"umekita-woopee-catalog.jpg",
+          kind:"pdf", type:"PDF", size:"4.4MB", file:"KURICHI_POP/umekita-2026/woopee-catalog.pdf",
+          dl:"ウーピークリチ_商品カタログ_B5両面.pdf" },
+        umekitaPop("woopee-gift", "クリスマスギフトセット", "2.9MB"),
+        umekitaPop("woopee-guide", "ウーピーの食べ方", "1.0MB"),
+      ]},
+    ]
+  },
   {
     id:"kurichi", icon:"🍔", title:"新商品 #クリチ 販促キット",
     desc:"NY発・定番#クリチの店頭POP、商品写真、説明資料、パンのフェス2026関連素材。",
@@ -310,7 +375,7 @@ const CATS = [
   },
   {
     id:"whoopie", icon:"🍨", title:"ウーピー#クリチ 販促キット",
-    desc:"特製クッキーで#クリチをサンドした、アイス感覚の新商品。メインビジュアル・断面・パッケージ・ギャラリー写真をご用意しています。",
+    desc:'特製クッキーで#クリチをサンドした、アイス感覚の新商品。メインビジュアル・断面・パッケージ・ギャラリー写真をご用意しています。<a href="#umekita-woopee">商品カタログと店頭POPを見る</a>',
     blogLink:{url:"blog/whoopie-kurichi.html", label:"ウーピー#クリチ 紹介ブログ記事", sub:"商品ストーリー・4フレーバーを記事で詳しく"},
     sections:[
       { head:"商品写真（メイン）", items:[
@@ -505,7 +570,7 @@ function render(){
       const extNote = sec.extBulk ? `<div class="dl-bulk-note">※ Googleドライブのフォルダが開きます。Driveの「すべてダウンロード」で全動画をまとめて保存できます。</div>` : "";
       return `<div class="dl-sub-head">${sec.head}${bulkBtn}</div>
        ${sec.blogLink ? blogBanner(sec.blogLink) : ""}
-       <div class="dl-grid">${sec.items.map(card).join("")}</div>${vnote}${extNote}`;
+       <div class="dl-grid"${sec.id ? ` id="${sec.id}"` : ""}>${sec.items.map(card).join("")}</div>${vnote}${extNote}`;
     }).join("");
     return `<section class="dl-cat" id="${c.id}">
       <div class="dl-cat-head"><span class="ico">${c.icon}</span><h2>${c.title}</h2><span class="cnt">全 ${total} 点</span></div>
