@@ -1,0 +1,158 @@
+:root {
+  --ink:#421d13; --red:#dc2834; --cream:#fff9ee;
+  --font:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;
+  color:var(--ink); background:var(--cream); font:700 16px/1.55 var(--font);
+  -webkit-text-size-adjust:100%;
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure {margin:0}
+a,button {color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent}
+button {font:inherit; border:0; background:none; padding:0; cursor:pointer}
+:focus-visible {outline:3px solid #1974b4; outline-offset:4px}
+img {display:block; width:100%; height:auto}
+svg {width:1.25em; height:1.25em; flex:none; fill:none; stroke:currentColor; stroke-linejoin:round; stroke-linecap:round; stroke-width:2.25}
+.defs {position:absolute; width:0; height:0}
+.wrap {width:min(91%,1120px); margin-inline:auto}
+.bar,.brand,nav,nav a,footer a,.tools,h2,.modes,.modes button,.controls,.copy {display:flex; align-items:center}
+.bar,.tools,.controls {justify-content:space-between}
+.bar {min-height:76px}
+.brand {gap:14px; font-size:22px; font-weight:900; letter-spacing:.03em}
+.brand img {width:31px}
+.brand b {border-left:1px solid #dfcdb8; padding-left:14px; -webkit-text-stroke:.8px}
+nav {gap:clamp(20px,3vw,45px); font-size:14px}
+nav a,footer a {gap:8px}
+.back {border:1.6px solid; padding:8px 17px; border-radius:40px; font-size:13px}
+.back svg {transform:rotate(-45deg)}
+.cover {position:relative; isolation:isolate; overflow:hidden; background:#ffdc69}
+.cover::before {content:""; position:absolute; z-index:-1; inset:0; background:repeating-conic-gradient(from -7.5deg at 50% 85%,#ffec9b99 0 15deg,transparent 15deg 30deg);mask-image:linear-gradient(#0009,#0004)}
+.cover::after {content:""; display:block; height:20px; background:repeating-conic-gradient(var(--red) 0 25%,#fff4d8 0 50%) center/20px 20px}
+.cover-in {position:relative; width:min(96%,1190px); margin:auto; display:grid; grid-template-columns:26% 48% 26%; height:clamp(255px,26vw,326px); align-items:center}
+h1 {grid-area:1/2; transform:translateY(-4%)}
+figure {position:relative; margin-bottom:34px; width:100%}
+figure:first-of-type {grid-area:1/1; transform:rotate(-5deg)}
+figure:last-of-type {grid-area:1/3; transform:rotate(4deg)}
+figure img {max-height:clamp(215px,22.5vw,285px); object-fit:contain; filter:drop-shadow(1px 6px 0 #ba6b2738)}
+figcaption {position:absolute; bottom:-2%; left:50%; transform:translate(-50%,32%); white-space:nowrap; font-size:clamp(13px,1.25vw,17px); background:var(--ink); color:white; line-height:1; padding:.56em 1.15em; border-radius:60px; letter-spacing:.06em}
+.sparkles {position:absolute; inset:0; pointer-events:none}
+.sparkles svg {position:absolute; width:3%; height:auto; aspect-ratio:5/6; color:#fffef2}
+.sparkles svg:nth-child(1){left:1%;top:60%;width:2%}
+.sparkles svg:nth-child(2){left:22%;top:11%}
+.sparkles svg:nth-child(3){left:27%;top:72%;color:var(--red);width:1.55%}
+.sparkles svg:nth-child(4){right:25%;top:15%;width:1.55%;color:var(--red)}
+.sparkles svg:nth-child(5){right:27%;top:70%}
+.sparkles svg:nth-child(6){left:6%;top:14%;width:1.3%;color:var(--red)}
+section {padding:42px 0 62px}
+.tools {gap:18px; margin-bottom:24px}
+h2 {font-size:clamp(23px,2.1vw,31px); font-weight:900; letter-spacing:.02em; gap:12px; -webkit-text-stroke:.025em}
+.tiles {width:.36em; height:.36em; border-radius:23%; color:var(--red); background:currentColor; box-shadow:.45em 0,0 .45em,.45em .45em; margin:0 .45em .45em 0}
+.modes {gap:7px}
+.modes button {border-radius:44px; background:white; border:1.6px solid #d9c5ad; min-height:46px; padding:5px 19px; gap:8px; justify-content:center; font-size:14px; transition:background .15s, border-color .15s}
+.modes button[aria-pressed=true] {color:white; background:var(--red); border-color:var(--red)}
+.modes button[aria-pressed=true]::before {content:""; width:11px; height:6px; border:solid; border-width:0 0 2.5px 2.5px; transform:translateY(-2px) rotate(-45deg)}
+.modes button:not(:first-child)::before {display:none}
+.face {position:relative; overflow:hidden; border-radius:50%; width:28px; height:30px}
+.face img {width:148%; max-width:none; position:absolute; left:-24%; top:-9%}
+.modes button:last-child img {width:160%;left:-30%;top:-6%}
+.grid,.labels {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px}
+.card {position:relative; background:white; border:2px solid #ebdbc7; border-radius:24px; box-shadow:0 4px 0 #eddfcb; padding:24px 10px 18px; transition:transform .18s, border-color .18s, box-shadow .18s}
+.art {display:flex; align-items:center; justify-content:center; min-width:0; height:clamp(140px,15vw,193px)}
+.art img {max-width:51%; height:100%; object-fit:contain}
+.art img+img {margin-left:-2%}
+.harichi {transform:translateY(3%)}
+[data-view=harichi] .kurichi,[data-view=kurichi] .harichi {display:none}
+[data-view=kurichi] .kurichi {margin-left:0}
+[data-view=harichi] .harichi,[data-view=kurichi] .kurichi {max-width:90%;transform:none}
+.number {position:absolute; left:18px; top:14px; color:var(--red); font:900 italic 18px/1.2 'Arial Black',sans-serif;letter-spacing:.02em}
+.zoom {position:absolute; top:14px; right:16px; color:#987a69}
+.caption {display:block; font-size:17px; letter-spacing:.035em; font-weight:800; margin-top:10px}
+#seals {background:#ffefcf}
+h2 svg {color:var(--red);width:1em;height:1em}
+.labels {grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:25px}
+.labels .art {height:clamp(156px,14vw,190px)}
+.labels img {max-width:83%}
+.labels .card {padding-top:38px}
+footer .bar {height:105px; font-size:13px}
+footer a svg {transform:rotate(-90deg)}
+small {font:600 13px/1.4 Arial,sans-serif}
+html:has(dialog[open]) {overflow:hidden}
+dialog {width:min(92%,740px); max-width:none; max-height:94dvh; border:none; padding:0; border-radius:26px; color:var(--ink); background:white; overscroll-behavior:contain}
+dialog::backdrop {background:#27140ec7}
+.viewer {position:relative;text-align:center; padding:36px 5% 22px}
+.round {display:grid; place-items:center; background:var(--cream); border:1px solid #eadac7; border-radius:50%; width:46px; height:46px}
+[data-close] {position:absolute; right:14px; top:14px;z-index:1}
+[data-prev] svg {transform:rotate(180deg)}
+.stage {touch-action:pan-y pinch-zoom}
+.stage .art {width:100%;height:min(49dvh,440px,62vw);margin:10px auto 22px}
+.stage .art img:only-child {max-width:92%}
+.controls {border-top:2px dotted #ebdbc7; padding-top:18px}
+.counter {font:900 14px/1.3 Arial,sans-serif; color:var(--red);letter-spacing:.1em}
+h3 {font-size:clamp(16px,3.8vw,23px);margin-top:4px}
+.copy {margin:12px auto 0; min-height:36px; padding:5px 13px; font-size:13px; gap:8px}
+@media(hover:hover){
+  nav a:hover,footer a:hover,.copy:hover {color:var(--red)}
+  .round:hover,.modes button:hover {border-color:var(--red)}
+  .card:hover {transform:translateY(-4px); border-color:#eb7360; box-shadow:0 6px 0 #ffd5be}
+  .card:hover .zoom {color:var(--red)}
+}
+@media(max-width:880px){
+  .grid,.labels {gap:16px}
+  .wrap {width:93%}
+  .modes button {font-size:13px; padding:5px 12px; gap:5px}
+  .caption {font-size:14px}
+  .card {padding:28px 6px 15px}
+  .number {left:14px;top:11px; font-size:16px}
+  .zoom {right:13px;top:11px; width:17px; height:17px}
+  .labels .art {height:135px}
+}
+@media(max-width:710px){
+  .bar {min-height:62px}
+  .brand {gap:8px; font-size:18px}
+  .brand img {width:24px}
+  .brand b {padding-left:8px}
+  nav {gap:18px; font-size:13px}
+  .back {padding:0; border:none; gap:2px}
+  .cover-in {width:100%; height:clamp(270px,65vw,360px); display:flex; justify-content:center; align-items:start}
+  h1 {width:clamp(236px,61vw,348px); margin-top:12px; transform:none}
+  figure {position:absolute; width:clamp(150px,35vw,201px); bottom:32px; margin:0}
+  figure:first-of-type {right:50.5%}
+  figure:last-of-type {left:50.5%}
+  figcaption {font-size:12px;bottom:-6%}
+  .sparkles svg:nth-child(1) {left:6%;top:58%;width:6%}
+  .sparkles svg:nth-child(2) {left:10%;top:18%;width:4.5%}
+  .sparkles svg:nth-child(3) {left:48%;top:65%;width:3.5%}
+  .sparkles svg:nth-child(4) {right:8%;top:47%;width:3%}
+  .sparkles svg:nth-child(5) {right:10%;top:18%;width:5%}
+  .sparkles svg:nth-child(6) {left:5%;top:32%;width:2.7%}
+  .cover::after {height:14px;background-size:14px 14px}
+  section {padding:27px 0 40px}
+  .tools {align-items:start; flex-direction:column; gap:14px; margin-bottom:16px}
+  h2 {font-size:21px;gap:9px}
+  .modes {width:100%;gap:5px}
+  .modes button {font-size:clamp(11px,3vw,14px); padding:5px 4px; flex:1 0 auto; min-height:44px; gap:4px}
+  .face {width:23px;height:25px}
+  .grid,.labels {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+  .card {border-radius:17px; border-width:1.5px; padding:28px 3px 12px;box-shadow:0 3px 0 #eddfcb}
+  .art {height:29vw;max-height:164px}
+  .art img {max-width:53%}
+  .art img+img {margin-left:-6%}
+  [data-view=kurichi] .kurichi {margin-left:0}
+  .caption {font-size:clamp(11px,3vw,15px); letter-spacing:0; margin-top:6px}
+  .number {top:9px;left:12px; font-size:14px}
+  .zoom {top:9px;right:10px;width:16px;height:16px}
+  .labels {margin-top:15px}
+  .labels .card {padding-top:28px}
+  .labels .art {height:30vw}
+  footer .bar {height:80px; font-size:12px}
+  .viewer {padding-top:48px}
+  .round {height:42px;width:42px}
+  .stage .art {max-height:46dvh}
+  .stage .art img {max-width:52%}
+  .stage .art img:only-child,[data-view=kurichi] .stage .kurichi,[data-view=harichi] .stage .harichi {max-width:94%}
+}
+@media(max-width:520px){
+  nav {gap:14px;font-size:12px}
+  .back {font-size:0;gap:0}
+  .back svg {width:31px;height:31px;padding:6px;border-radius:50%;border:1.5px solid}
+  figure {width:clamp(137px,36vw,186px)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
