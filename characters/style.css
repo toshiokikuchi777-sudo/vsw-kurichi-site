@@ -156,3 +156,13 @@ h3 {font-size:clamp(16px,3.8vw,23px);margin-top:4px}
   figure {width:clamp(137px,36vw,186px)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.clicker-link {
+  display:flex; align-items:center; justify-content:center; gap:clamp(10px,5vw,64px);
+  overflow:hidden; background:#ffdc69; border-radius:22px; margin-bottom:46px;
+  text-align:center; font-size:clamp(16px,4.45vw,34px); font-weight:900;
+}
+.clicker-link img {width:clamp(40px,12vw,94px); margin-top:clamp(-88px,-11vw,-38px); transform:rotate(-9deg)}
+.clicker-link img:last-child {transform:rotate(9deg)}
+.clicker-link small {display:flex; align-items:center; gap:5px; justify-content:center; font-size:.58em; margin-top:.4em}
+.clicker-link:hover {color:#b61828}

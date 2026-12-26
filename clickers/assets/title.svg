@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 812 137" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="type">
+      <path transform="rotate(-7 62 65)" d="M52 32Q49 48 30 61M51 42H92Q83 84 42 97"/>
+      <path transform="rotate(1 145 62)" d="M128 33V65M177 29V55Q177 81 147 93"/>
+      <path transform="rotate(-6 234 63)" d="M206 56L209 66M228 51L230 61M256 54Q251 87 222 94"/>
+      <path transform="rotate(2 316 58)" d="M285 42H345L339 81Q338 88 327 86M314 25Q311 64 284 87"/>
+      <path transform="rotate(-4 402 56)" d="M375 56H429"/>
+      <path d="M475 27L492 33M465 50L482 56M470 88Q508 81 525 45"/>
+      <path transform="rotate(3 585 59)" d="M560 31V62M607 28V54Q607 80 578 91"/>
+      <path transform="rotate(5 668 63)" d="M640 62H693"/>
+      <path transform="rotate(6 751 64)" d="M725 46H763Q754 79 719 94M751 73L776 96M762 20L764 22M784 20L786 22"/>
+    </g>
+  </defs>
+  <use xlink:href="#type" stroke="#502113" stroke-width="38" y="10"/>
+  <use xlink:href="#type" stroke="#502113" stroke-width="38" y="1"/>
+  <use xlink:href="#type" stroke="#fffaf0" stroke-width="32" y="3"/>
+  <use xlink:href="#type" stroke="#e72b39" stroke-width="18" y="3"/>
+</svg>

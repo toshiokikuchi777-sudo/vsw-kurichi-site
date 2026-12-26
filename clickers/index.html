@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>クリッカーシリーズ | #クリチ・Vsw</title>
+  <meta name="description" content="ハリチくん、クリチちゃん、しましまクリチが、ピンクのKURICHIカラビナ付きクリッカーに。全6種類から好きな子を押してみよう。">
+  <meta name="theme-color" content="#fff9ee">
+  <link rel="canonical" href="https://vsw.co.jp/clickers/">
+  <meta property="og:title" content="クリッカーシリーズ | #クリチ">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vsw.co.jp/clickers/">
+  <meta property="og:image" content="https://vsw.co.jp/clickers/assets/share.png">
+  <meta property="og:image:alt" content="ピンクのKURICHIカラビナをつけたハリチくん、クリチちゃんと4つのしましまクリチ">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../new/assets/vsw-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="clickers.js" defer></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="star" viewBox="0 0 40 48"><path fill="currentColor" stroke="none" d="M20 0Q23 21 40 24Q23 27 20 48Q17 27 0 24Q17 21 20 0"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></symbol>
+  </svg>
+  <header id="top">
+    <div class="wrap bar">
+      <a class="brand" href="../" aria-label="#クリチ 公式サイト"><img width="32" height="48" src="../new/assets/vsw-logo.svg" alt="Vsw"><b>#クリチ</b></a>
+      <nav aria-label="メインメニュー">
+        <a href="#lineup">ラインナップ</a><a href="../characters/">キャラクター図鑑</a>
+        <a href="../" class="back">公式サイトへ<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="cover" aria-label="クリッカーを押してみよう">
+      <div class="stage">
+        <div class="sparkles" aria-hidden="true">
+          <svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg>
+          <svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg>
+        </div>
+        <p class="mark" lang="en">KURICHI</p>
+        <h1 id="heading"><img src="assets/title.svg" width="810" height="137" alt="クリッカーシリーズ" fetchpriority="high"></h1>
+        <div class="play" hidden>
+          <p>好きな子を押してみて！</p>
+          <div class="meter">
+            <output aria-label="押した回数"><b>0</b> 回</output>
+            <button type="button" aria-label="回数をリセット" title="回数をリセット" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .9 6"/></svg></button>
+          </div>
+        </div>
+        <div class="toys">
+          <button class="toy" type="button" aria-label="しましまクリチ ラウンド・白黒を押す" disabled>
+            <span class="model">
+              <img width="640" height="1480" src="assets/toy-1-up.webp" alt="" draggable="false">
+              <img width="640" height="1480" src="assets/toy-1-down.webp" alt="" draggable="false">
+            </span>
+            <span class="tag">ラウンド・白</span>
+          </button>
+          <button class="toy" type="button" aria-label="しましまクリチ ラウンド・赤黒を押す" disabled>
+            <span class="model">
+              <img width="640" height="1480" src="assets/toy-2-up.webp" alt="" draggable="false">
+              <img width="640" height="1480" src="assets/toy-2-down.webp" alt="" draggable="false">
+            </span>
+            <span class="tag">ラウンド・赤</span>
+          </button>
+          <button class="toy" type="button" aria-label="ハリチくんを押す" disabled>
+            <span class="model">
+              <img width="640" height="1480" src="assets/toy-5-up.webp" alt="" draggable="false">
+              <img width="640" height="1480" src="assets/toy-5-down.webp" alt="" draggable="false">
+            </span>
+            <span class="tag">ハリチくん</span>
+          </button>
+          <button class="toy" type="button" aria-label="クリチちゃんを押す" disabled>
+            <span class="model">
+              <img width="640" height="1480" src="assets/toy-6-up.webp" alt="" draggable="false">
+              <img width="640" height="1480" src="assets/toy-6-down.webp" alt="" draggable="false">
+            </span>
+            <span class="tag">クリチちゃん</span>
+          </button>
+          <button class="toy" type="button" aria-label="しましまクリチ ステップ・白黒を押す" disabled>
+            <span class="model">
+              <img width="640" height="1480" src="assets/toy-3-up.webp" alt="" draggable="false">
+              <img width="640" height="1480" src="assets/toy-3-down.webp" alt="" draggable="false">
+            </span>
+            <span class="tag">ステップ・白</span>
+          </button>
+          <button class="toy" type="button" aria-label="しましまクリチ ステップ・赤黒を押す" disabled>
+            <span class="model">
+              <img width="640" height="1480" src="assets/toy-4-up.webp" alt="" draggable="false">
+              <img width="640" height="1480" src="assets/toy-4-down.webp" alt="" draggable="false">
+            </span>
+            <span class="tag">ステップ・赤</span>
+          </button>
+        </div>
+      </div>
+    </section>
+    <section id="lineup" class="wrap" aria-labelledby="lineup-heading">
+      <h2 id="lineup-heading">ラインナップ</h2>
+      <p class="intro">おそろいの目印は、白い「KURICHI」の文字が入ったピンクのカラビナ。</p>
+      <div class="pairs">
+        <article>
+          <button type="button" class="photo" aria-label="ハリチくんとクリチちゃんを拡大" aria-haspopup="dialog" disabled>
+            <img loading="lazy" src="assets/pair-3.webp" width="1200" height="765" alt="ハリチくんとクリチちゃん">
+            <svg aria-hidden="true"><use href="#zoom"/></svg>
+          </button>
+          <h3>ハリチくんとクリチちゃん</h3>
+          <p>ハリチくんの目印は、赤いしましま帽子。クリチちゃんは三つ編みに赤いリボン、胸にはハート。</p>
+        </article>
+        <article>
+          <button type="button" class="photo" aria-label="しましまクリチ ラウンドを拡大" aria-haspopup="dialog" disabled>
+            <img loading="lazy" src="assets/pair-1.webp" width="1200" height="765" alt="しましまクリチ ラウンド">
+            <svg aria-hidden="true"><use href="#zoom"/></svg>
+          </button>
+          <h3>しましまクリチ ラウンド</h3>
+          <p>ころんと丸いしましま模様に、とろりとかかったキャラメルソース。四角い目とにっこり笑った口がのぞきます。</p>
+        </article>
+        <article>
+          <button type="button" class="photo" aria-label="しましまクリチ ステップを拡大" aria-haspopup="dialog" disabled>
+            <img loading="lazy" src="assets/pair-2.webp" width="1200" height="765" alt="しましまクリチ ステップ">
+            <svg aria-hidden="true"><use href="#zoom"/></svg>
+          </button>
+          <h3>しましまクリチ ステップ</h3>
+          <p>大きなブロックを重ねたような、カクカクのしましまクリチ。ソースの形も、よく見ると階段になっています。</p>
+        </article>
+      </div>
+      <p class="note">画像は開発中のデザインをもとにしたCGです。</p>
+      <a class="guide" href="../characters/">ハリチくんとクリチちゃんの図鑑へ<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../new/assets/vsw-logo.svg" alt="Vsw" width="32" height="48"><b>#クリチ</b></a>
+      <small>© Vsw, Inc.</small>
+      <a href="#top">上に戻る<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </footer>
+  <dialog aria-labelledby="photo-title">
+    <form method="dialog"><button type="submit" aria-label="閉じる" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button></form>
+    <figure id="enlarged"><figcaption id="photo-title"></figcaption></figure>
+  </dialog>
+</body>
+</html>
