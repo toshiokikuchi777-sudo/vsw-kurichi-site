@@ -56,15 +56,15 @@ output {font-size:13px; white-space:nowrap}
 output b {font:bold 24px/1 Arial,sans-serif; font-variant-numeric:tabular-nums; color:var(--red)}
 .meter button {display:grid; place-items:center; border-radius:50%; width:34px; height:34px; background:var(--ink); color:white; font-size:15px}
 .meter button:disabled {opacity:.58}
-.toys {display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:1.2%; margin-top:10px}
+.toys {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:2%; max-width:922px; margin:10px auto 0}
 .toy {position:relative; touch-action:manipulation; user-select:none; -webkit-user-select:none; border-radius:18px}
-.model {display:block; position:relative; margin:auto; max-width:174px; filter:drop-shadow(1px 6px 0 #a163222b); transition:transform .18s}
+.model {display:block; position:relative; margin:auto; max-width:180px; filter:drop-shadow(1px 6px 0 #a163222b); transition:transform .18s}
 .model img {pointer-events:none; -webkit-touch-callout:none}
 .model img+img {position:absolute; inset:0; opacity:0}
 .pressed img:first-child {opacity:0}
 .pressed img+img {opacity:1}
 .tag {background:var(--ink); color:white; display:inline-block; padding:.56em 1em; border-radius:32px; line-height:1.15; font-size:clamp(12px,1.1vw,16px); white-space:nowrap; letter-spacing:.02em}
-.toy:nth-child(even) .tag {background:#c91833}
+.toy:nth-child(n+3) .tag {background:#c91833}
 .pop {
   position:absolute; top:48%; left:50%; transform:translate(-50%,-50%) rotate(-10deg);
   border:2px solid var(--ink); background:white; color:var(--red); border-radius:40px; padding:.26em .62em;
@@ -82,7 +82,7 @@ h2 {font-weight:900; display:flex; justify-content:center; gap:16px; align-items
 h2::before,h2::after {content:""; background:var(--red); width:.17em; height:.64em; border-radius:12px; transform:rotate(-28deg)}
 h2::after {transform:rotate(28deg)}
 .intro {margin:12px auto 30px; text-wrap:balance; font-size:clamp(14px,1.4vw,17px)}
-.pairs {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(18px,2.4vw,32px)}
+.pairs {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(18px,3vw,40px); max-width:940px; margin:auto}
 article {text-align:left}
 .photo {display:block; position:relative; width:100%; border-radius:22px; overflow:hidden; background:#f2e3d4; cursor:zoom-in}
 .photo img {transition:transform .3s}
@@ -124,10 +124,10 @@ html:has(dialog[open]) {overflow:hidden}
   .sparkles svg:nth-child(1),.sparkles svg:nth-child(4) {top:2%}
   .sparkles svg:nth-child(2),.sparkles svg:nth-child(5) {top:2%; width:2.4%}
   .sparkles svg:nth-child(3),.sparkles svg:nth-child(6) {display:none}
-  .toys {grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px 2%}
-  .toy:nth-child(2) {grid-area:2/1}
+  .toys {grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 2%; max-width:345px}
+  .toy:first-child {grid-area:2/1}
   .toy:nth-child(4) {grid-area:2/2}
-  .model {max-width:115px}
+  .model {max-width:clamp(100px,13.4svh,144px)}
   .tag {font-size:clamp(11px,3vw,14px)}
   .play {gap:8px; font-size:14px}
   .meter {height:37px; padding-left:11px}
