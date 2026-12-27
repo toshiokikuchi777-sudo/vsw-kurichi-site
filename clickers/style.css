@@ -88,6 +88,9 @@ article {text-align:left}
 .photo img {transition:transform .3s}
 .photo svg,dialog button {position:absolute; width:38px; height:38px; background:var(--cream); border-radius:50%; padding:9px; bottom:12px; right:12px}
 .photo:disabled svg {display:none}
+.photo.angles {display:flex; align-items:center; gap:9px; width:fit-content; max-width:100%; margin-top:12px; padding-right:12px; background:#f7ead7; border-radius:12px; font-size:clamp(12px,1.18vw,14px)}
+.angles img {width:76px; border-radius:12px}
+.angles svg {position:static; width:20px; height:20px; padding:0; background:none}
 h3 {font-size:clamp(16px,1.46vw,21px); margin:18px 0 7px; -webkit-text-stroke:.02em}
 article p {font-weight:500; font-size:15px; line-height:1.85}
 .note {font-size:13px; color:#775b4e; font-weight:500; margin:24px auto 36px}
