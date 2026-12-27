@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fff9ee">
+  <title>クリチちゃんに聞いてみよう！｜#クリチ 公式AI</title>
+  <meta name="description" content="#クリチの味選びやおいしい食べ方、取扱店について、クリチちゃんAIが公式資料を調べてお答えします。">
+  <link rel="icon" href="../../new/assets/vsw-logo.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+    <symbol id="ext" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+    <symbol id="micIcon" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></symbol>
+    <symbol id="volume" viewBox="0 0 24 24"><path d="m11 5-5 4H3v6h3l5 4zM15 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+    <symbol id="resetIcon" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></symbol>
+    <symbol id="closeIcon" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="star" viewBox="0 0 40 48"><path d="M20 2C18 16 14 21 2 24c12 3 16 8 18 22 2-14 6-19 18-22C26 21 22 16 20 2Z"/></symbol>
+  </svg>
+  <header>
+    <nav aria-label="メイン">
+      <a class="logo" href="https://vsw.co.jp/" aria-label="Vsw #クリチ 公式サイト">
+        <img src="../../new/assets/vsw-logo.svg" width="32" height="48" alt="Vsw">
+        <b>#クリチ</b>
+      </a>
+      <button id="openLibrary" aria-haspopup="dialog"><svg><use href="#book"/></svg>公式資料<span id="count"></span></button>
+      <a class="site" href="https://vsw.co.jp/" target="_blank" rel="noopener">公式サイト<svg><use href="#ext"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <section class="welcome" aria-labelledby="title">
+      <div class="intro">
+        <div class="label" lang="en">KURICHI TALK</div>
+        <h1 id="title">クリチちゃんに<br><em>聞いてみよう<span>！</span></em></h1>
+        <p>味選びも、お店探しも。<br>クリチちゃんAIが公式資料を調べて答えるよ！</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="sun"></div>
+        <svg class="star one"><use href="#star"/></svg><svg class="star two"><use href="#star"/></svg>
+        <svg class="star three"><use href="#star"/></svg>
+        <svg class="rays" viewBox="0 0 64 60"><path d="m10 30 14-24M24 40l31-18M29 51l24 1"/></svg>
+        <img src="../../new/assets/diner-hosts.webp" alt="" fetchpriority="high">
+      </div>
+    </section>
+    <section id="chat" hidden aria-label="会話">
+      <div class="chatTitle"><img src="../../characters/assets/kurichi-01.webp" width="44" height="51" alt="">
+        <h2>クリチちゃんAI</h2>
+        <button id="reset"><svg><use href="#resetIcon"/></svg>最初から</button>
+      </div>
+      <div id="log" role="log" aria-live="polite" aria-label="質問と回答"></div>
+    </section>
+    <section class="ask" aria-label="質問する">
+      <form>
+        <button id="mic" type="button" aria-label="マイクで質問" aria-pressed="false" title="マイクで質問" hidden>
+          <svg><use href="#micIcon"/></svg>
+        </button>
+        <input id="question" aria-label="質問" placeholder="クリチのこと、何でも聞いてね！" maxlength="240" enterkeyhint="send" autocomplete="off" required>
+        <button id="send" type="submit" aria-label="質問を送る"><span>聞いてみる</span><svg><use href="#arrow"/></svg></button>
+      </form>
+      <div class="tools">
+        <span id="mode"></span>
+        <button id="speak" aria-pressed="false"><svg><use href="#volume"/></svg>読み上げ<span class="switch"></span></button>
+      </div>
+      <div id="status" role="status"></div>
+    </section>
+    <section class="choices" aria-labelledby="suggestions">
+      <h2 id="suggestions">こんな質問はどう？</h2>
+      <div class="examples">
+        <button><img src="../../new/assets/original-fuwamochi-strawberry.webp" alt=""><span>甘酸っぱい味の<br>おすすめは？</span><svg><use href="#arrow"/></svg></button>
+        <button><img src="../../new/assets/strawberry.webp" alt=""><span>ウーピーの<br>食べ方は？</span><svg><use href="#arrow"/></svg></button>
+        <button><img src="../../characters/assets/kurichi-02.webp" alt=""><span>大阪のお店は<br>どんなお店？</span><svg><use href="#arrow"/></svg></button>
+        <button><img src="../../characters/assets/kurichi-07.webp" alt=""><span>手土産に<br>ぴったりなのは？</span><svg><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+    <footer>
+      <span id="privacy"></span>AIの回答には誤りが含まれることがあります。<br>アレルギーや保存方法は、お手元の商品表示をご確認ください。
+    </footer>
+    <noscript>質問するにはブラウザのJavaScriptを有効にしてください。</noscript>
+  </main>
+  <dialog aria-labelledby="libraryHeading">
+    <div class="library">
+      <div class="chatTitle">
+        <h2 id="libraryHeading"><svg><use href="#book"/></svg>公式資料</h2>
+        <button id="closeLibrary" aria-label="閉じる"><svg><use href="#closeIcon"/></svg></button>
+      </div>
+      <p>クリチちゃんAIが回答に使う、公式ページの内容をまとめた資料だよ。</p>
+      <input id="filter" type="search" placeholder="商品名やキーワードで検索" aria-label="資料を検索" autofocus>
+      <div id="categories"></div>
+      <div id="total" role="status"></div>
+      <div id="list"></div>
+    </div>
+  </dialog>
+</body>
+</html>
