@@ -1,6 +1,6 @@
 // Public answers and their existing recordings. The text must match the live answer exactly.
 /** @typedef {{title: string, url: string}} Source */
-/** @typedef {{pose: number, answer: string, sources: Source[], audio?: string, ticket?: string}} Reply */
+/** @typedef {{pose: number, answer: string, sources: Source[], audio?: string, ticket?: string, voiceParts?: string[]}} Reply */
 /** @param {string} name @param {number} pose @param {string} answer @param {Source[]} [sources] */
 const recorded = (name, pose, answer, sources = []) => ({
   pose, answer, sources, audio: `/kurichi-ai/audio/${name}.mp3`
@@ -36,6 +36,9 @@ const replies = {
   about: recorded('about', 1, "#クリチは、ニューヨークで出会ったクリームチーズのおいしさをヒントに、大阪・池田で生まれた冷凍スイーツだよ。クリームチーズをバンズで挟んだクリームチーズバーガーから始まって、クッキーで挟んだウーピーなどもあるよ。", [
     { title: "#クリチのブランドストーリー", url: "/original.html#story" },
     { title: "#クリチ メニュー一覧（全30品）", url: "/menu/" }
+  ]),
+  osaka: recorded('osaka', 7, '大阪では、池田のパン屋さん『フェルディナンド』や、箕面の桜井店とおそば屋さんでクリチを扱っているよ。', [
+    { title: '取扱店舗一覧', url: '/original.html#shop' }
   ]),
 }
 
@@ -94,6 +97,7 @@ export function faq(text) {
 
   if (safetyTopic.test(q)) return safety
   if (purchaseDetailTopic.test(q)) return purchaseDetails
+  if (/^大阪(?:府)?(?:の|にある)?(?:取扱)?(?:お?店|店舗)?(?:は|って|の)?(?:どんな|どういう)(?:お?店|店舗|感じ|雰囲気)(?:なの|かな|なんですか|ですか)?$/.test(q)) return replies.osaka
   if (hello.test(q)) return replies.welcome
   if (thanks.test(q)) return replies.thanks
 

@@ -1,5 +1,5 @@
-import { startMic } from './mic.js'
-import { faq, audioFiles, audioFor } from './faq.js?v=offline1'
+import { startMic } from './mic.js?v=talk2'
+import { faq, audioFiles, audioFor } from './faq.js?v=talk2'
 
 const api = 'https://vsw-kurichi-talk.toshio-kikuchi-777.workers.dev/'
 const standalone = document.documentElement.hasAttribute('data-kurichi-offline')
@@ -16,10 +16,10 @@ const muted = icon('M11 5 6 9H3v6h3l5 4zM16 10l5 5m0-5-5 5')
 const sound = icon('M11 5 6 9H3v6h3l5 4zM15 9q3 3 0 6m3-9q6 6 0 12')
 const prompts = ['初めてならどの味がおすすめ？', 'ウーピーの食べ方は？', 'どこで買える？',
   'クリチちゃんの好きな味は何？', 'ウーピーのおすすめは？', 'クリチちゃんってだれ？',
-  'おいしい食べ方は？', 'クリチって何？', 'こんにちは', 'ありがとう']
+  'おいしい食べ方は？', 'クリチって何？', 'こんにちは', 'ありがとう', '大阪のお店はどんなお店？']
 
 ui.innerHTML = `
-  <link rel="stylesheet" href="/kurichi-ai/widget.css?v=offline1">
+  <link rel="stylesheet" href="/kurichi-ai/widget.css?v=talk2">
   <button class="launch" aria-expanded="false" aria-controls="chat" aria-label="クリチちゃんAIと話す">
     <img src="${pose(1)}" alt="" width="122" height="122">
     <span>${icon('M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-8l-6 4v-4a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM7 11h.1M12 11h.1M17 11h.1')}AIと話す</span>
@@ -71,6 +71,7 @@ const onlineNote = info.innerHTML
 let offline = !navigator.onLine || standalone
 let network = new AbortController()
 let capturing = false
+let preparingVoice = false
 let session = crypto.randomUUID()
 let operation = new AbortController()
 /** @type {AudioContext | null} */
@@ -96,7 +97,7 @@ function refresh() {
   handsButton.disabled = offline
   handsButton.hidden = offline
   if (standalone) button('.close').hidden = !navigator.onLine
-  if (offline) info.textContent = '読み上げをオンにすると、質問一覧の10件は声で答えるよ。'
+  if (offline) info.textContent = '読み上げをオンにすると、質問一覧の答えが声で聞けるよ。'
   else info.innerHTML = onlineNote
   button('.send').disabled = active || !input.value.trim()
   for (const choice of suggestion.querySelectorAll('button')) choice.disabled = active
@@ -114,6 +115,7 @@ function finish(text = '') {
   cancelMic?.()
   cancelMic = null
   capturing = false
+  preparingVoice = false
   playback?.stop()
   playback = null
   hands = false
@@ -212,38 +214,61 @@ async function prepareOffline() {
 
 /** @param {ReturnType<typeof faq>} data @param {HTMLElement} row @param {AbortSignal} signal */
 async function speak(data, row, signal) {
-  message('声を準備中…')
-  let audio
   const path = audioFor(data.answer)
-  if (!data.ticket || offline) {
-    if (!path) throw new Error('No matching recording')
-    audio = await localAudio(path, signal)
-  } else {
+  const tickets = data.voiceParts?.length ? data.voiceParts : [data.ticket]
+  if (!context) throw new Error('Audio unavailable')
+  const device = context
+
+  /** @param {number} index */
+  const load = async index => {
+    if (signal.aborted || !readAloud) return
+    // Prefer the matching public MP3 on the device. A missing file can still use its live ticket.
+    if (path && tickets.length === 1) {
+      try {
+        const local = await localAudio(path, signal)
+        return await device.decodeAudioData(local)
+      } catch { /* Cache storage may be unavailable or evicted. */ }
+    }
+    const ticket = tickets[index]
+    if (signal.aborted || !readAloud) return
+    if (!ticket || offline) throw new Error('No matching recording')
+    const bytes = await request('voice', { ticket }, signal)
+    return device.decodeAudioData(bytes)
+  }
+
+  preparingVoice = true
+  message('声を準備中…')
+  let buffer = await load(0)
+  for (let i = 0; buffer && !signal.aborted && readAloud; i++) {
+    if (device.state !== 'running') throw new Error('Audio suspended')
+    const node = device.createBufferSource()
+    node.buffer = buffer
+    node.connect(device.destination)
+    playback = node
+    preparingVoice = false
+    message('お話し中…')
+    row.classList.add('speaking')
     try {
-      audio = await request('voice', { ticket: data.ticket }, signal)
-    } catch (error) {
-      if (signal.aborted || !path) throw error
-      audio = await localAudio(path, signal)
+      const ended = new Promise(resolve => {
+        node.onended = resolve
+        node.start()
+      })
+      // Only request the next part during playback. Stop/close aborts that request.
+      const more = i + 1 < tickets.length
+      const next = more ? load(i + 1).catch(() => null) : null
+      await ended
+      if (!more || signal.aborted || !readAloud) break
+      preparingVoice = true
+      message('声を準備中…')
+      const ready = await next
+      if (!ready) throw new Error('Speech interrupted')
+      buffer = ready
+    } finally {
+      node.disconnect()
+      row.classList.remove('speaking')
+      if (playback === node) playback = null
     }
   }
-  if (signal.aborted || !readAloud) return
-  if (!context) throw new Error('Audio unavailable')
-  const buffer = await context.decodeAudioData(audio)
-  if (signal.aborted || !readAloud) return
-  if (context.state !== 'running') throw new Error('Audio suspended')
-  const node = context.createBufferSource()
-  node.buffer = buffer
-  node.connect(context.destination)
-  playback = node
-  message('お話し中…')
-  row.classList.add('speaking')
-  await new Promise(resolve => {
-    node.onended = resolve
-    node.start()
-  })
-  node.disconnect()
-  row.classList.remove('speaking')
-  if (playback === node) playback = null
 }
 /** @param {string} question */
 async function ask(question) {
@@ -261,7 +286,7 @@ async function ask(question) {
   let data = local
   if (!offline) {
     try {
-      const live = await request('answer', { question }, signal, local.audio ? 6500 : 29000)
+      const live = await request('answer', { question, voiceParts: readAloud }, signal, local.audio ? 6500 : 29000)
       if (live?.answer && Array.isArray(live.sources)) data = live
     } catch { /* The FAQ is already loaded, even if the service has gone away. */ }
   }
@@ -296,6 +321,7 @@ function listen() {
   message('マイクを準備中…')
   cancelMic = startMic({
     audioContext: context ?? undefined,
+    quietSeconds: 0.78,
     onReady: () => message('どうぞ、話しかけてね。'),
     onSpeech: () => message('聞いているよ…'),
     onError: finish,
@@ -381,7 +407,7 @@ handsButton.onclick = () => {
   listen()
 }
 speakButton.onclick = () => {
-  if (readAloud && (playback || hands)) finish()
+  if (readAloud && (playback || hands || preparingVoice)) finish()
   readAloud = !readAloud && unlock()
   refresh()
 }

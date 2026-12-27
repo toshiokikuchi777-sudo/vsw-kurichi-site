@@ -1,7 +1,6 @@
 const outputRate = 16000;
 const noVoiceMs = 15000;
 const maxSpeechMs = 25000;
-const quietSeconds = 1.1;
 const preRollSeconds = 0.25;
 const startLevel = 0.013;
 const keepLevel = 0.009;
@@ -39,9 +38,9 @@ function encodePcm(frames, sampleRate) {
 }
 
 /**
- * @param {{audioContext?: AudioContext, onReady: () => void, onSpeech: () => void, onAudio: (audio: ArrayBuffer) => void, onError: (message: string) => void}} options
+ * @param {{audioContext?: AudioContext, quietSeconds?: number, onReady: () => void, onSpeech: () => void, onAudio: (audio: ArrayBuffer) => void, onError: (message: string) => void}} options
  */
-export function startMic({ audioContext, onReady, onSpeech, onAudio, onError }) {
+export function startMic({ audioContext, quietSeconds = 1.1, onReady, onSpeech, onAudio, onError }) {
   /** @type {AudioContext} */
   let context;
   /** @type {MediaStream} */
