@@ -122,3 +122,17 @@ form button { border-radius: 50%; width: 41px; height: 41px; flex: none }
 :host([compact]) footer { padding-block: 3px 6px }
 :host([compact]) .controls { margin: 0 }
 @media print { :host { display: none } }
+
+/* The guide remains usable even when the site or network is unavailable. */
+:host(:not([offline])) .suggest button:nth-child(n+4),
+:host([offline]) .refs { display: none }
+.mode { font-size: 12px; font-weight: 700; margin: 2px 0 8px; display: flex; align-items: center; gap: 7px }
+.mode::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--yellow); border: 1px solid var(--ink) }
+.controls .choices { background: var(--yellow); border: 1px solid var(--ink); padding-inline: 15px }
+:host([standalone]) { position: relative; right: auto; bottom: auto; --edge: 12px }
+:host([standalone]) .panel {
+  width: min(428px, calc(100vw - 24px)); height: min(690px, calc(var(--available, 100dvh) - 28px));
+  max-height: calc(100dvh - 28px); transform-origin: center;
+}
+:host([standalone]) header .close { border-radius: 20px; width: auto; padding: 0 10px; font-weight: 700; font-size: 12px }
+:host([compact]) .mode { margin-bottom: 2px }

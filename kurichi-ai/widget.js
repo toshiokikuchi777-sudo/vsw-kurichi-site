@@ -1,19 +1,25 @@
 import { startMic } from './mic.js'
+import { faq, audioFiles, audioFor } from './faq.js?v=offline1'
 
 const api = 'https://vsw-kurichi-talk.toshio-kikuchi-777.workers.dev/'
+const standalone = document.documentElement.hasAttribute('data-kurichi-offline')
 const host = document.createElement('kurichi-chat')
 const ui = host.attachShadow({ mode: 'open' })
-const pose = n => '/characters/assets/kurichi-0' + n + '.webp'
+/** @param {number} n */
+const pose = n => '/characters/assets/kurichi-0' + n + '.webp?talk=1'
+/** @param {string} path */
 const icon = path => '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + path + '"/></svg>'
 const arrow = icon('M4 12h16m-7-7 7 7-7 7')
 const mic = icon('M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4M9 22h6')
 const stop = icon('M6 6h12v12H6z')
 const muted = icon('M11 5 6 9H3v6h3l5 4zM16 10l5 5m0-5-5 5')
 const sound = icon('M11 5 6 9H3v6h3l5 4zM15 9q3 3 0 6m3-9q6 6 0 12')
-const prompts = ['初めてならどの味がおすすめ？', 'ウーピーの食べ方は？', 'どこで買える？']
+const prompts = ['初めてならどの味がおすすめ？', 'ウーピーの食べ方は？', 'どこで買える？',
+  'クリチちゃんの好きな味は何？', 'ウーピーのおすすめは？', 'クリチちゃんってだれ？',
+  'おいしい食べ方は？', 'クリチって何？', 'こんにちは', 'ありがとう']
 
 ui.innerHTML = `
-  <link rel="stylesheet" href="/kurichi-ai/widget.css">
+  <link rel="stylesheet" href="/kurichi-ai/widget.css?v=offline1">
   <button class="launch" aria-expanded="false" aria-controls="chat" aria-label="クリチちゃんAIと話す">
     <img src="${pose(1)}" alt="" width="122" height="122">
     <span>${icon('M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-8l-6 4v-4a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM7 11h.1M12 11h.1M17 11h.1')}AIと話す</span>
@@ -30,8 +36,10 @@ ui.innerHTML = `
       <div class="suggest">${prompts.map(q => '<button>' + q + arrow + '</button>').join('')}</div>
     </div>
     <footer>
+      <p class="mode" role="status" hidden>オフラインです。文字で質問してね。</p>
       <p class="status" role="status" hidden></p>
       <div class="controls">
+        <button class="choices" hidden>質問一覧</button>
         <button class="hands" aria-pressed="false">${mic}ハンズフリーで話す</button>
         <button class="sound" aria-pressed="false">${muted}読み上げオフ</button>
       </div>
@@ -43,22 +51,34 @@ ui.innerHTML = `
       <p class="note">AIの回答には誤りが含まれることがあります。<br>質問と音声は回答のために送信されます。個人情報は入力しないでね。</p>
     </footer>
   </section>`
-const $ = selector => ui.querySelector(selector)
+/** @param {string} selector */
+const $ = selector => /** @type {HTMLElement} */ (ui.querySelector(selector))
+/** @param {string} selector */
+const button = selector => /** @type {HTMLButtonElement} */ ($(selector))
 const panel = $('.panel')
-const input = $('input')
-const launch = $('.launch')
+const input = /** @type {HTMLInputElement} */ ($('input'))
+const launch = button('.launch')
 const log = $('.log')
 const scroll = $('.scroll')
 const suggestion = $('.suggest')
 const status = $('.status')
-const handsButton = $('.hands')
-const micButton = $('.mic')
-const speakButton = $('.sound')
+const handsButton = button('.hands')
+const micButton = button('.mic')
+const speakButton = button('.sound')
+host.toggleAttribute('standalone', standalone)
+const info = $('.note')
+const onlineNote = info.innerHTML
+let offline = !navigator.onLine || standalone
+let network = new AbortController()
+let capturing = false
 let session = crypto.randomUUID()
 let operation = new AbortController()
-let context
-let playback
-let cancelMic
+/** @type {AudioContext | null} */
+let context = null
+/** @type {AudioBufferSourceNode | null} */
+let playback = null
+/** @type {(() => void) | null} */
+let cancelMic = null
 let active = false
 let hands = false
 let readAloud = false
@@ -68,8 +88,18 @@ function message(text = '') {
   status.hidden = !text
 }
 function refresh() {
-  $('.send').disabled = active || !input.value.trim()
-  for (const choice of suggestion.children) choice.disabled = active
+  host.toggleAttribute('offline', offline)
+  $('.mode').hidden = !offline
+  button('.choices').hidden = !offline
+  button('.choices').disabled = active
+  micButton.disabled = offline && !active
+  handsButton.disabled = offline
+  handsButton.hidden = offline
+  if (standalone) button('.close').hidden = !navigator.onLine
+  if (offline) info.textContent = '読み上げをオンにすると、質問一覧の10件は声で答えるよ。'
+  else info.innerHTML = onlineNote
+  button('.send').disabled = active || !input.value.trim()
+  for (const choice of suggestion.querySelectorAll('button')) choice.disabled = active
   micButton.setAttribute('aria-pressed', String(active))
   micButton.setAttribute('aria-label', active ? '停止' : 'マイクで質問')
   micButton.innerHTML = active ? stop : mic
@@ -83,6 +113,7 @@ function finish(text = '') {
   operation = new AbortController()
   cancelMic?.()
   cancelMic = null
+  capturing = false
   playback?.stop()
   playback = null
   hands = false
@@ -91,10 +122,10 @@ function finish(text = '') {
   refresh()
 }
 function unlock() {
-  const Audio = window.AudioContext || window['webkitAudioContext']
+  const Audio = window.AudioContext || Reflect.get(window, 'webkitAudioContext')
   if (!Audio) return false
   context ??= new Audio()
-  if (context.state !== 'running') context.resume().catch(() => {})
+  if (context && context.state !== 'running') context.resume().catch(() => {})
   return true
 }
 function welcome() {
@@ -105,11 +136,16 @@ function welcome() {
   scroll.scrollTop = 0
   refresh()
 }
+/** @param {ReturnType<typeof faq>} data */
 function addAnswer(data) {
   const row = document.createElement('div')
   row.className = 'bot'
   const image = new Image()
   image.alt = ''
+  image.onerror = () => {
+    image.onerror = null
+    image.src = pose(1)
+  }
   image.src = pose(Number.isInteger(data.pose) && data.pose >= 1 && data.pose <= 9 ? data.pose : 1)
   const content = document.createElement('div')
   const bubble = document.createElement('p')
@@ -132,24 +168,66 @@ function addAnswer(data) {
   if (links.childElementCount) content.append(links)
   row.append(image, content)
   log.append(row)
-  while (log.childElementCount > 41) log.firstElementChild.remove()
+  while (log.childElementCount > 41) log.firstElementChild?.remove()
   scroll.scrollTop = Math.min(scroll.scrollHeight, scroll.scrollTop + row.getBoundingClientRect().top - scroll.getBoundingClientRect().top - 12)
   return row
 }
-async function request(path, body, signal) {
-  const pcm = path === 'asr'
-  const timeout = AbortSignal.timeout(path === 'voice' ? 44000 : 29000)
+/** @param {string} path @param {ArrayBuffer | object} body @param {AbortSignal} signal */
+async function request(path, body, signal, timeoutMs = 29000) {
+  if (offline) throw new Error('Offline')
+  const pcm = body instanceof ArrayBuffer
+  const timeout = AbortSignal.timeout(path === 'voice' ? 44000 : timeoutMs)
   const response = await fetch(api + path, {
     method: 'POST', referrerPolicy: 'strict-origin', credentials: 'omit',
     headers: { 'X-Talk': session, 'Content-Type': pcm ? 'application/octet-stream' : 'application/json' },
-    body: pcm ? body : JSON.stringify(body), signal: AbortSignal.any([signal, timeout])
+    body: pcm ? body : JSON.stringify(body), signal: AbortSignal.any([signal, timeout, network.signal])
   })
   if (!response.ok) throw new Error(String(response.status))
   return path === 'voice' ? response.arrayBuffer() : response.json()
 }
-async function speak(ticket, row, signal) {
+// The service worker keeps only published files. On unsupported browsers keep
+// the same small set of clips in memory for the lifetime of this tab.
+const memory = new Map()
+/** @param {string} path @param {AbortSignal} [signal] */
+async function localAudio(path, signal) {
+  if (memory.has(path)) return memory.get(path).slice(0)
+  const response = await fetch(path, { signal })
+  if (!response.ok) throw new Error('Recording unavailable')
+  return response.arrayBuffer()
+}
+async function prepareOffline() {
+  try {
+    if (!navigator.serviceWorker) throw new Error('No service worker')
+    const existing = await navigator.serviceWorker.getRegistration('/')
+    if (existing?.active && new URL(existing.active.scriptURL).pathname !== '/kurichi-sw.js') {
+      throw new Error('Other service worker')
+    }
+    await navigator.serviceWorker.register('/kurichi-sw.js', { updateViaCache: 'none' })
+  } catch {
+    await Promise.allSettled(audioFiles.map(async path => {
+      memory.set(path, await localAudio(path))
+    }))
+  }
+}
+
+/** @param {ReturnType<typeof faq>} data @param {HTMLElement} row @param {AbortSignal} signal */
+async function speak(data, row, signal) {
   message('声を準備中…')
-  const audio = await request('voice', { ticket }, signal)
+  let audio
+  const path = audioFor(data.answer)
+  if (!data.ticket || offline) {
+    if (!path) throw new Error('No matching recording')
+    audio = await localAudio(path, signal)
+  } else {
+    try {
+      audio = await request('voice', { ticket: data.ticket }, signal)
+    } catch (error) {
+      if (signal.aborted || !path) throw error
+      audio = await localAudio(path, signal)
+    }
+  }
+  if (signal.aborted || !readAloud) return
+  if (!context) throw new Error('Audio unavailable')
   const buffer = await context.decodeAudioData(audio)
   if (signal.aborted || !readAloud) return
   if (context.state !== 'running') throw new Error('Audio suspended')
@@ -167,6 +245,7 @@ async function speak(ticket, row, signal) {
   row.classList.remove('speaking')
   if (playback === node) playback = null
 }
+/** @param {string} question */
 async function ask(question) {
   const { signal } = operation
   active = true
@@ -178,43 +257,45 @@ async function ask(question) {
   log.append(row)
   scroll.scrollTop = scroll.scrollHeight
   message('考え中…')
-  let data
-  let offline = false
-  try {
-    data = await request('answer', { question }, signal)
-    if (!data.answer) throw new Error('No answer')
-  } catch {
-    if (signal.aborted) return
-    offline = true
+  const local = faq(question)
+  let data = local
+  if (!offline) {
     try {
-      const { faq } = await import('./faq.js')
-      data = faq(question)
-    } catch {
-      if (!signal.aborted) finish('接続できなかったよ。少し待ってもう一度試してね。')
-      return
-    }
+      const live = await request('answer', { question }, signal, local.audio ? 6500 : 29000)
+      if (live?.answer && Array.isArray(live.sources)) data = live
+    } catch { /* The FAQ is already loaded, even if the service has gone away. */ }
   }
   if (signal.aborted) return
   const reply = addAnswer(data)
-  if (offline) return finish('ただいま公式FAQから案内しています。')
-  if (readAloud) {
-    try { await speak(data.ticket, reply, signal) }
+  const fallback = data === local
+  if (fallback) {
+    hands = false
+    refresh()
+  }
+  if (readAloud && (!fallback || local.audio)) {
+    try { await speak(data, reply, signal) }
     catch {
       if (!signal.aborted) finish('読み上げができなかったよ。文字で読んでね。')
       return
     }
   }
   if (signal.aborted) return
-  if (hands) listen()
+  if (fallback) {
+    if (readAloud && !local.audio) return finish('この回答は文字だけで案内するよ。')
+    return finish(offline ? '' : 'ただいま公式FAQから案内しています。')
+  }
+  if (hands && !offline) listen()
   else finish()
 }
 function listen() {
+  if (offline) return finish()
+  capturing = true
   active = true
   const { signal } = operation
   refresh()
   message('マイクを準備中…')
   cancelMic = startMic({
-    audioContext: context,
+    audioContext: context ?? undefined,
     onReady: () => message('どうぞ、話しかけてね。'),
     onSpeech: () => message('聞いているよ…'),
     onError: finish,
@@ -224,13 +305,16 @@ function listen() {
         const { text } = await request('asr', pcm, signal)
         if (signal.aborted) return
         if (/^(会話を終了|会話終了|終了|おしまい|ストップ|もういいよ)[。！!、 ]*$/.test(text)) return finish('マイクをオフにしたよ。')
+        capturing = false
+        cancelMic = null
         await ask(text)
       } catch (error) {
-        if (!signal.aborted) finish(error.message === '422' ? 'もう一度話しかけてね。' : '今は音声が使えないよ。文字で聞いてね。')
+        if (!signal.aborted) finish(error instanceof Error && error.message === '422' ? 'もう一度話しかけてね。' : '今は音声が使えないよ。文字で聞いてね。')
       }
     }
   })
 }
+/** @param {string} text */
 function submit(text) {
   const question = text.trim()
   if (!question || active) return
@@ -248,6 +332,7 @@ function fit() {
   host.style.transform = overlap ? 'translateY(-' + overlap + 'px)' : ''
 }
 function closeChat() {
+  if (standalone) return finish()
   finish()
   panel.hidden = true
   launch.hidden = false
@@ -262,21 +347,26 @@ launch.onclick = () => {
   launch.hidden = true
   panel.hidden = false
   fit()
-  $('.close').focus({ preventScroll: true })
+  if (!standalone) button('.close').focus({ preventScroll: true })
 }
-$('.close').onclick = closeChat
-$('.reset').onclick = () => {
+button('.close').onclick = closeChat
+button('.reset').onclick = () => {
   finish()
-  void request('clear', {}, operation.signal).catch(() => {})
+  if (!offline) void request('clear', {}, operation.signal).catch(() => {})
   session = crypto.randomUUID()
   welcome()
+}
+button('.choices').onclick = () => {
+  suggestion.hidden = false
+  scroll.scrollTop += suggestion.getBoundingClientRect().top - scroll.getBoundingClientRect().top - 12
+  suggestion.querySelector('button')?.focus({ preventScroll: true })
 }
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !panel.hidden && !document.querySelector('dialog[open]')) closeChat()
 })
-input.oninput = () => { $('.send').disabled = active || !input.value.trim() }
+input.oninput = () => { button('.send').disabled = active || !input.value.trim() }
 $('form').onsubmit = event => { event.preventDefault(); submit(input.value) }
-;[...suggestion.children].forEach((button, i) => { button.onclick = () => submit(prompts[i]) })
+;suggestion.querySelectorAll('button').forEach((button, i) => { button.onclick = () => submit(prompts[i]) })
 micButton.onclick = () => {
   if (active) return finish()
   unlock()
@@ -301,7 +391,37 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden && active) finish('画面を離れたため、会話を止めたよ。')
 })
 window.addEventListener('pagehide', () => finish())
+function connectionChanged() {
+  offline = !navigator.onLine
+  if (offline) {
+    network.abort()
+    hands = false
+    if (capturing) finish()
+  } else {
+    network = new AbortController()
+    if (!active) message()
+    void prepareOffline()
+  }
+  refresh()
+}
+window.addEventListener('offline', connectionChanged)
+window.addEventListener('online', connectionChanged)
+window.addEventListener('pageshow', event => { if (event.persisted) connectionChanged() })
+if (!offline) void prepareOffline()
 welcome()
 host.style.display = 'none'
-$('link').onload = () => { host.style.display = '' }
+$('link').onload = () => {
+  host.style.display = ''
+  if (standalone) launch.click()
+}
+if (standalone) {
+  const reload = button('.close')
+  reload.setAttribute('aria-label', '元のページを再読み込みしてサイトへ戻る')
+  reload.title = 'サイトを再読み込み'
+  reload.textContent = 'サイトへ戻る'
+  reload.onclick = () => {
+    if (location.pathname === '/kurichi-ai/offline.html') location.assign('/')
+    else location.reload()
+  }
+}
 document.body.append(host)

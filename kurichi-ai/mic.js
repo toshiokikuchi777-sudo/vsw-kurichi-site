@@ -6,6 +6,7 @@ const preRollSeconds = 0.25;
 const startLevel = 0.013;
 const keepLevel = 0.009;
 
+/** @param {Float32Array[]} frames @param {number} sampleRate */
 function encodePcm(frames, sampleRate) {
   const input = new Float32Array(frames.reduce((count, frame) => count + frame.length, 0));
   let offset = 0;
@@ -37,17 +38,26 @@ function encodePcm(frames, sampleRate) {
   return output.buffer;
 }
 
+/**
+ * @param {{audioContext?: AudioContext, onReady: () => void, onSpeech: () => void, onAudio: (audio: ArrayBuffer) => void, onError: (message: string) => void}} options
+ */
 export function startMic({ audioContext, onReady, onSpeech, onAudio, onError }) {
+  /** @type {AudioContext} */
   let context;
+  /** @type {MediaStream} */
   let stream;
+  /** @type {MediaStreamAudioSourceNode | undefined} */
   let source;
+  /** @type {ScriptProcessorNode | undefined} */
   let processor;
+  /** @type {ReturnType<typeof setTimeout> | undefined} */
   let timer;
   let closed = false;
   let heardVoice = false;
   let audibleSeconds = 0;
   let silentSeconds = 0;
   let bufferedSamples = 0;
+  /** @type {Float32Array[]} */
   const frames = [];
 
   function cleanup() {
@@ -69,6 +79,7 @@ export function startMic({ audioContext, onReady, onSpeech, onAudio, onError }) 
     frames.length = 0;
   }
 
+  /** @param {string} message */
   function fail(message) {
     if (closed) return;
     cleanup();
@@ -102,6 +113,7 @@ export function startMic({ audioContext, onReady, onSpeech, onAudio, onError }) 
     fail('マイクの接続が切れました。');
   }
 
+  /** @param {AudioProcessingEvent} event */
   function onFrame(event) {
     if (closed) return;
     const samples = event.inputBuffer.getChannelData(0);
@@ -119,7 +131,7 @@ export function startMic({ audioContext, onReady, onSpeech, onAudio, onError }) 
 
     bufferedSamples += samples.length;
     while (bufferedSamples - frames[0].length >= context.sampleRate * preRollSeconds) {
-      bufferedSamples -= frames.shift().length;
+      bufferedSamples -= /** @type {Float32Array} */ (frames.shift()).length;
     }
     audibleSeconds = volume > startLevel ? audibleSeconds + seconds : 0;
     if (audibleSeconds >= 0.075) {
@@ -131,7 +143,7 @@ export function startMic({ audioContext, onReady, onSpeech, onAudio, onError }) 
   }
 
   async function begin() {
-    const AudioContext = window.AudioContext ?? window['webkitAudioContext'];
+    const AudioContext = window.AudioContext ?? /** @type {Window & {webkitAudioContext?: typeof globalThis.AudioContext}} */ (window).webkitAudioContext;
     if ((!audioContext && !AudioContext) || !navigator.mediaDevices?.getUserMedia) {
       throw new Error('unsupported');
     }
