@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff9ee">
+  <title>ココと街の仲間たち｜NY #クリチ チャンネル・Vsw</title>
+  <meta name="description" content="NYで暮らすココたちの、ちょっとおかしな毎日。1話12秒、全50話のショートアニメを好きな順で楽しめる、Vswの公式チャンネルです。">
+  <link rel="canonical" href="https://vsw.co.jp/channel/">
+  <link rel="icon" type="image/svg+xml" href="../new/assets/vsw-logo.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ココと街の仲間たち｜NY #クリチ チャンネル">
+  <meta property="og:description" content="1話12秒、全50話。NYの街から届く、ちょっとおかしなショートアニメ。">
+  <meta property="og:url" content="https://vsw.co.jp/channel/">
+  <meta property="og:image" content="https://vsw.co.jp/channel/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="channel.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4q0-2 2-1l13 8q2 1 0 2L8 21q-2 1-2-1Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 5q0-2 2-1l11 7q2 1 0 2L5 20q-2 1-2-1Z"/><path d="M20 5v14" stroke-width="3.3"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C9 18 2 13.5 2 8 2 2 9 1 12 6c3-5 10-4 10 2 0 5.5-7 10-10 13Z"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="M14 7l2-2a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0M10 17l-2 2a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0M8 16l8-8"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" stroke-width="3.5"/></symbol>
+    <symbol id="tiles" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="2" y="2" width="9" height="9" rx="2"/><rect x="13" y="2" width="9" height="9" rx="2"/><rect x="2" y="13" width="9" height="9" rx="2"/><rect x="13" y="13" width="9" height="9" rx="2"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M16 16l6 6"/></symbol>
+    <symbol id="star" viewBox="0 0 50 62"><path d="M25 1Q27 27 49 31Q27 34 25 61Q23 34 1 31Q23 28 25 1Z" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+
+  <header id="top">
+    <div class="wrapper topbar">
+      <a class="brand" href="./" aria-label="NY #クリチ チャンネル トップ">
+        <img src="../new/assets/vsw-logo.svg" alt="Vsw" width="27" height="41">
+        <b>NY<span>#</span>クリチ</b><span class="channel"><svg aria-hidden="true"><use href="#play"/></svg>CHANNEL</span>
+      </a>
+      <nav aria-label="メインメニュー">
+        <a href="#library"><svg aria-hidden="true"><use href="#tiles"/></svg>動画一覧</a>
+        <a class="website" href="../">公式サイト<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="showcase">
+      <div class="wrapper watch" id="watch">
+        <div class="stage">
+          <div class="rays" aria-hidden="true"></div>
+          <div class="sparks" aria-hidden="true">
+            <svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg>
+            <svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg>
+          </div>
+          <div class="screen">
+            <video id="movie" width="720" height="1280" preload="none" playsinline aria-label="ショートアニメ"></video>
+            <button class="play" type="button" id="start"><svg aria-hidden="true"><use href="#play"/></svg><span>再生する</span></button>
+            <p id="problem" hidden>動画を読み込めませんでした。</p>
+            <noscript>動画の再生にはJavaScriptを有効にしてください。</noscript>
+          </div>
+        </div>
+        <div class="info">
+          <div class="identity">
+            <a href="../characters/" class="avatar" aria-label="ハリチくんとクリチちゃんのキャラクター図鑑"><img width="80" height="80" src="../characters/assets/harichi-05.webp" alt=""></a>
+            <div><h1>ココと街の仲間たち</h1><p>ショートアニメ<span>全50話</span><span>各12秒</span></p></div>
+          </div>
+          <div class="current">
+            <div class="now"><span id="number"></span><h2 id="title" aria-live="polite"></h2></div>
+            <div class="actions">
+              <button id="prev" type="button"><svg aria-hidden="true"><use href="#next"/></svg>前の話</button>
+              <button id="forward" type="button">次の話<svg aria-hidden="true"><use href="#next"/></svg></button>
+              <button id="like" type="button" aria-label="お気に入り" aria-pressed="false" title="お気に入り"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+              <button id="copy" type="button" aria-label="この話のリンクをコピー" title="この話のリンクをコピー"><svg aria-hidden="true"><use href="#link"/></svg><span>共有</span></button>
+            </div>
+            <input id="shareLink" type="url" readonly hidden aria-label="共有用のURL">
+          </div>
+          <div class="queue">
+            <div class="row">
+              <h2>このあとのお話</h2>
+              <button type="button" id="continuous" role="switch" aria-checked="true">連続再生<span aria-hidden="true"></span></button>
+            </div>
+            <div id="upcoming" class="grid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <section class="wrapper library" id="library" aria-labelledby="library-title">
+      <div class="library-head">
+        <h2 id="library-title"><svg aria-hidden="true"><use href="#tiles"/></svg>動画一覧 <span id="count" aria-live="polite"></span></h2>
+        <div class="picks" role="group" aria-label="表示する動画">
+          <button type="button" data-filter="all" aria-pressed="true">すべて</button>
+          <button type="button" data-filter="fresh" aria-pressed="false">未視聴</button>
+          <button type="button" data-filter="saved" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg>お気に入り</button>
+        </div>
+        <label class="search"><svg aria-hidden="true"><use href="#search"/></svg><input type="search" id="query" aria-label="動画を検索" placeholder="タイトル・キャラ名で検索" maxlength="45"></label>
+      </div>
+      <div id="items" class="grid"></div>
+      <div class="empty" hidden><p id="help"></p><button type="button" id="reset">すべての動画を表示</button></div>
+    </section>
+  </main>
+  <footer><div class="wrapper row">
+    <small>© Vsw</small>
+    <a href="../characters/">キャラクター図鑑<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a href="#top">トップへ<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div></footer>
+  <div role="status" class="notice" hidden></div>
+</body>
+</html>
