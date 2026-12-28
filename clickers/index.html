@@ -14,7 +14,7 @@
   <meta property="og:image:alt" content="Vswのロゴをかたどった赤いカラビナをつけた、ハリチくん、クリチちゃん、2色のしましまクリチ">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../new/assets/vsw-logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=angles-19">
+  <link rel="stylesheet" href="style.css?v=photos-1">
   <script src="clickers.js" defer></script>
 </head>
 <body>
@@ -27,6 +27,7 @@
     <div class="wrap bar">
       <a class="brand" href="../" aria-label="#クリチ 公式サイト"><img width="32" height="48" src="../new/assets/vsw-logo.svg" alt="Vsw"><b>#クリチ</b></a>
       <nav aria-label="メインメニュー">
+        <a href="#photos">写真・動画</a>
         <a href="#lineup">ラインナップ</a><a href="../characters/">キャラクター図鑑</a>
         <a href="../" class="back">公式サイトへ<svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </nav>
@@ -80,6 +81,40 @@
         </div>
       </div>
     </section>
+    <div class="wrap media" id="photos">
+      <section aria-labelledby="photos-heading">
+        <h2 id="photos-heading">フォトギャラリー</h2>
+        <div class="gallery">
+          <button type="button" class="photo group" aria-label="カラビナ付きの全4種を拡大" aria-haspopup="dialog" disabled>
+            <img loading="lazy" src="assets/photo-group.webp?v=photo-1" width="1774" height="887" alt="赤いVswカラビナをつけたクリッカー全4種">
+            <svg aria-hidden="true"><use href="#zoom"/></svg>
+          </button>
+          <button type="button" class="photo standing" aria-label="正面から見た4人を拡大" aria-haspopup="dialog" disabled>
+            <img loading="lazy" src="assets/photo-standing.webp?v=photo-1" width="1448" height="1086" alt="ハリチくんとクリチちゃんの両側に、赤と白のしましまクリチ">
+            <svg aria-hidden="true"><use href="#zoom"/></svg>
+          </button>
+          <button type="button" class="photo" aria-label="真上から見た4人を拡大" aria-haspopup="dialog" disabled>
+            <img class="portrait" loading="lazy" src="assets/photo-overhead.webp?v=photo-1" width="1086" height="1448" alt="上にしましまクリチ、下にハリチくんとクリチちゃん">
+            <svg aria-hidden="true"><use href="#zoom"/></svg>
+          </button>
+          <button type="button" class="photo" aria-label="斜めに並んだ4人を拡大" aria-haspopup="dialog" disabled>
+            <img class="portrait" loading="lazy" src="assets/photo-diagonal.webp?v=photo-1" width="1086" height="1448" alt="白と赤のしましまクリチの間に並ぶクリチちゃんとハリチくん">
+            <svg aria-hidden="true"><use href="#zoom"/></svg>
+          </button>
+        </div>
+        <p class="note">試作品の写真は、背景と明るさをAIで補正しています。</p>
+      </section>
+      <section id="demo" aria-labelledby="demo-heading">
+        <h2 id="demo-heading">頭を押すと、カチッ！</h2>
+        <video width="864" height="1152" controls playsinline preload="none"
+          aria-label="ハリチくんと赤のしましまクリチを押す実演動画" aria-describedby="demo-note"
+          poster="assets/clicker-demo.jpg?v=demo-1" src="assets/clicker-demo.mp4?v=demo-1">
+          <track kind="captions" src="assets/clicker-demo.ja.vtt?v=demo-1" srclang="ja" label="日本語">
+          <a href="assets/clicker-demo.mp4?v=demo-1">クリッカーの実演動画を見る</a>
+        </video>
+        <p id="demo-note" class="note">実演動画（約22秒・音声あり）</p>
+      </section>
+    </div>
     <section id="lineup" class="wrap" aria-labelledby="lineup-heading">
       <h2 id="lineup-heading">ラインナップ</h2>
       <p class="intro">赤いカラビナは、Vswのロゴのかたち。</p>
@@ -106,7 +141,7 @@
           <p>キャラメルソースの下から、にっこりのぞくクリチの顔。クリームと同じ色の両手を上げて、ふたりでバンザイ！</p>
         </article>
       </div>
-      <p class="note">画像は開発中のデザインをもとにしたCGです。</p>
+      <p class="note">ラインナップの画像は開発中のデザインをもとにしたCGです。</p>
       <a class="guide" href="../characters/">ハリチくんとクリチちゃんの図鑑へ<svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </section>
   </main>

@@ -77,7 +77,17 @@ output b {font:bold 24px/1 Arial,sans-serif; font-variant-numeric:tabular-nums; 
   to {opacity:0; transform:translate(-50%,-110%) rotate(-10deg)}
 }
 
-#lineup {padding:clamp(36px,5vw,70px) 0 62px; text-align:center}
+#photos,#lineup {padding-top:clamp(36px,5vw,70px); text-align:center}
+#lineup {padding-bottom:62px}
+.media {display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:clamp(24px,4vw,52px); max-width:1040px}
+.media h2 {font-size:clamp(20px,2.35vw,30px); margin-bottom:24px; gap:.5em}
+.media video {display:block; width:100%; height:auto; aspect-ratio:3/4; border-radius:22px; background:var(--ink)}
+.gallery {display:grid; grid-template-columns:16fr 9fr 9fr; gap:clamp(10px,1.2vw,14px)}
+.gallery .group {grid-column:1/-1}
+.gallery .photo {min-width:0; outline:1px solid #79331621; outline-offset:-1px}
+.gallery .photo:focus-visible {outline:3px solid #12639d; outline-offset:4px}
+.gallery .photo:not(.group) svg {width:29px; height:29px; padding:6px; bottom:7px; right:7px}
+#photos .note {margin:16px auto 0; text-wrap:balance}
 h2 {font-weight:900; display:flex; justify-content:center; gap:16px; align-items:center; font-size:clamp(24px,2.6vw,34px); -webkit-text-stroke:.025em}
 h2::before,h2::after {content:""; background:var(--red); width:.17em; height:.64em; border-radius:12px; transform:rotate(-28deg)}
 h2::after {transform:rotate(28deg)}
@@ -101,6 +111,7 @@ dialog {padding:0; border:0; border-radius:20px; width:min(92vw,990px); backgrou
 dialog::backdrop {background:#24120dd4}
 dialog button {top:12px; background:var(--ink); color:white; display:grid; place-items:center}
 dialog img {max-height:75svh; object-fit:contain}
+dialog:has(.portrait) {width:min(92vw,56.25svh)}
 figcaption {text-align:center; font-size:clamp(15px,1.6vw,22px); padding:14px}
 html:has(dialog[open]) {overflow:hidden}
 
@@ -137,6 +148,14 @@ html:has(dialog[open]) {overflow:hidden}
   .meter button {width:29px; height:29px}
   output b {font-size:21px}
   .cover::after {height:16px; background-size:16px 16px}
+  #photos {max-width:490px; grid-template-columns:1fr; gap:38px}
+  .media h2 {margin-bottom:18px; font-size:clamp(21px,6vw,24px)}
+  .media video {max-width:360px; margin:auto; border-radius:16px}
+  .gallery {grid-template-columns:1fr 1fr}
+  .gallery .standing {grid-column:1/-1}
+  .gallery .standing img {aspect-ratio:2/1; object-fit:cover}
+  .gallery .photo {border-radius:16px}
+  .gallery .photo svg {width:29px; height:29px; padding:6px; bottom:7px; right:7px}
   .pairs {grid-template-columns:1fr; gap:32px}
   #lineup {max-width:490px; padding-bottom:42px}
   h3 {font-size:19px; margin-top:12px}
@@ -145,7 +164,7 @@ html:has(dialog[open]) {overflow:hidden}
   .note {font-size:12px; margin-bottom:28px}
 }
 @media (max-width:365px) {
-  nav a:first-child {display:none}
+  nav a[href="#lineup"] {display:none}
   .play {font-size:13px}
   .tag {padding-inline:.45em}
   .guide {font-size:12px}
