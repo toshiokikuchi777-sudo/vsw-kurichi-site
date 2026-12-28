@@ -17,7 +17,7 @@ function tile(e,set){
  b.dataset.episode=e.n
  const number=set?'Vol. '+e.chapter:'#'+e.n
  const label=set?chapters[e.chapter-1]:e.ename
- b.innerHTML='<span class="picture"><img alt="" width="240" height="300" loading="lazy" src="art/'+e.n+'.webp"><span class="number">'+number+'</span><span class="focus" lang="en"></span><span class="duration">'+(set?'10 本':'0:16')+'</span></span><strong lang="en"></strong><small></small>'
+ b.innerHTML='<span class="picture"><img alt="" width="240" height="300" loading="lazy" src="art/'+e.n+'.webp?v=kurichi"><span class="number">'+number+'</span><span class="focus" lang="en"></span><span class="duration">'+(set?'10 本':'0:16')+'</span></span><strong lang="en"></strong><small></small>'
  b.querySelector('.focus').textContent=e.gloss
  b.querySelector('strong').textContent=label
  b.querySelector('small').textContent=set?e.arc:e.name
@@ -102,10 +102,10 @@ function show(j,autoplay=true){
  by('like').setAttribute('aria-pressed',saved.has(e.n))
  by('counter').textContent='#'+e.n+'　'+(j+1)+' / '+playlist.length
  by('radio').querySelector('h2').textContent=chapters[e.chapter-1]
- by('radio').querySelector('img').src='art/'+e.n+'.webp'
+ by('radio').querySelector('img').src='art/'+e.n+'.webp?v=kurichi'
  v.setAttribute('aria-label',e.ename)
- v.poster='art/'+e.n+'.webp'
- v.src='v/'+e.n+'.mp4'
+ v.poster='art/'+e.n+'.webp?v=kurichi'
+ v.src='v/'+e.n+'.mp4?v=kurichi'
  v.preload='metadata'
  setMode(audioMode)
  if(autoplay)play()

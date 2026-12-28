@@ -54,6 +54,7 @@ nav button[aria-pressed=true] svg{color:var(--accent)}
 .tile:hover{background:none}
 .picture{position:relative;display:block;overflow:hidden;isolation:isolate;background:var(--h);border-radius:14px;aspect-ratio:9/16;margin-bottom:5px}
 .picture img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .18s}
+#grid:not(.sets) .tile:is([data-episode="52"],[data-episode="54"],[data-episode="55"],[data-episode="58"],[data-episode="59"],[data-episode="60"],[data-episode="132"],[data-episode="134"],[data-episode="136"],[data-episode="138"],[data-episode="150"]) .picture img{object-position:9% 50%}
 .tile:hover img{transform:scale(1.035)}
 .picture:after{content:"";position:absolute;inset:52% 0 0;background:linear-gradient(transparent,#120e1e27 22%,#160b1add 100%);z-index:1}
 .number,.duration,.focus{position:absolute;z-index:2;font-weight:850}
