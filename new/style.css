@@ -102,6 +102,27 @@ h1,h2,h3 {
   z-index:30;
   background:var(--ivory)
 }
+.channel-link {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  min-height:44px;
+  padding-inline:8px;
+  margin:0 auto 0 clamp(12px,1.6vw,28px);
+  font-weight:800;
+  letter-spacing:-.04em;
+  transition:color .2s
+}
+.channel-link svg { width:24px; height:18px; fill:#f00 }
+.channel-link:hover { color:var(--red) }
+@media(min-width:761px) and (max-width:930px) {
+  .channel-link { margin-left:6px; padding-inline:6px }
+  .channel-link span { display:none }
+  .site-header .primary-nav { gap:1.5vw }
+}
+@media(max-width:760px) {
+  .channel-link { margin:0 12px 0 auto }
+}
 .footer-mark {
   font-family:var(--font-display);
   font-size:34px;
